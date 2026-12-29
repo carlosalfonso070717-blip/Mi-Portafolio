@@ -173,6 +173,44 @@ ul{list-style:none}
 }
 [data-theme="light"] .theme-btn::before{ transform:none }
 
+/* Barra de cristal líquido: solo en pantallas anchas; en el resto queda el menú */
+.dock > div,.dock-drop{ display:none }
+@media(min-width:1200px){
+  .top,.top.scrolled{ padding:1rem 1.5rem;background:none;pointer-events:none }
+  .top > *{ pointer-events:auto }
+  .menu-wrap{ visibility:hidden }
+  .dock,.nav-controls{
+    --glass:rgba(16,16,16,.64); --edge:rgba(255,255,255,.34); --rim:rgba(255,255,255,.1);
+    position:relative;border-radius:99px;
+    background:linear-gradient(180deg,var(--rim),transparent 55%),var(--glass);
+    -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+    box-shadow:inset 0 1px 1px var(--edge),inset 0 -1px 1px var(--rim),inset 0 0 0 1px var(--rim),0 10px 30px rgba(0,0,0,.22);
+    transition:background .3s;
+  }
+  [data-theme="light"] .dock,[data-theme="light"] .nav-controls{
+    --glass:rgba(255,255,255,.66); --edge:#fff; --rim:rgba(0,0,0,.07);
+    background:var(--glass);box-shadow:inset 0 1px 1px var(--edge),inset 0 0 0 1px var(--rim),0 10px 30px rgba(0,0,0,.1);
+  }
+  .dock.refract{ -webkit-backdrop-filter:url(#liquid) blur(5px) saturate(1.7);backdrop-filter:url(#liquid) blur(5px) saturate(1.7) }
+  .dock{ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px }
+  .dock > div{ display:grid;grid-template-columns:repeat(3,1fr) }
+  .dock > div a{
+    position:relative;display:grid;place-items:center;height:44px;padding:0 .95rem;border-radius:99px;
+    font-size:1rem;font-weight:500;line-height:1;white-space:nowrap;transition:color .2s;
+  }
+  .dock > div a:hover,.dock > div a[aria-current]{ color:var(--h-lime) }
+  .dock .signature{ position:relative;padding:0 1.1rem }
+  .dock-drop{
+    display:block;position:absolute;top:6px;left:0;width:var(--w,0);height:44px;border-radius:99px;
+    background:var(--rim);box-shadow:inset 0 1px 1px var(--edge),inset 0 0 0 1px var(--rim);
+    transform:translateX(var(--x,0));opacity:0;
+    transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s;
+  }
+  .dock-drop.on{ opacity:1 }
+  .nav-controls{ padding:6px 12px 6px 8px;height:56px }
+}
+@media(prefers-reduced-motion:reduce){ .dock-drop{ transition:none } }
+
 #home{
   --name:min(210px,23vw,23svh);
   position:relative;
@@ -520,7 +558,20 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
       <a href="#contact" data-k="nav.contact"></a>
     </div>
   </div>
-  <a class="signature" href="#home" aria-label="Carlos Llanes">C</a>
+  <nav class="dock" id="dock" aria-label="Principal">
+    <span class="dock-drop" aria-hidden="true"></span>
+    <div>
+      <a href="#about" data-k="nav.about"></a>
+      <a href="#skills" data-k="nav.skills"></a>
+      <a href="#portfolio" data-k="nav.projects"></a>
+    </div>
+    <a class="signature" href="#home" aria-label="Carlos Llanes">C</a>
+    <div>
+      <a href="#certificados" data-k="nav.certs"></a>
+      <a href="#gallery" data-k="nav.gallery"></a>
+      <a href="#contact" data-k="nav.contact"></a>
+    </div>
+  </nav>
   <div class="nav-controls">
     <div class="lang-toggle">
       <button id="btnES" class="active" onclick="setLang('es')">ES</button>
@@ -529,6 +580,13 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
     <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema"></button>
   </div>
 </header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="liquidMap" x="0" y="0" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="B"/>
+  </filter>
+</svg>
 
 <!-- ━━━━ HERO ━━━━ -->
 <section id="home">
@@ -1152,6 +1210,37 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && !menu.hidden){ setMenu(false); menuBtn.focus(); }
 });
 
+// ━━━━ BARRA DE CRISTAL ━━━━
+const dock = document.getElementById('dock');
+const drop = dock.querySelector('.dock-drop');
+const SPY = ['home','about','skills','portfolio','gallery','contact'].map(id=>document.getElementById(id));
+function updateDock(){
+  const line = innerHeight * .4;
+  let cur = SPY.filter(el=>el.getBoundingClientRect().top <= line).pop().id;
+  if(scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = 'contact';
+  if(cur === 'portfolio' && document.getElementById('panel-certificados').hidden === false) cur = 'certificados';
+  dock.querySelectorAll('div a').forEach(a=>{
+    if(a.hash === '#' + cur){
+      a.setAttribute('aria-current', 'true');
+      drop.style.setProperty('--w', a.offsetWidth + 'px');
+      drop.style.setProperty('--x', a.getBoundingClientRect().left - dock.getBoundingClientRect().left + 'px');
+    } else a.removeAttribute('aria-current');
+  });
+  drop.classList.toggle('on', cur !== 'home');
+}
+addEventListener('scroll', updateDock, {passive:true});
+// Refracción en los bordes: solo Chromium admite filtros SVG en backdrop-filter; los demás ven el desenfoque
+function refractDock(){
+  const w = dock.offsetWidth, h = dock.offsetHeight;
+  if(!navigator.userAgentData || !w) return;
+  const map = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="100%" height="100%" fill="url(#x)"/><rect width="100%" height="100%" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="9" y="9" width="${w-18}" height="${h-18}" rx="${h/2-9}" fill="#800080" filter="url(#b)"/></svg>`;
+  const img = document.getElementById('liquidMap');
+  img.setAttribute('width', w); img.setAttribute('height', h);
+  img.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(map));
+  dock.classList.add('refract');
+}
+new ResizeObserver(()=>{ refractDock(); updateDock(); }).observe(dock);
+
 // ━━━━ CARPETAS ━━━━
 const gfRow = document.getElementById('gfRow');
 const folders = [...gfRow.children];
@@ -1165,6 +1254,7 @@ function openFolder(id){
     f.querySelector('.gf-files').inert = !on || phone.matches;
     document.getElementById('panel-' + f.dataset.folder).hidden = !on;
   });
+  updateDock();
 }
 function sizeFolders(){
   const w = gfRow.clientWidth, gap = w < 730 ? 12 : 32;
