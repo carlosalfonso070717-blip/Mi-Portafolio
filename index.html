@@ -360,43 +360,39 @@ body section#about{ padding:7rem 1.5rem 5rem;background:var(--h-bg);color:var(--
   .about-facts dt{ font-size:.86rem;line-height:1.35 }
 }
 
-/* ━━━━ SKILL PILLS — GLASS + ICON ━━━━ */
-.skills-layout,.soft-skills-layout{
-  display:flex;flex-wrap:wrap;gap:.85rem;
+/* ━━━━ HABILIDADES ━━━━ */
+body section#skills{ padding:5rem 0;scroll-margin-top:1.5rem;background:var(--h-bg);color:var(--h-fg);overflow:hidden;transition:background .3s,color .3s }
+.sk-in{ max-width:calc(1180px + 3rem);margin:0 auto;padding:0 1.5rem }
+.sk-head{ display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem }
+.sk-head h2{ font:700 clamp(1.9rem,3.6vw,2.9rem)/1.1 'Fira Code',monospace;letter-spacing:-.05em;color:var(--h-lime) }
+.sk-head p{ color:var(--h-muted) }
+.sk-pause{ align-self:center;margin-left:auto;width:44px;height:44px;display:grid;place-items:center;color:var(--h-muted);transition:color .3s }
+.sk-pause:hover{ color:var(--h-fg) }
+.sk-pause:focus-visible{ outline:2px solid var(--h-lime) }
+.sk-pause svg{ width:20px;height:20px;fill:currentColor }
+.sk-pause[aria-pressed="false"] .i-play,.sk-pause[aria-pressed="true"] .i-pause{ display:none }
+.sk-belt{ display:flex;margin:2.2rem 0 5rem;padding:1.9rem 0;border-block:1px solid var(--h-track);overflow:hidden }
+.sk-belt ul{ flex:none;min-width:100%;display:flex;justify-content:space-around;animation:belt 45s linear infinite }
+@keyframes belt{ to{ transform:translateX(-100%) } }
+.sk-belt:hover ul,.sk-belt.paused ul{ animation-play-state:paused }
+.sk-belt li{ display:flex;align-items:center;gap:1rem;padding:0 2.2rem;white-space:nowrap;font:700 clamp(1.5rem,2.6vw,2.2rem)/1.2 'Fira Code',monospace;letter-spacing:-.04em }
+.sk-belt img,.sk-belt li>svg{ width:clamp(38px,4vw,54px);height:clamp(38px,4vw,54px);flex:none }
+[data-theme="dark"] .sk-belt .mono{ filter:invert(1) }
+.sk-belt small{ font:500 .95rem/1 var(--sans);letter-spacing:0;color:var(--h-muted) }
+.sk-soft{ display:flex;flex-wrap:wrap;gap:.7rem 2.8rem;margin-top:1.6rem }
+.sk-soft li{ font-size:clamp(1.3rem,2.5vw,2.05rem);font-weight:500;line-height:1.3;letter-spacing:-.02em }
+@media(max-width:760px){
+  body section#skills{ padding:3.5rem 0;scroll-margin-top:2rem }
+  .sk-in{ padding:0 1rem }
+  .sk-belt{ margin:1.4rem 0 3.2rem;padding:1.4rem 0 }
+  .sk-belt ul{ animation-duration:32s }
+  .sk-belt li{ padding:0 1.3rem;gap:.8rem }
+  .sk-soft{ gap:.4rem 1.6rem }
 }
-.sk-pill,.sk-pill-soft{
-  display:inline-flex;align-items:center;gap:.65rem;
-  padding:.75rem 1.3rem;
-  border:1px solid var(--rule2);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  font-family:var(--mono);
-  font-size:.9rem;letter-spacing:.03em;
-  color:var(--fg2);
-  border-radius:999px;
-  transition:all .25s var(--ease);
-  position:relative;overflow:hidden;
+@media(prefers-reduced-motion:reduce){
+  .sk-belt ul{ animation:none;flex:1;flex-wrap:wrap;justify-content:center;gap:1.4rem 0 }
+  .sk-belt ul[aria-hidden],.sk-pause{ display:none }
 }
-.sk-pill-soft{ font-size:.82rem }
-.sk-pill:hover,.sk-pill-soft:hover{
-  color:var(--fg);border-color:var(--red);
-  background:var(--red-dim);
-  transform:translateY(-3px);
-  box-shadow:0 10px 26px rgba(111,195,234,.22);
-}
-.sk-ico{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:18px;height:18px;flex-shrink:0;color:var(--red);
-}
-.sk-ico svg{ width:100%;height:100% }
-.sk-ico img{ width:100%;height:100%;object-fit:contain }
-.sk-dot{
-  display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:var(--grad);flex-shrink:0;
-  box-shadow:0 0 8px rgba(111,195,234,.5);
-}
-.skills-animate .sk-pill,.skills-animate .sk-pill-soft{ opacity:0;transform:translateY(10px) }
-.skills-ready .sk-pill,.skills-ready .sk-pill-soft{ opacity:1;transform:none }
 
 /* ━━━━ CARPETAS DE CRISTAL ━━━━
    Adaptado de "Glassmorphism Folder Cards" (21st.dev/@kedhareswer).
@@ -786,7 +782,6 @@ footer::before{
 }
 .carousel-dot.active{ background:#fff;transform:scale(1.3) }
 
-.soft-skills-section{ position:relative;margin-top:4.5rem }
 
 /* ━━━━ SCROLL REVEAL ━━━━ */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
@@ -830,8 +825,6 @@ footer::before{
   .sec-title{font-size:clamp(1.7rem,7.5vw,2.4rem)}
   .sec-index{font-size:.72rem}
   .section-header{gap:.6rem;padding-bottom:1rem;margin-bottom:2rem}
-  .sk-pill,.sk-pill-soft{font-size:.8rem;padding:.6rem 1.05rem;word-break:break-word}
-  .skills-layout,.soft-skills-layout{gap:.6rem}
   .ch-platform{font-size:.96rem;word-break:break-word}
   .ch-handle{font-size:.72rem}
   .contact-note{font-size:1rem}
@@ -921,47 +914,57 @@ footer::before{
   </div>
 </section>
 
-<!-- ━━━━ SKILLS ━━━━ -->
+<!-- ━━━━ HABILIDADES ━━━━ -->
 <section id="skills">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">01</span>
-      <h2 class="sec-title" data-k="skills.title"></h2>
-      <span class="sec-aside" data-k="skills.aside"></span>
-    </div>
-    <div class="skills-layout">
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=java" alt="Java" loading="lazy"></span>Java</div>
-      <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 3v18M4 7.5l8 4.5 8-4.5"/></svg></span>POO</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"></span>Python · <span data-k="sk.python.level"></span></div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub" loading="lazy"></span>GitHub</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=linux" alt="Linux" loading="lazy"></span>Bash · Linux</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=postgres" alt="SQL" loading="lazy"></span>SQL</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy"></span>HTML · <span data-k="sk.html.level"></span></div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=cs" alt="C#" loading="lazy"></span>C# · <span data-k="sk.csharp.level"></span></div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=dotnet" alt=".NET" loading="lazy"></span>.NET</div>
-    </div>
-
-    <!-- Soft Skills -->
-    <div class="soft-skills-section rv">
-      <div class="section-header rv">
-        <span class="sec-index">01b</span>
-        <h2 class="sec-title" data-k="soft.label"></h2>
-        <span class="sec-aside" data-k="soft.aside"></span>
-      </div>
-      <div class="soft-skills-layout">
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span data-k="soft.s1"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-k="soft.s2"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-k="soft.s3"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span data-k="soft.s4"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span data-k="soft.s5"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-k="soft.s6"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span><span data-k="soft.s7"></span></div>
-      </div>
-    </div>
+  <div class="sk-in sk-head">
+    <h2 data-k="skills.title"></h2>
+    <p data-k="skills.aside"></p>
+    <button class="sk-pause" id="skPause" type="button" aria-pressed="false" aria-label="Pausar / Pause">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+    </button>
+  </div>
+  <!-- La segunda lista es una copia para que la cinta no tenga cortes -->
+  <div class="sk-belt" id="skBelt">
+    <ul>
+      <li><img src="assets/icons/java.svg" alt="" width="54" height="54"/>Java</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M4 7.5l8 4.5 8-4.5"/></svg>POO</li>
+      <li><img src="assets/icons/python.svg" alt="" width="54" height="54"/>Python <small data-k="sk.python.level"></small></li>
+      <li><img class="mono" src="assets/icons/github.svg" alt="" width="54" height="54"/>GitHub</li>
+      <li><img class="mono" src="assets/icons/linux.svg" alt="" width="54" height="54"/>Bash · Linux</li>
+      <li><img src="assets/icons/postgresql.svg" alt="" width="54" height="54"/>SQL</li>
+      <li><img src="assets/icons/html5.svg" alt="" width="54" height="54"/>HTML <small data-k="sk.html.level"></small></li>
+      <li><img src="assets/icons/csharp.svg" alt="" width="54" height="54"/>C# <small data-k="sk.csharp.level"></small></li>
+      <li><img src="assets/icons/dotnetcore.svg" alt="" width="54" height="54"/>.NET</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li><img src="assets/icons/java.svg" alt="" width="54" height="54"/>Java</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M4 7.5l8 4.5 8-4.5"/></svg>POO</li>
+      <li><img src="assets/icons/python.svg" alt="" width="54" height="54"/>Python <small data-k="sk.python.level"></small></li>
+      <li><img class="mono" src="assets/icons/github.svg" alt="" width="54" height="54"/>GitHub</li>
+      <li><img class="mono" src="assets/icons/linux.svg" alt="" width="54" height="54"/>Bash · Linux</li>
+      <li><img src="assets/icons/postgresql.svg" alt="" width="54" height="54"/>SQL</li>
+      <li><img src="assets/icons/html5.svg" alt="" width="54" height="54"/>HTML <small data-k="sk.html.level"></small></li>
+      <li><img src="assets/icons/csharp.svg" alt="" width="54" height="54"/>C# <small data-k="sk.csharp.level"></small></li>
+      <li><img src="assets/icons/dotnetcore.svg" alt="" width="54" height="54"/>.NET</li>
+    </ul>
+  </div>
+  <div class="sk-in">
+    <header class="sk-head">
+      <h2 data-k="soft.label"></h2>
+      <p data-k="soft.aside"></p>
+    </header>
+    <ul class="sk-soft">
+      <li data-k="soft.s1"></li>
+      <li data-k="soft.s2"></li>
+      <li data-k="soft.s3"></li>
+      <li data-k="soft.s4"></li>
+      <li data-k="soft.s5"></li>
+      <li data-k="soft.s6"></li>
+      <li data-k="soft.s7"></li>
+    </ul>
   </div>
 </section>
-
-
 
 <!-- ━━━━ CARPETAS: PROYECTOS · INSIGNIAS · CERTIFICADOS ━━━━ -->
 <section id="portfolio" class="folders">
@@ -1217,7 +1220,7 @@ footer::before{
 <section id="gallery" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">02</span>
+      <span class="sec-index">01</span>
       <h2 class="sec-title" data-k="gallery.title"></h2>
       <span class="sec-aside" data-k="gallery.aside"></span>
     </div>
@@ -1261,7 +1264,7 @@ footer::before{
 <section id="contact" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">03</span>
+      <span class="sec-index">02</span>
       <h2 class="sec-title" data-k="contact.title"></h2>
     </div>
     <div class="contact-layout">
@@ -1836,23 +1839,10 @@ window.addEventListener('scroll', () => {
 
 
 
-// Skill pills stagger al entrar en viewport
-const skillsObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      const container = e.target;
-      const pills = container.querySelectorAll('.sk-pill, .sk-pill-soft');
-      pills.forEach((p, i) => {
-        p.style.transitionDelay = (i * 0.055) + 's';
-      });
-      container.classList.add('skills-ready');
-      skillsObs.unobserve(container);
-    }
-  });
-}, { threshold: 0.05 });
-document.querySelectorAll('.skills-layout, .soft-skills-layout').forEach(el => {
-  el.classList.add('skills-animate');
-  skillsObs.observe(el);
+// Cinta de habilidades: botón de pausa
+document.getElementById('skPause').addEventListener('click', e=>{
+  const on = document.getElementById('skBelt').classList.toggle('paused');
+  e.currentTarget.setAttribute('aria-pressed', on);
 });
 
 // Section header animated underline
