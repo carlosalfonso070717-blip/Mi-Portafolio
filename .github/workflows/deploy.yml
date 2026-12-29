@@ -1,0 +1,68 @@
+# Publica el portafolio en Vercel con cada cambio en main.
+# Necesita un secreto del repositorio: VERCEL_TOKEN (Settings → Secrets and variables → Actions).
+name: Publicar en Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-produccion
+  cancel-in-progress: false
+
+env:
+  VERCEL_PROJECT: mi-portafolio
+  VERCEL_TEAM: carlosalfonso070717-6591s-projects
+  SITE_URL: https://carlosllanes.vercel.app/
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Buscar el proyecto en Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Falta el secreto VERCEL_TOKEN en Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          code=$(curl -sS --max-time 30 -o "$RUNNER_TEMP/project.json" -w '%{http_code}' \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT?slug=$VERCEL_TEAM")
+          if [ "$code" != 200 ]; then
+            echo "::error::Vercel respondió $code: revisa que el token no haya caducado y tenga acceso a $VERCEL_TEAM/$VERCEL_PROJECT"
+            exit 1
+          fi
+          jq -er '"VERCEL_ORG_ID=\(.accountId // error("sin accountId"))\nVERCEL_PROJECT_ID=\(.id // error("sin id"))"' \
+            "$RUNNER_TEMP/project.json" >> "$GITHUB_ENV"
+
+      - name: Publicar
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@69.10.0 deploy --prod --yes --token="$VERCEL_TOKEN"
+
+      - name: Comprobar que el sitio muestra esta versión
+        run: |
+          for i in $(seq 12); do
+            if curl -fsS --max-time 15 "$SITE_URL" | cmp -s - index.html; then
+              echo "Publicado: $SITE_URL"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::$SITE_URL todavía no muestra esta versión"
+          exit 1
