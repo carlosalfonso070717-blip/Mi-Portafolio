@@ -169,11 +169,11 @@ body::after{
 /* ━━━━ CABECERA + HERO ━━━━
    Adaptado de "Portfolio Hero" (21st.dev/@waleedkibhen). */
 :root{
-  --h-bg:#000; --h-fg:#fff; --h-muted:#8a8a8a; --h-track:#262626;
+  --h-bg:#000; --h-fg:#fff; --h-muted:#8a8a8a; --h-track:#262626; --h-soft:#c4c4c4;
   --h-lime:#c3e41d; --h-on-lime:#000;
 }
 [data-theme="light"]{
-  --h-bg:#fafafa; --h-fg:#1a1a1a; --h-muted:#666; --h-track:#e0e0e0;
+  --h-bg:#fafafa; --h-fg:#1a1a1a; --h-muted:#666; --h-track:#e0e0e0; --h-soft:#444;
   --h-lime:#7a9100; --h-on-lime:#fff;
 }
 .top{
@@ -404,160 +404,126 @@ section:not(#home){padding:6rem clamp(1.5rem,5vw,5rem) 1rem}
 .skills-animate .sk-pill,.skills-animate .sk-pill-soft{ opacity:0;transform:translateY(10px) }
 .skills-ready .sk-pill,.skills-ready .sk-pill-soft{ opacity:1;transform:none }
 
-/* ━━━━ VERIFIED BADGES ━━━━ */
-.badges-panel{
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  padding:2rem 2.2rem 2.2rem;
-  margin-bottom:2.5rem;
+/* ━━━━ CARPETAS DE CRISTAL ━━━━
+   Adaptado de "Glassmorphism Folder Cards" (21st.dev/@kedhareswer).
+   Cada carpeta se dibuja a 340×272 y se escala con --k. */
+section#portfolio.folders{ padding:9.5rem 1.5rem 5rem;background:var(--h-bg);color:var(--h-fg);scroll-margin-top:0;transition:background .3s,color .3s }
+.folders-in{ max-width:1180px;margin:0 auto }
+.gf-row{ display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between }
+.gf{
+  --k:1;--px:0;--py:0;
+  --out:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.36,.5,1);
+  --hinge:0deg;--lift:42px;--spread:0px;--fan:0deg;--stack:15px;
+  --sheet:linear-gradient(180deg,#2c2c30,#1c1c1f);--sheet-ink:#fafafa;--sheet-line:rgba(255,255,255,.12);
+  --back:linear-gradient(180deg,#2a2a2e,#121214);
+  --tint:linear-gradient(180deg,rgba(18,18,20,.18),rgba(14,14,16,.62) 46%,rgba(8,8,10,.94));
+  position:relative;isolation:isolate;
+  width:calc(340px*var(--k));height:calc(326px*var(--k));
 }
-.badges-panel-head h3{
-  font-family:var(--display);font-size:1.4rem;letter-spacing:.02em;
-  color:var(--fg);margin-bottom:.4rem;
+[data-theme="light"] .gf{
+  --back:linear-gradient(180deg,#f3f3f4,#e3e3e6);
+  --sheet:linear-gradient(180deg,#fff,#f2f2f0);--sheet-ink:#18181b;--sheet-line:rgba(24,24,27,.1);
+  --tint:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.6) 42%,rgba(252,252,252,.95));
 }
-.badges-panel-head p{
-  font-family:var(--mono);font-size:.82rem;color:var(--fg3);
+.gf:hover,.gf:focus-within{ --hinge:-11deg;--lift:-34px;--spread:8px;--fan:1.4deg;--stack:10px }
+.gf[data-open]{ --hinge:-24deg;--lift:-84px;--spread:22px;--fan:3deg;--stack:32px }
+.gf-stage{ position:absolute;left:0;top:0;width:340px;height:272px;transform-origin:0 0;transform:translateY(calc(54px*var(--k))) scale(var(--k)) }
+.gf-tilt{ position:absolute;inset:0;transform:perspective(1400px) rotateX(calc(var(--py)*-3deg)) rotateY(calc(var(--px)*4deg));transition:transform .9s var(--out) }
+.gf-shadow{ position:absolute;inset:auto 18px -6px;height:60px;border-radius:40px;background:rgba(16,18,24,.4);filter:blur(22px) }
+.gf-back{ position:absolute;inset:0;overflow:hidden;background:var(--back);clip-path:path('M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z') }
+.gf-back img{ position:absolute;left:-12px;top:-12px;width:364px;height:296px;max-width:none;object-fit:cover;transform:translate(calc(var(--px)*-7px),calc(var(--py)*-6px));transition:transform 1.1s var(--out) }
+.gf-rim{ position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:2;pointer-events:none }
+.gf-back-rim{ stroke:rgba(255,255,255,.2);stroke-width:1 }
+.gf-files{ position:absolute;inset:0;z-index:5;clip-path:inset(-400px -400px 10px) }
+.gf-sheet{
+  position:absolute;left:34px;top:96px;width:272px;height:184px;padding:9px 14px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:start;column-gap:10px;
+  border-radius:16px;overflow:hidden;background:var(--sheet);color:var(--sheet-ink);
+  box-shadow:0 0 0 .5px var(--sheet-line),0 12px 28px -8px rgba(0,0,0,.5);
+  transform-origin:50% 100%;
+  transform:translate(calc(var(--jx) + var(--slot)*var(--spread)),calc(var(--lift) - var(--depth)*var(--stack) - var(--up,0px))) rotate(calc(var(--jr) + var(--slot)*var(--fan)));
+  transition:transform .75s var(--spring) calc(var(--depth)*40ms);
 }
-.badges-grid{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;
-  margin-top:1.8rem;
+.gf[data-open] .gf-sheet:hover,.gf[data-open] .gf-sheet:focus-visible{ --up:16px;transition-delay:0s }
+.gf-paper{ --sheet:linear-gradient(180deg,#fff,#f1f1ec);--sheet-ink:#18181b;--sheet-line:rgba(24,24,27,.12) }
+.gf-sheet b{ font-size:13.5px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.gf-sheet small{ font:500 11px 'Fira Code',monospace;opacity:.7;white-space:nowrap }
+.gf-lines{ grid-column:1/-1;display:grid;gap:9px;margin-top:14px }
+.gf-lines i{ height:5px;border-radius:3px;background:var(--sheet-line) }
+.gf-lines i:nth-child(1){ height:9px;width:86% }.gf-lines i:nth-child(3){ width:64% }.gf-lines i:nth-child(4){ width:42% }
+.gf-badge{ left:122px;top:92px;width:96px;height:96px;padding:0;display:block;border-radius:0;background:none;box-shadow:none;overflow:visible;
+  --depth:0!important;--lift:2px;--spread:104px }
+.gf:hover .gf-badge,.gf:focus-within .gf-badge{ --lift:-40px;--spread:112px }
+.gf[data-open] .gf-badge{ --lift:-88px;--spread:122px;--fan:6deg }
+.gf-badge img{ width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)) }
+.gf-front{
+  position:absolute;left:0;top:74px;width:340px;height:198px;z-index:10;pointer-events:none;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  clip-path:path('M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z');transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--hinge));transition:transform .8s var(--spring);
 }
-.badge-card{
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  flex:1 1 260px;max-width:340px;
-  padding:1.6rem 1.3rem;
-  border:1px solid var(--rule2);
-  border-radius:16px;
-  transition:border-color .25s,transform .25s var(--ease),box-shadow .25s;
+.gf-tint{ position:absolute;inset:0;background:var(--tint) }
+.gf-hit{
+  position:absolute;left:0;right:0;bottom:0;height:60.7%;z-index:20;border-radius:20px;color:var(--h-fg);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 0 calc(28px*var(--k)) calc(28px*var(--k));text-align:left;
 }
-.badge-card:hover{
-  border-color:var(--red-rule);
-  transform:translateY(-4px);
-  box-shadow:0 16px 40px rgba(0,0,0,.25);
-}
-.badge-card img{ width:120px;height:120px;object-fit:contain;margin-bottom:1.1rem }
-.badge-card-title{ font-family:var(--display);font-size:1.05rem;color:var(--fg);margin-bottom:.3rem }
-.badge-card-issuer{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--red);margin-bottom:.7rem;
-}
-.badge-card-desc{ font-size:.86rem;color:var(--fg2);line-height:1.6 }
+.gf:not([data-open]) .gf-hit{ height:100% }
+.gf-hit:focus-visible{ outline:2px solid var(--h-lime);outline-offset:4px }
+.gf-title{ font-size:21px;font-weight:600;line-height:1.2 }
+.gf-meta{ font:500 13px/1.6 'Fira Code',monospace;opacity:.75 }
+.gf[data-open] .gf-title{ color:var(--h-lime) }
 
-/* ━━━━ CERTS — CARD GRID ━━━━ */
-.certs-list{
-  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
+.fp{ margin-top:3rem;animation:fpIn .45s cubic-bezier(.2,.8,.2,1) }
+.fp[hidden]{ display:none }
+@keyframes fpIn{ from{ opacity:0;transform:translateY(14px) } }
+.fp header{ display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem;margin-bottom:.6rem }
+.fp h3{ font:700 clamp(1.9rem,3.6vw,2.9rem)/1.1 'Fira Code',monospace;letter-spacing:-.05em;color:var(--h-lime) }
+.fp header p{ color:var(--h-muted) }
+.fp h4{ font-size:1.2rem;font-weight:600;line-height:1.3 }
+.fp ul p{ font-size:1rem;line-height:1.55;color:var(--h-soft) }
+.fp ul .fp-tech{ margin:.15rem 0 .5rem;font:500 .84rem/1.5 'Fira Code',monospace;color:var(--h-muted) }
+.fp-link,.fp-member{ display:inline-block;padding:.55rem 0;font-weight:600;font-size:.98rem;color:var(--h-lime) }
+.fp-link:hover{ text-decoration:underline;text-underline-offset:4px }
+.fp :focus-visible{ outline:2px solid var(--h-lime);outline-offset:3px }
+.fp-projects,.fp-certs{ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem }
+.fp-projects li{ padding:1.4rem 0 .9rem;border-bottom:1px solid var(--h-track) }
+.fp-badges{ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.8rem;padding-top:1.2rem }
+.fp-badges a{ display:block }
+.fp-badges img{ width:130px;height:130px;object-fit:contain;margin-bottom:1rem;transition:transform .25s }
+.fp-badges a:hover img{ transform:translateY(-6px) }
+.fp-badges h4{ font-size:1.08rem }
+.fp-certs li{ display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;border-bottom:1px solid var(--h-track) }
+.fp-certs summary{ display:grid;grid-template-columns:26px minmax(0,1fr);gap:1rem;align-items:center;padding:1rem 0;list-style:none;cursor:pointer }
+.fp-certs summary::-webkit-details-marker{ display:none }
+.fp-certs summary img{ filter:invert(1) }
+[data-theme="light"] .fp-certs summary img{ filter:none }
+.fp-certs b{ display:block;font-weight:600;line-height:1.35 }
+.fp-certs b::after{ content:'+';margin-left:.5rem;font:500 1.05em/1 'Fira Code',monospace;color:var(--h-muted) }
+.fp-certs details[open] b::after{ content:'−' }
+.fp-certs summary:hover b{ color:var(--h-lime) }
+.fp-certs small{ font-size:.88rem;line-height:1.4;color:var(--h-muted);display:block }
+.fp-certs details p{ padding:0 0 1.1rem 42px }
+.fp-certs .fp-link,.fp-certs .fp-member{ padding:1.35rem 0;font-size:.92rem }
+@media(max-width:960px){
+  .fp-badges{ grid-template-columns:minmax(0,1fr);gap:1.4rem }
+  .fp-badges a{ display:grid;grid-template-columns:84px minmax(0,1fr);gap:1.2rem }
+  .fp-badges img{ width:84px;height:84px;margin:0 }
+  .fp-projects,.fp-certs{ grid-template-columns:minmax(0,1fr) }
 }
-.cert-row{
-  display:flex;flex-direction:column;gap:.9rem;
-  padding:1.6rem 1.7rem;
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  position:relative;overflow:hidden;
-  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background .3s;
+@media(max-width:760px){
+  section#portfolio.folders{ padding:6.5rem 1rem 3rem }
+  /* En teléfono la etiqueta va debajo de la carpeta para poder leerse */
+  .gf{ margin-bottom:58px }
+  .gf .gf-hit,.gf:not([data-open]) .gf-hit{ height:auto;top:0;bottom:-58px;align-items:center;padding:0;text-align:center }
+  .gf-hit{ justify-content:flex-start!important }
+  .gf-hit::before{ content:'';flex:0 0 calc(326px*var(--k) + 8px) }
+  .gf-title{ font-size:14px;line-height:1.15 }
+  .gf-meta{ display:none }
+  .fp{ margin-top:1.6rem }
+  .fp-certs li{ grid-template-columns:minmax(0,1fr) }
+  .fp-certs .fp-link,.fp-certs .fp-member{ padding:0 0 1rem 42px }
+  .fp-certs summary{ padding-bottom:.4rem }
 }
-.cert-row::before{
-  content:'';
-  position:absolute;left:0;top:0;bottom:0;
-  width:3px;background:var(--grad);
-  transform:scaleY(0);transform-origin:bottom;
-  transition:transform .3s var(--ease);
-}
-.cert-row:hover{
-  transform:translateY(-4px);
-  border-color:var(--red-rule);
-  background:var(--red-dim);
-  box-shadow:0 16px 40px rgba(0,0,0,.28);
-}
-.cert-row:hover::before{ transform:scaleY(1) }
-.cert-num{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.1em;
-}
-.cert-name{font-size:1.1rem;font-weight:600;color:var(--fg);margin-bottom:.3rem}
-.cert-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.cert-issuer{font-family:var(--mono);font-size:.76rem;color:var(--fg3);letter-spacing:.04em}
-.cert-issuer-wrap{display:inline-flex;align-items:center;gap:.4rem}
-.cert-issuer-logo{width:14px;height:14px;object-fit:contain;flex-shrink:0}
-.cert-status{
-  font-family:var(--mono);font-size:.72rem;
-  color:var(--red);letter-spacing:.06em;text-transform:uppercase;
-  border:1px solid var(--red-rule);padding:.1rem .5rem;border-radius:999px;
-}
-.cert-desc{font-size:.95rem;color:var(--fg2);line-height:1.8}
-.cert-link{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.04em;
-  display:flex;align-items:center;gap:.3rem;white-space:nowrap;
-  transition:gap .15s;
-  margin-top:auto;
-}
-.cert-link:hover{gap:.55rem}
-
-/* ━━━━ PROJECTS — CARD GRID ━━━━ */
-.proj-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
-}
-.proj-card{
-  padding:2rem;
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  transition:background .25s,transform .3s var(--ease),box-shadow .3s,border-color .3s;
-  display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
-}
-.proj-card::after{
-  content:'';
-  position:absolute;top:0;left:0;right:0;height:3px;
-  background:var(--grad);transform:scaleX(0);transform-origin:left;
-  transition:transform .3s var(--ease);
-}
-.proj-card::before{
-  content:'';
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at top left, rgba(111,195,234,.1) 0%, transparent 65%);
-  opacity:0;
-  transition:opacity .35s;
-  pointer-events:none;
-}
-.proj-card:hover::after{transform:scaleX(1)}
-.proj-card:hover::before{ opacity:1 }
-.proj-card:hover{
-  background:var(--red-dim);
-  transform:translateY(-5px);
-  box-shadow:0 18px 48px rgba(0,0,0,.35), 0 0 0 1px var(--red-rule);
-  z-index:1;
-}
-.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.3rem}
-.proj-num{font-family:var(--mono);font-size:.78rem;color:var(--red);letter-spacing:.1em}
-.proj-tech{
-  font-family:var(--mono);font-size:.68rem;
-  color:var(--fg3);letter-spacing:.05em;
-  border:1px solid var(--rule2);padding:.2rem .6rem;border-radius:999px;
-}
-.proj-title{
-  font-family:var(--display);font-size:1.6rem;letter-spacing:.04em;
-  color:var(--fg);margin-bottom:.6rem;transition:color .2s;
-}
-.proj-card:hover .proj-title{color:var(--red)}
-.proj-desc{font-size:1rem;color:var(--fg2);line-height:1.85;flex:1}
-.proj-foot{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
-  margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);
-}
-.proj-cta{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.05em;text-transform:uppercase;
-  display:flex;align-items:center;gap:.35rem;transition:gap .15s;
-}
-.proj-cta:hover{gap:.6rem}
-.proj-tags{display:flex;gap:.4rem;flex-wrap:wrap}
-.p-tag{font-family:var(--mono);font-size:.64rem;color:var(--fg3);letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){ .gf *,.fp{ transition:none!important;animation:none!important }.gf-tilt{ transform:none } }
 
 /* ━━━━ CONTACT ━━━━ */
 #contact{ position:relative;overflow:hidden }
@@ -855,10 +821,6 @@ footer::before{
   .about-grid{grid-template-columns:1fr;gap:3rem}
   .contact-layout{grid-template-columns:1fr;gap:3rem}
   .sec-aside{display:none}
-  .proj-grid{grid-template-columns:1fr}
-  .certs-list{grid-template-columns:1fr}
-  .badge-card{flex-basis:100%}
-  .badges-panel{padding:1.6rem 1.4rem 1.8rem}
   .section-header{
     grid-template-columns:auto 1fr;
     gap:.8rem;
@@ -873,16 +835,9 @@ footer::before{
   .sec-title{font-size:clamp(1.7rem,7.5vw,2.4rem)}
   .sec-index{font-size:.72rem}
   .section-header{gap:.6rem;padding-bottom:1rem;margin-bottom:2rem}
-  .cert-row{padding:1.2rem 1.3rem}
-  .cert-name{font-size:1rem;word-break:break-word}
-  .cert-desc{font-size:.93rem}
-  .cert-issuer{font-size:.72rem}
   .about-text p{font-size:1rem}
   .sk-pill,.sk-pill-soft{font-size:.8rem;padding:.6rem 1.05rem;word-break:break-word}
   .skills-layout,.soft-skills-layout{gap:.6rem}
-  .proj-title{font-size:1.25rem}
-  .proj-desc{font-size:.95rem}
-  .proj-card{padding:1.4rem}
   .ch-platform{font-size:.96rem;word-break:break-word}
   .ch-handle{font-size:.72rem}
   .contact-note{font-size:1rem}
@@ -1028,260 +983,258 @@ footer::before{
 
 
 
-<!-- ━━━━ CERTIFICATES ━━━━ -->
-<section id="certificados" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">03</span>
-      <h2 class="sec-title" data-k="certs.title"></h2>
-      <span class="sec-aside" data-k="certs.aside"></span>
-    </div>
-
-    <div class="badges-panel rv">
-      <div class="badges-panel-head">
-        <h3 data-k="certs.verified.title"></h3>
-        <p data-k="certs.verified.sub"></p>
-      </div>
-      <div class="badges-grid">
-        <a class="badge-card" href="https://www.credly.com/badges/b2e906b7-c7de-4767-9734-63a9713fc35b/public_url" target="_blank">
-          <img src="assets/aws-academy-graduate-cloud-foundations-training-bad.png" alt="AWS Academy Cloud Foundations badge">
-          <div class="badge-card-title" data-k="cert7.name"></div>
-          <div class="badge-card-issuer">AWS Academy</div>
-          <p class="badge-card-desc" data-k="cert7.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/7b24a0c8-7fce-42ce-954b-8aeec0fa0e07/public_url" target="_blank">
-          <img src="assets/aws-academy-graduate-cloud-operations-training-badg.png" alt="AWS Academy Cloud Operations badge">
-          <div class="badge-card-title" data-k="cert11.name"></div>
-          <div class="badge-card-issuer">AWS Academy</div>
-          <p class="badge-card-desc" data-k="cert11.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/a221a632-0f66-4feb-a754-b09ac987fe00/public_url" target="_blank">
-          <img src="assets/aws-academy-graduate-generative-ai-foundations-trai.png" alt="AWS Academy Generative AI Foundations badge">
-          <div class="badge-card-title" data-k="cert12.name"></div>
-          <div class="badge-card-issuer">AWS Academy</div>
-          <p class="badge-card-desc" data-k="cert12.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/75f1d0c1-72d6-44a8-8b63-cee5e04e438c/public_url" target="_blank">
-          <img src="assets/google_ai.png" alt="Google AI Professional Certificate badge">
-          <div class="badge-card-title" data-k="cert13.name"></div>
-          <div class="badge-card-issuer">Google</div>
-          <p class="badge-card-desc" data-k="cert13.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/e91a3112-a314-4750-8520-2d6c3e29ba84/linked_in_profile" target="_blank">
-          <img src="assets/network-technician-career-path.png" alt="Cisco Network Technician Career Path badge">
-          <div class="badge-card-title" data-k="cert9.name"></div>
-          <div class="badge-card-issuer">Cisco Networking Academy</div>
-          <p class="badge-card-desc" data-k="cert9.desc"></p>
-        </a>
-      </div>
-    </div>
-
-    <div class="certs-list">
-      <div class="cert-row rv d1">
-        <div class="cert-num">C·01</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert1.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/platzi" alt="Platzi"><span class="cert-issuer">Platzi</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
+<!-- ━━━━ CARPETAS: PROYECTOS · INSIGNIAS · CERTIFICADOS ━━━━ -->
+<section id="portfolio" class="folders">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs></svg>
+  <div class="folders-in">
+    <div class="gf-row" id="gfRow">
+      <div class="gf" data-folder="proyectos" data-open>
+        <div class="gf-stage"><div class="gf-tilt">
+          <div class="gf-shadow"></div>
+          <div class="gf-back"><img src="assets/folders/proyectos.webp" alt="" width="364" height="296"/></div>
+          <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true"><path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"/></svg>
+          <div class="gf-files">
+            <a class="gf-sheet " href="https://github.com/carlosalfonso070717-blip/Proyecto-de-Casino-en-POO-con-Java.git" target="_blank" rel="noopener noreferrer" style="--slot:-1.0;--depth:3;--jx:-4px;--jr:-1.1deg;z-index:1"><b data-k="p3.name"></b><small>Java · OOP</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+            <a class="gf-sheet " href="https://github.com/carlosalfonso070717-blip/market-backend.git" target="_blank" rel="noopener noreferrer" style="--slot:-0.333;--depth:2;--jx:3px;--jr:0.8deg;z-index:2"><b data-k="p5.name"></b><small>Java · Spring Boot</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+            <a class="gf-sheet " href="https://github.com/carlosalfonso070717-blip/DojoFlow.Oficial.git" target="_blank" rel="noopener noreferrer" style="--slot:0.333;--depth:1;--jx:-2px;--jr:-0.5deg;z-index:3"><b data-k="p4.name"></b><small>C# · AWS</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+            <a class="gf-sheet " href="https://github.com/carlosalfonso070717-blip/AI-AGENT-NETICA" target="_blank" rel="noopener noreferrer" style="--slot:1.0;--depth:0;--jx:4px;--jr:0.6deg;z-index:4"><b data-k="p8.name"></b><small>n8n · IA</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
           </div>
-          <p class="cert-desc" data-k="cert1.desc"></p>
-        </div>
-        <a class="cert-link" href="https://platzi.com/p/carlosalfonso070717/curso/12199-course/diploma/detalle/" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d2">
-        <div class="cert-num">C·02</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert4.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/platzi" alt="Platzi"><span class="cert-issuer">Platzi</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
+          <div class="gf-front">
+            <div class="gf-tint"></div>
+            <svg class="gf-rim" viewBox="0 0 340 198" aria-hidden="true"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z" stroke="url(#gfRim)"/></svg>
           </div>
-          <p class="cert-desc" data-k="cert4.desc"></p>
-        </div>
-        <a class="cert-link" href="https://platzi.com/p/carlosalfonso070717/curso/4656-backend/diploma/detalle/" target="_blank" data-k="cert.see"></a>
+        </div></div>
+        <button class="gf-hit" type="button" aria-expanded="true" aria-controls="panel-proyectos">
+          <span class="gf-title" data-k="proj.title"></span>
+          <span class="gf-meta">8 <span data-k="folder.items"></span></span>
+        </button>
       </div>
-      <div class="cert-row rv d3">
-        <div class="cert-num">C·03</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert.python.title"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/hackerrank" alt="HackerRank"><span class="cert-issuer" data-k="cert.python.issuer"></span></span>
-            <span class="cert-status" data-k="cert.python.status"></span>
+      <div class="gf" data-folder="insignias">
+        <div class="gf-stage"><div class="gf-tilt">
+          <div class="gf-shadow"></div>
+          <div class="gf-back"><img src="assets/folders/insignias.webp" alt="" width="364" height="296"/></div>
+          <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true"><path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"/></svg>
+          <div class="gf-files">
+            <a class="gf-sheet gf-badge" href="https://www.credly.com/badges/b2e906b7-c7de-4767-9734-63a9713fc35b/public_url" target="_blank" rel="noopener noreferrer" style="--slot:-1.0;--depth:4;--jx:-4px;--jr:-1.1deg;z-index:1"><img src="assets/aws-academy-graduate-cloud-foundations-training-bad.png" alt="AWS Academy Cloud Foundations badge" loading="lazy"/></a>
+            <a class="gf-sheet gf-badge" href="https://www.credly.com/badges/7b24a0c8-7fce-42ce-954b-8aeec0fa0e07/public_url" target="_blank" rel="noopener noreferrer" style="--slot:-0.5;--depth:3;--jx:3px;--jr:0.8deg;z-index:2"><img src="assets/aws-academy-graduate-cloud-operations-training-badg.png" alt="AWS Academy Cloud Operations badge" loading="lazy"/></a>
+            <a class="gf-sheet gf-badge" href="https://www.credly.com/badges/a221a632-0f66-4feb-a754-b09ac987fe00/public_url" target="_blank" rel="noopener noreferrer" style="--slot:0.0;--depth:2;--jx:-2px;--jr:-0.5deg;z-index:3"><img src="assets/aws-academy-graduate-generative-ai-foundations-trai.png" alt="AWS Academy Generative AI Foundations badge" loading="lazy"/></a>
+            <a class="gf-sheet gf-badge" href="https://www.credly.com/badges/75f1d0c1-72d6-44a8-8b63-cee5e04e438c/public_url" target="_blank" rel="noopener noreferrer" style="--slot:0.5;--depth:1;--jx:4px;--jr:0.6deg;z-index:4"><img src="assets/google_ai.png" alt="Google AI Professional Certificate badge" loading="lazy"/></a>
+            <a class="gf-sheet gf-badge" href="https://www.credly.com/badges/e91a3112-a314-4750-8520-2d6c3e29ba84/linked_in_profile" target="_blank" rel="noopener noreferrer" style="--slot:1.0;--depth:0;--jx:0px;--jr:-0.7deg;z-index:5"><img src="assets/network-technician-career-path.png" alt="Cisco Network Technician Career Path badge" loading="lazy"/></a>
           </div>
-          <p class="cert-desc" data-k="cert.python.desc"></p>
-        </div>
-        <a href="https://www.hackerrank.com/certificates/iframe/615dd8f1105f" target="_blank" class="cert-link" data-k="cert.see"></a>
+          <div class="gf-front">
+            <div class="gf-tint"></div>
+            <svg class="gf-rim" viewBox="0 0 340 198" aria-hidden="true"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z" stroke="url(#gfRim)"/></svg>
+          </div>
+        </div></div>
+        <button class="gf-hit" type="button" aria-expanded="false" aria-controls="panel-insignias">
+          <span class="gf-title" data-k="certs.verified.title"></span>
+          <span class="gf-meta">5 <span data-k="folder.items"></span></span>
+        </button>
       </div>
-      <div class="cert-row rv d4">
-        <div class="cert-num">C·04</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert3.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/datacamp" alt="DataCamp"><span class="cert-issuer">DataCamp</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
+      <div class="gf" data-folder="certificados">
+        <div class="gf-stage"><div class="gf-tilt">
+          <div class="gf-shadow"></div>
+          <div class="gf-back"><img src="assets/folders/certificados.webp" alt="" width="364" height="296"/></div>
+          <svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true"><path d="M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z"/></svg>
+          <div class="gf-files">
+            <a class="gf-sheet gf-paper" href="https://www.datacamp.com/completed/statement-of-accomplishment/track/731b39396b21f42de5daff041e207d00887efacc" target="_blank" rel="noopener noreferrer" style="--slot:-1.0;--depth:3;--jx:-4px;--jr:-1.1deg;z-index:1"><b data-k="cert6.name"></b><small>DataCamp</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+            <a class="gf-sheet gf-paper" href="https://platzi.com/p/carlosalfonso070717/curso/4656-backend/diploma/detalle/" target="_blank" rel="noopener noreferrer" style="--slot:-0.333;--depth:2;--jx:3px;--jr:0.8deg;z-index:2"><b data-k="cert4.name"></b><small>Platzi</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+            <a class="gf-sheet gf-paper" href="https://www.sololearn.com/certificates/CC-IH05GJSJ" target="_blank" rel="noopener noreferrer" style="--slot:0.333;--depth:1;--jx:-2px;--jr:-0.5deg;z-index:3"><b data-k="cert10.name"></b><small>Sololearn</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
+            <a class="gf-sheet gf-paper" href="assets/cert-datacamp-python-dsa.pdf" download="Certificado_DataCamp_Carlos_Llanes.pdf" target="_blank" rel="noopener noreferrer" style="--slot:1.0;--depth:0;--jx:4px;--jr:0.6deg;z-index:4"><b data-k="cert3.name"></b><small>DataCamp</small><span class="gf-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
           </div>
-          <p class="cert-desc" data-k="cert3.desc"></p>
-        </div>
-        <a class="cert-link" href="assets/cert-datacamp-python-dsa.pdf" download="Certificado_DataCamp_Carlos_Llanes.pdf" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d5">
-        <div class="cert-num">C·05</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert6.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/datacamp" alt="DataCamp"><span class="cert-issuer">DataCamp</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
+          <div class="gf-front">
+            <div class="gf-tint"></div>
+            <svg class="gf-rim" viewBox="0 0 340 198" aria-hidden="true"><path d="M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z" stroke="url(#gfRim)"/></svg>
           </div>
-          <p class="cert-desc" data-k="cert6.desc"></p>
-        </div>
-        <a class="cert-link" href="https://www.datacamp.com/completed/statement-of-accomplishment/track/731b39396b21f42de5daff041e207d00887efacc" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d1">
-        <div class="cert-num">C·06</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert8.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/platzi" alt="Platzi"><span class="cert-issuer">Platzi</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert8.desc"></p>
-        </div>
-        <a class="cert-link" href="https://platzi.com/p/carlosalfonso070717/curso/12689-fundamentos-dotnet/diploma/detalle/" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d2">
-        <div class="cert-num">C·07</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert10.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/sololearn" alt="Sololearn"><span class="cert-issuer">Sololearn</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert10.desc"></p>
-        </div>
-        <a class="cert-link" href="https://www.sololearn.com/certificates/CC-IH05GJSJ" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d3">
-        <div class="cert-num">C·08</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert2.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/ieee" alt="IEEE"><span class="cert-issuer">Institute of Electrical and Electronics Engineers</span></span>
-            <span class="cert-status" data-k="cert.active"></span>
-          </div>
-          <p class="cert-desc" data-k="cert2.desc"></p>
-        </div>
-        <span class="cert-link" style="color:var(--fg3)" data-k="cert.member"></span>
+        </div></div>
+        <button class="gf-hit" type="button" aria-expanded="false" aria-controls="panel-certificados">
+          <span class="gf-title" data-k="certs.title"></span>
+          <span class="gf-meta">8 <span data-k="folder.items"></span></span>
+        </button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ━━━━ PROJECTS ━━━━ -->
-<section id="portfolio">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">04</span>
-      <h2 class="sec-title" data-k="proj.title"></h2>
-      <span class="sec-aside" data-k="proj.aside"></span>
+    <div class="fp" id="panel-proyectos">
+      <header><h3 data-k="proj.title"></h3><p data-k="proj.aside"></p></header>
+      <ul class="fp-projects">
+        <li>
+          <h4 data-k="p1.name"></h4>
+          <p class="fp-tech">Java · OOP · GitHub</p>
+          <p data-k="p1.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/Trabajo-con-Java.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p2.name"></h4>
+          <p class="fp-tech">HTML · CSS · JS · Frontend</p>
+          <p data-k="p2.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/Portafolio-de-Evidencias.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p3.name"></h4>
+          <p class="fp-tech">Java · OOP · GitHub</p>
+          <p data-k="p3.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/Proyecto-de-Casino-en-POO-con-Java.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p4.name"></h4>
+          <p class="fp-tech">C# · AWS · HTML · JS</p>
+          <p data-k="p4.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/DojoFlow.Oficial.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p5.name"></h4>
+          <p class="fp-tech">Java · Spring Boot · PostgreSQL</p>
+          <p data-k="p5.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/market-backend.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p6.name"></h4>
+          <p class="fp-tech">Java · Spring Boot · PostgreSQL</p>
+          <p data-k="p6.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/hotel-backend.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p7.name"></h4>
+          <p class="fp-tech">C# · HTML</p>
+          <p data-k="p7.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/ArqSoft-S03-Carlos.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+        <li>
+          <h4 data-k="p8.name"></h4>
+          <p class="fp-tech">n8n · IA · WhatsApp Business API</p>
+          <p data-k="p8.desc"></p>
+          <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/AI-AGENT-NETICA" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
+        </li>
+      </ul>
     </div>
-    <div class="proj-grid">
-      <div class="proj-card rv d1">
-        <div class="proj-header">
-          <span class="proj-num">P·01</span>
-          <span class="proj-tech">Java</span>
-        </div>
-        <div class="proj-title" data-k="p1.name"></div>
-        <p class="proj-desc"  data-k="p1.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/Trabajo-con-Java.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">OOP</span><span class="p-tag">·</span><span class="p-tag">GitHub</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d2">
-        <div class="proj-header">
-          <span class="proj-num">P·02</span>
-          <span class="proj-tech">HTML · CSS · JS</span>
-        </div>
-        <div class="proj-title" data-k="p2.name"></div>
-        <p class="proj-desc"  data-k="p2.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/Portafolio-de-Evidencias.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">Frontend</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d3" style="grid-column:1/-1">
-        <div class="proj-header">
-          <span class="proj-num">P·03</span>
-          <span class="proj-tech">Java · OOP</span>
-        </div>
-        <div class="proj-title" data-k="p3.name"></div>
-        <p class="proj-desc"  data-k="p3.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/Proyecto-de-Casino-en-POO-con-Java.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">OOP</span><span class="p-tag">·</span><span class="p-tag">Java</span><span class="p-tag">·</span><span class="p-tag">GitHub</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d4">
-        <div class="proj-header">
-          <span class="proj-num">P·04</span>
-          <span class="proj-tech">C# · AWS</span>
-        </div>
-        <div class="proj-title" data-k="p4.name"></div>
-        <p class="proj-desc"  data-k="p4.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/DojoFlow.Oficial.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">C#</span><span class="p-tag">·</span><span class="p-tag">HTML</span><span class="p-tag">·</span><span class="p-tag">JS</span><span class="p-tag">·</span><span class="p-tag">AWS</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d5">
-        <div class="proj-header">
-          <span class="proj-num">P·05</span>
-          <span class="proj-tech">Java · Spring Boot</span>
-        </div>
-        <div class="proj-title" data-k="p5.name"></div>
-        <p class="proj-desc"  data-k="p5.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/market-backend.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">Spring Boot</span><span class="p-tag">·</span><span class="p-tag">PostgreSQL</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d1">
-        <div class="proj-header">
-          <span class="proj-num">P·06</span>
-          <span class="proj-tech">Java · Spring Boot</span>
-        </div>
-        <div class="proj-title" data-k="p6.name"></div>
-        <p class="proj-desc"  data-k="p6.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/hotel-backend.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">Spring Boot</span><span class="p-tag">·</span><span class="p-tag">PostgreSQL</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d2">
-        <div class="proj-header">
-          <span class="proj-num">P·07</span>
-          <span class="proj-tech">C# · HTML</span>
-        </div>
-        <div class="proj-title" data-k="p7.name"></div>
-        <p class="proj-desc"  data-k="p7.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/ArqSoft-S03-Carlos.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">C#</span><span class="p-tag">·</span><span class="p-tag">HTML</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d3" style="grid-column:1/-1">
-        <div class="proj-header">
-          <span class="proj-num">P·08</span>
-          <span class="proj-tech">n8n · IA</span>
-        </div>
-        <div class="proj-title" data-k="p8.name"></div>
-        <p class="proj-desc"  data-k="p8.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/AI-AGENT-NETICA" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">n8n</span><span class="p-tag">·</span><span class="p-tag">IA</span><span class="p-tag">·</span><span class="p-tag">WhatsApp Business API</span></div>
-        </div>
-      </div>
+    <div class="fp" id="panel-insignias" hidden>
+      <header><h3 data-k="certs.verified.title"></h3><p data-k="certs.verified.sub"></p></header>
+      <ul class="fp-badges">
+        <li><a href="https://www.credly.com/badges/b2e906b7-c7de-4767-9734-63a9713fc35b/public_url" target="_blank" rel="noopener noreferrer">
+          <img src="assets/aws-academy-graduate-cloud-foundations-training-bad.png" alt="AWS Academy Cloud Foundations badge" width="120" height="120" loading="lazy"/>
+          <div>
+            <h4 data-k="cert7.name"></h4>
+            <p class="fp-tech">AWS Academy</p>
+            <p data-k="cert7.desc"></p>
+          </div>
+        </a></li>
+        <li><a href="https://www.credly.com/badges/7b24a0c8-7fce-42ce-954b-8aeec0fa0e07/public_url" target="_blank" rel="noopener noreferrer">
+          <img src="assets/aws-academy-graduate-cloud-operations-training-badg.png" alt="AWS Academy Cloud Operations badge" width="120" height="120" loading="lazy"/>
+          <div>
+            <h4 data-k="cert11.name"></h4>
+            <p class="fp-tech">AWS Academy</p>
+            <p data-k="cert11.desc"></p>
+          </div>
+        </a></li>
+        <li><a href="https://www.credly.com/badges/a221a632-0f66-4feb-a754-b09ac987fe00/public_url" target="_blank" rel="noopener noreferrer">
+          <img src="assets/aws-academy-graduate-generative-ai-foundations-trai.png" alt="AWS Academy Generative AI Foundations badge" width="120" height="120" loading="lazy"/>
+          <div>
+            <h4 data-k="cert12.name"></h4>
+            <p class="fp-tech">AWS Academy</p>
+            <p data-k="cert12.desc"></p>
+          </div>
+        </a></li>
+        <li><a href="https://www.credly.com/badges/75f1d0c1-72d6-44a8-8b63-cee5e04e438c/public_url" target="_blank" rel="noopener noreferrer">
+          <img src="assets/google_ai.png" alt="Google AI Professional Certificate badge" width="120" height="120" loading="lazy"/>
+          <div>
+            <h4 data-k="cert13.name"></h4>
+            <p class="fp-tech">Google</p>
+            <p data-k="cert13.desc"></p>
+          </div>
+        </a></li>
+        <li><a href="https://www.credly.com/badges/e91a3112-a314-4750-8520-2d6c3e29ba84/linked_in_profile" target="_blank" rel="noopener noreferrer">
+          <img src="assets/network-technician-career-path.png" alt="Cisco Network Technician Career Path badge" width="120" height="120" loading="lazy"/>
+          <div>
+            <h4 data-k="cert9.name"></h4>
+            <p class="fp-tech">Cisco Networking Academy</p>
+            <p data-k="cert9.desc"></p>
+          </div>
+        </a></li>
+      </ul>
+    </div>
+    <div class="fp" id="panel-certificados" hidden>
+      <header><h3 data-k="certs.title"></h3><p data-k="certs.aside"></p></header>
+      <ul class="fp-certs">
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/platzi.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert1.name"></b><small>Platzi · <span data-k="cert.verified"></span></small></span>
+            </summary>
+            <p data-k="cert1.desc"></p>
+          </details>
+          <a class="fp-link" href="https://platzi.com/p/carlosalfonso070717/curso/12199-course/diploma/detalle/" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/platzi.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert4.name"></b><small>Platzi · <span data-k="cert.verified"></span></small></span>
+            </summary>
+            <p data-k="cert4.desc"></p>
+          </details>
+          <a class="fp-link" href="https://platzi.com/p/carlosalfonso070717/curso/4656-backend/diploma/detalle/" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/hackerrank.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert.python.title"></b><small>HackerRank · <span data-k="cert.python.status"></span></small></span>
+            </summary>
+            <p data-k="cert.python.desc"></p>
+          </details>
+          <a class="fp-link" href="https://www.hackerrank.com/certificates/iframe/615dd8f1105f" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/datacamp.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert3.name"></b><small>DataCamp · <span data-k="cert.verified"></span></small></span>
+            </summary>
+            <p data-k="cert3.desc"></p>
+          </details>
+          <a class="fp-link" href="assets/cert-datacamp-python-dsa.pdf" download="Certificado_DataCamp_Carlos_Llanes.pdf" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/datacamp.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert6.name"></b><small>DataCamp · <span data-k="cert.verified"></span></small></span>
+            </summary>
+            <p data-k="cert6.desc"></p>
+          </details>
+          <a class="fp-link" href="https://www.datacamp.com/completed/statement-of-accomplishment/track/731b39396b21f42de5daff041e207d00887efacc" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/platzi.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert8.name"></b><small>Platzi · <span data-k="cert.verified"></span></small></span>
+            </summary>
+            <p data-k="cert8.desc"></p>
+          </details>
+          <a class="fp-link" href="https://platzi.com/p/carlosalfonso070717/curso/12689-fundamentos-dotnet/diploma/detalle/" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/sololearn.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert10.name"></b><small>Sololearn · <span data-k="cert.verified"></span></small></span>
+            </summary>
+            <p data-k="cert10.desc"></p>
+          </details>
+          <a class="fp-link" href="https://www.sololearn.com/certificates/CC-IH05GJSJ" target="_blank" rel="noopener noreferrer" data-k="cert.see"></a>
+        </li>
+        <li>
+          <details>
+            <summary>
+              <img src="assets/icons/ieee.svg" alt="" width="26" height="26" loading="lazy"/>
+              <span><b data-k="cert2.name"></b><small>Institute of Electrical and Electronics Engineers · <span data-k="cert.active"></span></small></span>
+            </summary>
+            <p data-k="cert2.desc"></p>
+          </details>
+          <span class="fp-member" data-k="cert.member"></span>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1290,7 +1243,7 @@ footer::before{
 <section id="gallery" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">05</span>
+      <span class="sec-index">03</span>
       <h2 class="sec-title" data-k="gallery.title"></h2>
       <span class="sec-aside" data-k="gallery.aside"></span>
     </div>
@@ -1334,7 +1287,7 @@ footer::before{
 <section id="contact" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">06</span>
+      <span class="sec-index">04</span>
       <h2 class="sec-title" data-k="contact.title"></h2>
     </div>
     <div class="contact-layout">
@@ -1529,7 +1482,7 @@ const T = {
     'contact.form.name':'Tu nombre','contact.form.email':'Tu email','contact.form.subject':'Asunto','contact.form.message':'Mensaje','contact.form.send':'Enviar mensaje',
     'contact.form.sending':'Enviando...','contact.form.success':'¡Mensaje enviado! Te responderé pronto.','contact.form.error':'Hubo un error al enviar. Intenta de nuevo o escríbeme directo a mi correo.',
     'footer.top':'↑ Volver arriba',
-    'nav.gallery':'Galería',
+    'folder.items':'elementos','nav.gallery':'Galería',
     'gallery.title':'Galería','gallery.aside':'Logros & eventos',
     'gallery.badge':'1er Lugar','gallery.item1.title':'Buildathon','gallery.item1.sub':'Tecnológico de Software · Happ3n',
     'gallery.badge2':'Talento Destacado',
@@ -1584,7 +1537,7 @@ const T = {
     'contact.form.name':'Your name','contact.form.email':'Your email','contact.form.subject':'Subject','contact.form.message':'Message','contact.form.send':'Send message',
     'contact.form.sending':'Sending...','contact.form.success':'Message sent! I\'ll reply soon.','contact.form.error':'Something went wrong. Try again or email me directly.',
     'footer.top':'↑ Back to top',
-    'nav.gallery':'Gallery',
+    'folder.items':'items','nav.gallery':'Gallery',
     'gallery.title':'Gallery','gallery.aside':'Achievements & events',
     'gallery.badge':'1st Place','gallery.item1.title':'Buildathon','gallery.item1.sub':'Tecnológico de Software · Happ3n',
     'gallery.badge2':'Featured Talent',
@@ -1706,25 +1659,52 @@ const obs = new IntersectionObserver((entries)=>{
 },{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 
-// ━━━━ 3D TILT ON CARDS ━━━━
-if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-  const tiltMax = 7;
-  document.querySelectorAll('.cert-row, .proj-card').forEach(card=>{
-    card.style.transition = card.style.transition || 'transform .15s ease-out';
-    card.addEventListener('mousemove', e=>{
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = ((py - 0.5) * -tiltMax).toFixed(2);
-      const ry = ((px - 0.5) * tiltMax).toFixed(2);
-      card.style.transition = 'transform .08s linear';
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', ()=>{
-      card.style.transition = 'transform .4s var(--ease)';
-      card.style.transform = '';
-    });
+// ━━━━ CARPETAS ━━━━
+const gfRow = document.getElementById('gfRow');
+const folders = [...gfRow.children];
+const phone = window.matchMedia('(max-width:760px)');
+function openFolder(id){
+  folders.forEach(f=>{
+    const on = f.dataset.folder === id;
+    f.toggleAttribute('data-open', on);
+    f.querySelector('.gf-hit').setAttribute('aria-expanded', on);
+    // En teléfono las hojas son decorativas: se usa la lista de abajo
+    f.querySelector('.gf-files').inert = !on || phone.matches;
+    document.getElementById('panel-' + f.dataset.folder).hidden = !on;
   });
+}
+function sizeFolders(){
+  const w = gfRow.clientWidth, gap = w < 730 ? 12 : 32;
+  const k = Math.min(1, (w - gap * 2) / 3 / 340);
+  folders.forEach(f=>f.style.setProperty('--k', k.toFixed(4)));
+}
+new ResizeObserver(sizeFolders).observe(gfRow);
+sizeFolders();
+folders.forEach(f=>{
+  f.querySelector('.gf-hit').addEventListener('click', ()=>openFolder(f.hasAttribute('data-open') ? null : f.dataset.folder));
+  f.addEventListener('pointermove', e=>{
+    if(e.pointerType === 'touch') return;
+    const r = f.getBoundingClientRect();
+    f.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    f.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+  f.addEventListener('pointerleave', ()=>{ f.style.setProperty('--px', 0); f.style.setProperty('--py', 0); });
+});
+openFolder('proyectos');
+// Los enlaces "Proyectos" y "Certificados" llevan a su carpeta ya abierta
+const FOLDER_LINKS = {'#portfolio':'proyectos', '#certificados':'certificados'};
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]');
+  const id = a && FOLDER_LINKS[a.getAttribute('href')];
+  if(!id) return;
+  e.preventDefault();
+  openFolder(id);
+  history.pushState(null, '', a.getAttribute('href'));
+  document.getElementById('portfolio').scrollIntoView();
+});
+if(FOLDER_LINKS[location.hash]){
+  openFolder(FOLDER_LINKS[location.hash]);
+  document.getElementById('portfolio').scrollIntoView();
 }
 
 // ━━━━ GALLERY CAROUSEL ━━━━
