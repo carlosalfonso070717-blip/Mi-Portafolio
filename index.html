@@ -24,7 +24,7 @@
 <meta name="twitter:title"       content="Carlos Alfonso Llanes Rodríguez · Desarrollador de Software"/>
 <meta name="twitter:description" content="Estudiante de Desarrollo de Software apasionado por Java, QA/Testing y buenas prácticas. Miembro IEEE. Mérida, Yucatán."/>
 <meta name="twitter:image"       content="https://carlosllanes.vercel.app/assets/carlos-profile.jpeg"/>
-<meta name="theme-color" id="themeColor" content="#070d0f"/>
+<meta name="theme-color" id="themeColor" content="#62bfd8"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,2182 +53,395 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<style>
-/* ━━━━ DESIGN SYSTEM — CODE RAIN ━━━━
-   Deep blue-teal + sky blue / pistachio accent. Glass surfaces, ambient code rain, dev aesthetic.
-━━━━━━━━━━━━━━━━━━━━━━━━ */
-:root {
-  --bg:      #070d0f;
-  --bg2:     #0e1619;
-  --bg3:     #131f22;
-  --red:     #6fc3ea;
-  --accent2: #a4d99c;
-  --grad:    linear-gradient(135deg, var(--red), var(--accent2));
-  --red-dim: rgba(111,195,234,.12);
-  --red-rule:rgba(111,195,234,.35);
-  --fg:      #eef5f3;
-  --fg2:     #b3c2c0;
-  --fg3:     #75827f;
-  --rule:    rgba(255,255,255,.08);
-  --rule2:   rgba(255,255,255,.14);
-  --glass:   rgba(255,255,255,.04);
-  --radius:  18px;
-  --display: 'Bebas Neue', sans-serif;
-  --sans:    'DM Sans', sans-serif;
-  --mono:    'JetBrains Mono', monospace;
-  --ease:    cubic-bezier(.22,1,.36,1);
-}
-
-[data-theme="light"]{
-  --bg:      #f4faf6;
-  --bg2:     #ffffff;
-  --bg3:     #e7f3ec;
-  --fg:      #101615;
-  --fg2:     #4c5957;
-  --fg3:     #a9b8b5;
-  --rule:    rgba(10,30,25,.08);
-  --rule2:   rgba(10,30,25,.15);
-  --glass:   rgba(10,30,25,.03);
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{
-  scroll-behavior:smooth;
-  background:var(--bg);
-}
-body{
-  background:var(--bg);
-  color:var(--fg);
-  font-family:var(--sans);
-  font-size:17px;
-  line-height:1.75;
-  overflow-x:hidden;
-  transition:background .3s,color .3s;
-  position:relative;
-  isolation:isolate;
-}
-a{color:inherit;text-decoration:none}
-img{display:block}
-button{cursor:pointer;border:none;background:none;font-family:inherit}
-ul{list-style:none}
-
-/* ━━━━ CUSTOM CURSOR ━━━━ */
-* { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M4 2 L4 16 L7.5 12.5 L10.5 18 L13 17 L10 11.5 L15 11.5 Z' fill='%236fc3ea' stroke='%23000' stroke-width='0.8'/%3E%3C/svg%3E") 4 2, auto !important; }
-
-/* ━━━━ SCROLLBAR ━━━━ */
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(to bottom, var(--red), var(--accent2));border-radius:2px}
-
-/* ━━━━ CODE RAIN BACKGROUND ━━━━ */
-#rain-bg{
-  position:fixed;inset:0;z-index:-2;
-  width:100%;height:100%;
-  pointer-events:none;
-  opacity:.5;
-  transition:opacity .4s;
-}
-[data-theme="light"] #rain-bg{ opacity:.32 }
-body::after{
-  content:'';
-  position:fixed;inset:0;z-index:-1;
-  background:linear-gradient(180deg, var(--bg) 0%, rgba(7,13,15,.55) 55%, var(--bg) 100%);
-  pointer-events:none;
-}
-[data-theme="light"] body::after{
-  background:linear-gradient(180deg, var(--bg) 0%, rgba(244,250,246,.6) 55%, var(--bg) 100%);
-}
-
-/* ━━━━ LINKEDIN FLOAT BTN ━━━━ */
-.linkedin-fab{
-  position:fixed;
-  bottom:2rem;
-  right:2rem;
-  z-index:800;
-  width:52px;height:52px;
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:#0a66c2;
-  box-shadow:0 4px 24px rgba(10,102,194,.5);
-  text-decoration:none;
-  transition:transform .25s var(--ease), box-shadow .25s;
-}
-.linkedin-fab:hover{
-  transform:translateY(-3px) scale(1.07);
-  box-shadow:0 8px 30px rgba(10,102,194,.65);
-}
-.linkedin-fab:active{ transform:scale(.96) }
-.linkedin-fab svg{ width:26px;height:26px;fill:#fff;display:block }
-
-@media(max-width:600px){
-  .linkedin-fab{ bottom:1.2rem; right:1.2rem; width:46px; height:46px; }
-  .linkedin-fab svg{ width:21px; height:21px; }
-}
-
-/* ━━━━ NAV — FLOATING GLASS PILL ━━━━ */
-nav{
-  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:900;
-  width:min(1080px, calc(100% - 2rem));
-  height:60px;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 1.6rem;
-  background:rgba(19,19,32,.65);
-  backdrop-filter:blur(20px) saturate(160%);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);
-  border:1px solid var(--rule2);
-  border-radius:999px;
-  box-shadow:0 8px 32px rgba(0,0,0,.28);
-  transition:background .3s, box-shadow .3s, border-color .3s, top .3s;
-}
-nav.scrolled{
-  top:8px;
-  box-shadow:0 12px 40px rgba(0,0,0,.4), 0 0 0 1px var(--red-rule);
-  border-color:var(--red-rule);
-}
-[data-theme="light"] nav{ background:rgba(255,255,255,.72) }
-[data-theme="light"] nav.scrolled{ background:rgba(255,255,255,.88) }
-
-.nav-brand{
-  font-family:var(--display);
-  font-size:1.25rem;
-  letter-spacing:.08em;
-  color:var(--fg);
-}
-.nav-brand em{
-  font-style:normal;
-  background:var(--grad);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.nav-brand::after{
-  content:'';
-  display:inline-block;
-  width:5px;height:5px;border-radius:50%;
-  background:var(--accent2);margin-left:6px;
-  vertical-align:middle;
-  animation:blink 2.4s ease infinite;
-  box-shadow:0 0 8px var(--accent2);
-}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-
-.nav-links{display:flex;gap:2rem}
-.nav-links a{
-  font-family:var(--mono);
-  font-size:.78rem;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--fg2);
-  transition:color .2s;
-  position:relative;
-  padding:.3rem 0;
-}
-.nav-links a::after{
-  content:'';
-  position:absolute;bottom:-2px;left:0;right:0;
-  height:2px;border-radius:2px;background:var(--grad);
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .3s var(--ease);
-}
-.nav-links a:hover{color:var(--fg)}
-.nav-links a:hover::after{transform:scaleX(1)}
-.nav-links a.active{ color:var(--fg) }
-.nav-links a.active::after{ transform:scaleX(1) }
-
-.nav-controls{display:flex;align-items:center;gap:.5rem}
-
-/* ━━━━ LANG TOGGLE ━━━━ */
-.lang-toggle{
-  display:flex;
-  background:var(--bg3);
-  border:1px solid var(--rule2);
-  border-radius:20px;
-  padding:3px;
-  gap:2px;
-  position:relative;
-}
-.lang-toggle button{
-  font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;
-  color:var(--fg2);padding:.28rem .7rem;
-  border-radius:16px;
-  transition:all .25s var(--ease);
-  position:relative;z-index:1;
-}
-.lang-toggle button.active{
-  background:var(--grad);
-  color:#fff;
-  box-shadow:0 2px 12px rgba(111,195,234,.4);
-}
-.lang-toggle button:not(.active):hover{ color:var(--fg) }
-
-/* ━━━━ THEME BUTTON ━━━━ */
-.theme-btn{
-  width:34px;height:34px;
-  border-radius:50%;
-  border:1px solid var(--rule2);
-  background:var(--bg3);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--fg2);
-  transition:all .25s var(--ease);
-  position:relative;overflow:hidden;
-  cursor:pointer;
-}
-.theme-btn::before{
-  content:'';
-  position:absolute;inset:0;border-radius:50%;
-  background:var(--red-dim);
-  opacity:0;transition:opacity .2s;
-}
-.theme-btn:hover{
-  border-color:var(--red);
-  color:var(--red);
-  transform:rotate(20deg);
-  box-shadow:0 0 16px rgba(111,195,234,.3);
-}
-.theme-btn:hover::before{ opacity:1 }
-.theme-btn svg{ position:relative;z-index:1;transition:transform .3s var(--ease) }
-
-/* ━━━━ NAV HAMBURGER ━━━━ */
-.nav-ham{
-  display:none;flex-direction:column;gap:5px;padding:6px;
-  border:1px solid var(--rule2);border-radius:10px;
-  background:var(--bg3);
-  transition:border-color .2s,background .2s;
-}
-.nav-ham:hover{ border-color:var(--red);background:var(--red-dim) }
-.nav-ham span{display:block;width:18px;height:1.5px;background:var(--fg2);border-radius:2px;transition:.3s}
-
-/* ━━━━ DRAWER ━━━━ */
-.drawer{
-  display:none;position:fixed;inset:0;z-index:850;
-  background:rgb(10,10,18);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  flex-direction:column;align-items:flex-start;justify-content:flex-start;
-  padding:6.5rem clamp(1.5rem,5vw,3rem) 3rem;
-  overflow-y:auto;
-}
-[data-theme="light"] .drawer{ background:rgb(246,245,252) }
-.drawer::before{
-  content:'';
-  position:absolute;top:0;left:0;
-  width:3px;height:100%;
-  background:linear-gradient(to bottom, var(--red), transparent);
-}
-.drawer.open{display:flex;animation:drawerIn .35s var(--ease) both}
-@keyframes drawerIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-.drawer-close{
-  position:fixed;top:1rem;right:1.2rem;
-  font-size:1rem;color:var(--fg2);
-  width:40px;height:40px;border-radius:50%;
-  border:1px solid var(--rule2);
-  background:var(--bg3);
-  display:flex;align-items:center;justify-content:center;
-  transition:all .2s;
-  z-index:860;
-  cursor:pointer;
-}
-.drawer-close:hover{ border-color:var(--red);color:var(--red);transform:rotate(90deg) }
-#drawer .drawer-links{
-  position:static;top:auto;left:auto;transform:none;
-  display:flex;flex-direction:column;align-items:flex-start;gap:1.8rem;width:100%;
-  height:auto;background:none;border:none;border-radius:0;box-shadow:none;
-  backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;
-}
-.drawer-links a{
-  font-family:var(--display);font-size:2.4rem;letter-spacing:.06em;
-  color:var(--fg2);transition:color .2s,transform .2s;
-  display:inline-flex;align-items:center;gap:.6rem;
-}
-.drawer-links a::before{ content:'//';font-family:var(--mono);font-size:.9rem;color:var(--red);opacity:0;transition:opacity .2s }
-.drawer-links a:hover{ color:var(--red);transform:translateX(8px) }
-.drawer-links a:hover::before{ opacity:1 }
-
-/* ━━━━ HERO ━━━━ */
-#home{
-  min-height:100svh;
-  padding-top:58px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-
-.hero-content{
-  width:100%;max-width:1080px;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  align-items:center;
-  gap:3.5rem;
-  padding:5rem clamp(1.5rem,5vw,5rem);
-  position:relative;
-}
-.hero-text{
-  display:flex;flex-direction:column;
-  width:100%;
-  min-width:0;
-}
-
-.hero-eyebrow{
-  font-family:var(--mono);
-  font-size:.84rem;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--red);
-  margin-bottom:1.6rem;
-  display:flex;align-items:center;gap:.7rem;
-}
-.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--grad)}
-.hero-eyebrow::after{content:'';width:28px;height:1px;background:var(--grad)}
-
-.hero-name{
-  font-family:var(--display);
-  font-size:clamp(4.4rem,7vw,6.8rem);
-  line-height:.96;
-  letter-spacing:.04em;
-  color:var(--fg);
-  margin-bottom:1.8rem;
-  transition:letter-spacing .4s var(--ease);
-}
-.hero-name:hover{ letter-spacing:.07em }
-.hero-name span{
-  display:block;
-  font-size:clamp(3.2rem,5.5vw,5.3rem);
-  background:var(--grad);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 26px rgba(111,195,234,.35));
-}
-
-.hero-role{
-  font-family:var(--mono);
-  font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--fg2);
-  margin-bottom:1.6rem;
-  display:flex;align-items:center;gap:.7rem;
-}
-.typed-cursor{
-  display:inline-block;
-  width:2px;height:1em;
-  background:var(--red);
-  margin-left:2px;
-  vertical-align:middle;
-  border-radius:1px;
-  animation:blink .8s step-end infinite;
-}
-
-.hero-bio{
-  font-size:1.1rem;color:var(--fg2);line-height:1.9;
-  max-width:440px;margin-bottom:2.4rem;
-}
-
-.hero-actions{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:.7rem;
-  width:100%;
-  max-width:580px;
-}
-.btn-red,.btn-outline,.btn-cv{
-  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  padding:1rem 1.2rem;
-  font-family:var(--mono);font-size:.84rem;font-weight:500;
-  letter-spacing:.08em;text-transform:uppercase;
-  border-radius:999px;
-  transition:background .2s,color .2s,transform .2s,box-shadow .2s,border-color .2s;
-  cursor:pointer;
-  white-space:nowrap;
-  line-height:1;
-  width:100%;
-  box-sizing:border-box;
-  position:relative;overflow:hidden;
-}
-.btn-red{
-  background:var(--grad);
-  color:#fff;border:1px solid transparent;
-  box-shadow:0 8px 24px rgba(111,195,234,.35);
-}
-.btn-red::before{
-  content:'';
-  position:absolute;inset:0;
-  background:rgba(255,255,255,.14);
-  transform:translateX(-101%);
-  transition:transform .35s var(--ease);
-}
-.btn-red:hover::before{ transform:translateX(0) }
-.btn-red:hover{ transform:translateY(-2px); box-shadow:0 12px 32px rgba(111,195,234,.5); }
-
-.btn-outline,.btn-cv{
-  background:var(--glass);
-  color:var(--fg);
-  border:1px solid var(--rule2);
-  backdrop-filter:blur(6px);
-}
-.btn-outline:hover,.btn-cv:hover{
-  border-color:var(--red);
-  color:var(--red);
-  transform:translateY(-2px);
-  box-shadow:0 8px 24px rgba(111,195,234,.2);
-  background:var(--red-dim);
-}
-.btn-red:active,.btn-outline:active,.btn-cv:active,
-.btn-red.tap,.btn-outline.tap,.btn-cv.tap{
-  transform:scale(.97);
-  transition:transform .05s;
-}
-
-/* ━━━━ HERO PHOTO ━━━━ */
-.hero-photo-panel{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-}
-.photo-frame{
-  width:224px;height:264px;
-  position:relative;
-  border-radius:26px;
-  overflow:hidden;
-  flex-shrink:0;
-  border:1px solid var(--rule2);
-  box-shadow:0 20px 60px rgba(0,0,0,.4);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
-}
-.hero-photo-panel::before{
-  content:'';
-  position:absolute;
-  width:264px;height:304px;
-  border-radius:34px;
-  background:conic-gradient(from 0deg, var(--red), var(--accent2), var(--red));
-  filter:blur(2px);
-  opacity:.55;
-  animation:spin 8s linear infinite;
-  z-index:0;
-}
-@keyframes spin{ to{ transform:rotate(360deg) } }
-.photo-frame{ z-index:1 }
-.photo-frame img{
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:center 10%;
-  filter:grayscale(10%) contrast(1.05);
-  display:block;
-}
-.photo-frame:hover{
-  transform:translateY(-4px);
-  box-shadow:0 26px 70px rgba(0,0,0,.5), 0 0 40px rgba(111,195,234,.25);
-}
-
-/* ━━━━ SECTION COMMONS ━━━━ */
-section:not(#home){padding:6rem clamp(1.5rem,5vw,5rem) 1rem}
-.section-inner{max-width:1080px;margin:0 auto}
-
-.section-header{
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  align-items:center;
-  gap:1.2rem;
-  padding-top:0.4rem;
-  padding-bottom:1.2rem;
-  border-bottom:1px solid var(--rule);
-  margin-bottom:2.5rem;
-  position:relative;
-}
-.section-header::after{
-  content:'';
-  position:absolute;bottom:0;left:0;
-  height:1px;width:0;
-  background:var(--grad);
-  transition:width 1s var(--ease);
-}
-.section-header.in::after{ width:100% }
-.sec-index{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.12em;text-transform:uppercase;
-  background:var(--red-dim);
-  border:1px solid var(--red-rule);
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;justify-content:center;
-  padding:0 .7rem;
-  flex-shrink:0;
-  height:2.1rem;
-  line-height:1;
-}
-.sec-title{
-  font-family:var(--display);
-  font-size:clamp(2.2rem,3.5vw,3rem);
-  letter-spacing:.05em;color:var(--fg);
-  position:relative;
-  display:inline-block;
-}
-.sec-aside{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--fg3);letter-spacing:.06em;text-transform:uppercase;
-  text-align:right;
-}
-.bg-surface{background:transparent}
-
-/* ━━━━ ABOUT ━━━━ */
-#about{ position:relative;overflow:hidden }
-.about-grid{
-  display:grid;grid-template-columns:3fr 2fr;
-  gap:5rem;align-items:start;
-}
-.about-text p{
-  font-size:1.06rem;color:var(--fg2);line-height:2;margin-bottom:1.1rem;
-}
-.about-text p strong{color:var(--fg);font-weight:600}
-.kpi-block{
-  border-top:1px solid var(--rule);
-  padding:1.1rem 0;
-  display:flex;flex-direction:column;gap:.25rem;
-  transition:transform .2s var(--ease);
-}
-.kpi-block:hover{ transform:translateX(6px) }
-.kpi-block:first-child{border-top:none;padding-top:0}
-.kpi-value{
-  font-family:var(--display);font-size:2.2rem;letter-spacing:.06em;color:var(--fg);
-  transition:color .3s;
-}
-.kpi-block:hover .kpi-value{ color:var(--red) }
-.kpi-value em{
-  font-style:normal;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.kpi-label{
-  font-family:var(--mono);font-size:.8rem;
-  color:var(--fg3);letter-spacing:.08em;text-transform:uppercase;
-}
-
-/* ━━━━ SKILL PILLS — GLASS + ICON ━━━━ */
-.skills-layout,.soft-skills-layout{
-  display:flex;flex-wrap:wrap;gap:.85rem;
-}
-.sk-pill,.sk-pill-soft{
-  display:inline-flex;align-items:center;gap:.65rem;
-  padding:.75rem 1.3rem;
-  border:1px solid var(--rule2);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  font-family:var(--mono);
-  font-size:.9rem;letter-spacing:.03em;
-  color:var(--fg2);
-  border-radius:999px;
-  transition:all .25s var(--ease);
-  position:relative;overflow:hidden;
-}
-.sk-pill-soft{ font-size:.82rem }
-.sk-pill:hover,.sk-pill-soft:hover{
-  color:var(--fg);border-color:var(--red);
-  background:var(--red-dim);
-  transform:translateY(-3px);
-  box-shadow:0 10px 26px rgba(111,195,234,.22);
-}
-.sk-ico{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:18px;height:18px;flex-shrink:0;color:var(--red);
-}
-.sk-ico svg{ width:100%;height:100% }
-.sk-ico img{ width:100%;height:100%;object-fit:contain }
-.sk-dot{
-  display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:var(--grad);flex-shrink:0;
-  box-shadow:0 0 8px rgba(111,195,234,.5);
-}
-.skills-animate .sk-pill,.skills-animate .sk-pill-soft{ opacity:0;transform:translateY(10px) }
-.skills-ready .sk-pill,.skills-ready .sk-pill-soft{ opacity:1;transform:none }
-
-/* ━━━━ VERIFIED BADGES ━━━━ */
-.badges-panel{
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  padding:2rem 2.2rem 2.2rem;
-  margin-bottom:2.5rem;
-}
-.badges-panel-head h3{
-  font-family:var(--display);font-size:1.4rem;letter-spacing:.02em;
-  color:var(--fg);margin-bottom:.4rem;
-}
-.badges-panel-head p{
-  font-family:var(--mono);font-size:.82rem;color:var(--fg3);
-}
-.badges-grid{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;
-  margin-top:1.8rem;
-}
-.badge-card{
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  flex:1 1 260px;max-width:340px;
-  padding:1.6rem 1.3rem;
-  border:1px solid var(--rule2);
-  border-radius:16px;
-  transition:border-color .25s,transform .25s var(--ease),box-shadow .25s;
-}
-.badge-card:hover{
-  border-color:var(--red-rule);
-  transform:translateY(-4px);
-  box-shadow:0 16px 40px rgba(0,0,0,.25);
-}
-.badge-card img{ width:120px;height:120px;object-fit:contain;margin-bottom:1.1rem }
-.badge-card-title{ font-family:var(--display);font-size:1.05rem;color:var(--fg);margin-bottom:.3rem }
-.badge-card-issuer{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--red);margin-bottom:.7rem;
-}
-.badge-card-desc{ font-size:.86rem;color:var(--fg2);line-height:1.6 }
-
-/* ━━━━ CERTS — CARD GRID ━━━━ */
-.certs-list{
-  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
-}
-.cert-row{
-  display:flex;flex-direction:column;gap:.9rem;
-  padding:1.6rem 1.7rem;
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  position:relative;overflow:hidden;
-  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background .3s;
-}
-.cert-row::before{
-  content:'';
-  position:absolute;left:0;top:0;bottom:0;
-  width:3px;background:var(--grad);
-  transform:scaleY(0);transform-origin:bottom;
-  transition:transform .3s var(--ease);
-}
-.cert-row:hover{
-  transform:translateY(-4px);
-  border-color:var(--red-rule);
-  background:var(--red-dim);
-  box-shadow:0 16px 40px rgba(0,0,0,.28);
-}
-.cert-row:hover::before{ transform:scaleY(1) }
-.cert-num{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.1em;
-}
-.cert-name{font-size:1.1rem;font-weight:600;color:var(--fg);margin-bottom:.3rem}
-.cert-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.cert-issuer{font-family:var(--mono);font-size:.76rem;color:var(--fg3);letter-spacing:.04em}
-.cert-issuer-wrap{display:inline-flex;align-items:center;gap:.4rem}
-.cert-issuer-logo{width:14px;height:14px;object-fit:contain;flex-shrink:0}
-.cert-status{
-  font-family:var(--mono);font-size:.72rem;
-  color:var(--red);letter-spacing:.06em;text-transform:uppercase;
-  border:1px solid var(--red-rule);padding:.1rem .5rem;border-radius:999px;
-}
-.cert-desc{font-size:.95rem;color:var(--fg2);line-height:1.8}
-.cert-link{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.04em;
-  display:flex;align-items:center;gap:.3rem;white-space:nowrap;
-  transition:gap .15s;
-  margin-top:auto;
-}
-.cert-link:hover{gap:.55rem}
-
-/* ━━━━ PROJECTS — CARD GRID ━━━━ */
-.proj-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
-}
-.proj-card{
-  padding:2rem;
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  transition:background .25s,transform .3s var(--ease),box-shadow .3s,border-color .3s;
-  display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
-}
-.proj-card::after{
-  content:'';
-  position:absolute;top:0;left:0;right:0;height:3px;
-  background:var(--grad);transform:scaleX(0);transform-origin:left;
-  transition:transform .3s var(--ease);
-}
-.proj-card::before{
-  content:'';
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at top left, rgba(111,195,234,.1) 0%, transparent 65%);
-  opacity:0;
-  transition:opacity .35s;
-  pointer-events:none;
-}
-.proj-card:hover::after{transform:scaleX(1)}
-.proj-card:hover::before{ opacity:1 }
-.proj-card:hover{
-  background:var(--red-dim);
-  transform:translateY(-5px);
-  box-shadow:0 18px 48px rgba(0,0,0,.35), 0 0 0 1px var(--red-rule);
-  z-index:1;
-}
-.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.3rem}
-.proj-num{font-family:var(--mono);font-size:.78rem;color:var(--red);letter-spacing:.1em}
-.proj-tech{
-  font-family:var(--mono);font-size:.68rem;
-  color:var(--fg3);letter-spacing:.05em;
-  border:1px solid var(--rule2);padding:.2rem .6rem;border-radius:999px;
-}
-.proj-title{
-  font-family:var(--display);font-size:1.6rem;letter-spacing:.04em;
-  color:var(--fg);margin-bottom:.6rem;transition:color .2s;
-}
-.proj-card:hover .proj-title{color:var(--red)}
-.proj-desc{font-size:1rem;color:var(--fg2);line-height:1.85;flex:1}
-.proj-foot{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
-  margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);
-}
-.proj-cta{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.05em;text-transform:uppercase;
-  display:flex;align-items:center;gap:.35rem;transition:gap .15s;
-}
-.proj-cta:hover{gap:.6rem}
-.proj-tags{display:flex;gap:.4rem;flex-wrap:wrap}
-.p-tag{font-family:var(--mono);font-size:.64rem;color:var(--fg3);letter-spacing:.04em}
-
-/* ━━━━ CONTACT ━━━━ */
-#contact{ position:relative;overflow:hidden }
-.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.contact-headline{
-  font-family:var(--display);
-  font-size:clamp(2.2rem,4vw,3.2rem);
-  letter-spacing:.04em;line-height:1.1;
-  color:var(--fg);margin-bottom:1rem;
-}
-.contact-headline em{
-  font-style:italic;font-family:'DM Sans', sans-serif;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.contact-note{font-size:1.05rem;color:var(--fg2);line-height:1.95}
-.contact-channels{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
-
-/* ━━━━ CONTACT FORM CARD ━━━━ */
-.contact-form-card{
-  background:var(--glass);
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  padding:1.9rem;
-  backdrop-filter:blur(8px);
-  box-shadow:0 20px 50px rgba(0,0,0,.2);
-}
-.form-grid{ display:grid;grid-template-columns:1fr 1fr;gap:1.1rem }
-.form-row{ display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem }
-.form-row label{
-  font-family:var(--mono);font-size:.68rem;
-  color:var(--fg3);letter-spacing:.06em;text-transform:uppercase;
-}
-.form-row input,.form-row textarea,.form-row select{
-  background:var(--bg3);
-  border:1px solid var(--rule2);
-  border-radius:12px;
-  padding:.8rem 1rem;
-  color:var(--fg);
-  font-family:var(--sans);font-size:.92rem;
-  transition:border-color .2s,box-shadow .2s;
-  resize:vertical;
-}
-.form-row select{ cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fc3ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-  background-repeat:no-repeat;background-position:right 1rem center;background-size:16px;
-  padding-right:2.6rem;
-}
-.form-row input:focus,.form-row textarea:focus,.form-row select:focus{
-  outline:none;
-  border-color:var(--red);
-  box-shadow:0 0 0 3px var(--red-dim);
-}
-.form-submit{
-  width:100%;
-  margin-top:.3rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
-  padding:1rem;
-  border-radius:12px;
-  background:var(--grad);
-  color:#fff;font-family:var(--sans);font-weight:600;font-size:.95rem;
-  transition:transform .25s var(--ease),box-shadow .25s;
-  box-shadow:0 10px 26px rgba(111,195,234,.35);
-}
-.form-submit:hover{ transform:translateY(-2px); box-shadow:0 14px 34px rgba(111,195,234,.5) }
-.form-submit:active{ transform:scale(.98) }
-.form-submit:disabled{ opacity:.6;cursor:not-allowed;transform:none!important }
-.form-status{
-  margin-top:.9rem;padding:.8rem 1rem;border-radius:10px;
-  font-family:var(--sans);font-size:.86rem;text-align:center;
-  display:none;
-}
-.form-status.show{ display:block }
-.form-status.success{ background:rgba(164,217,156,.14);color:var(--accent2);border:1px solid rgba(164,217,156,.35) }
-.form-status.error{ background:rgba(234,111,111,.14);color:#ea8f6f;border:1px solid rgba(234,111,111,.35) }
-.ch-row{
-  display:flex;align-items:center;gap:1rem;
-  padding:1.1rem 1.3rem;
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  transition:transform .25s var(--ease),border-color .25s,background .25s,box-shadow .25s;
-  position:relative;overflow:hidden;
-}
-.ch-row:hover{
-  transform:translateX(6px) translateY(-2px);
-  border-color:var(--red-rule);
-  background:var(--red-dim);
-  box-shadow:0 12px 32px rgba(0,0,0,.25);
-}
-.ch-icon{
-  width:40px;height:40px;border-radius:12px;
-  border:1px solid var(--rule2);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;transition:border-color .2s,background .2s;
-  background:var(--bg3);
-}
-.ch-row:hover .ch-icon{border-color:var(--red);background:var(--red-dim)}
-.ch-icon svg{width:16px;height:16px;color:var(--fg2)}
-.ch-row:hover .ch-icon svg{ color:var(--red) }
-.ch-info{flex:1;min-width:0}
-.ch-platform{font-size:1.02rem;font-weight:600;color:var(--fg)}
-.ch-handle{font-family:var(--mono);font-size:.78rem;color:var(--fg3);margin-top:.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch-arr,.ch-arr-email,.ch-arr-phone{font-family:var(--mono);font-size:.8rem;color:var(--fg3);transition:color .2s,transform .2s}
-.ch-row:hover .ch-arr{color:var(--red);transform:translateX(4px)}
-.ch-row-email.open .ch-arr-email,
-.ch-row-phone.open .ch-arr-phone{transform:rotate(90deg)}
-
-/* ━━━━ PHONE / EMAIL DROPDOWN ━━━━ */
-.contact-drop{
-  position:fixed;
-  z-index:9999;
-  width:min(360px, 92vw);
-  max-width:80%;
-  padding:8px;
-  box-sizing:border-box;
-  background:var(--bg2);
-  border:1px solid var(--rule2);
-  border-radius:14px;
-  box-shadow:0 16px 44px rgba(0,0,0,.5);
-  backdrop-filter:blur(16px);
-}
-.contact-drop a{
-  display:flex;align-items:center;gap:.8rem;
-  padding:.9rem 1rem;
-  border-radius:10px;
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--fg2);letter-spacing:.02em;
-  transition:background .2s,color .2s;
-  text-decoration:none;
-}
-.contact-drop a:hover{background:var(--red-dim);color:var(--fg)}
-.contact-drop a span{
-  display:inline-block;white-space:normal;word-break:break-word;overflow-wrap:anywhere;
-}
-.contact-drop svg{width:14px;height:14px;flex-shrink:0;color:var(--red)}
-
-/* ━━━━ FOOTER ━━━━ */
-footer{
-  position:relative;
-  border-top:1px solid var(--rule);
-  padding:1.4rem clamp(1.5rem,5vw,5rem);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:.8rem;background:transparent;
-}
-footer::before{
-  content:'';
-  position:absolute;top:0;left:5%;right:5%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--red-rule),transparent);
-}
-.f-left{font-family:var(--mono);font-size:.8rem;color:var(--fg2);letter-spacing:.04em}
-.f-left b{
-  font-weight:600;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.f-top{
-  font-family:var(--mono);font-size:.8rem;
-  color:var(--fg3);letter-spacing:.06em;cursor:pointer;transition:color .2s;
-}
-.f-top:hover{color:var(--red)}
-
-/* ━━━━ GALLERY ━━━━ */
-.gallery-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1.5rem;
-}
-.gallery-item{
-  position:relative;
-  overflow:hidden;
-  background:var(--bg3);
-  aspect-ratio:16/10;
-  cursor:pointer;
-  border-radius:var(--radius);
-  border:1px solid var(--rule2);
-  transition:border-color .3s,transform .3s var(--ease),box-shadow .3s;
-}
-.gallery-item:hover{
-  border-color:var(--red-rule);
-  transform:translateY(-4px);
-  box-shadow:0 18px 48px rgba(0,0,0,.35);
-}
-.gallery-item img{
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:center top;
-  filter:grayscale(15%) contrast(1.05);
-  transition:transform .5s var(--ease),filter .4s;
-  display:block;
-}
-.gallery-item:hover img{
-  transform:scale(1.05);
-  filter:grayscale(0%) contrast(1.02);
-}
-.gallery-caption{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:1.4rem 1.6rem;
-  background:linear-gradient(to top, rgba(6,6,14,.92) 0%, transparent 100%);
-  transition:opacity .3s;
-}
-.gallery-badge{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:var(--grad);
-  color:#fff;
-  font-family:var(--mono);
-  font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
-  padding:.32rem .75rem;
-  margin-bottom:.5rem;
-  border-radius:999px;
-}
-.gallery-badge svg{width:11px;height:11px;fill:#fff;flex-shrink:0}
-.gallery-title{
-  font-family:var(--display);
-  font-size:1.5rem;letter-spacing:.05em;
-  color:#fff;line-height:1.1;
-}
-.gallery-sub{
-  font-family:var(--mono);
-  font-size:.76rem;letter-spacing:.06em;
-  color:rgba(255,255,255,.6);
-  margin-top:.3rem;text-transform:uppercase;
-}
-
-/* ━━━━ GALLERY CAROUSEL ━━━━ */
-.gallery-carousel{ cursor:default;aspect-ratio:4/3 }
-.carousel-track{
-  display:flex;width:100%;height:100%;
-  transition:transform .45s var(--ease);
-  touch-action:pan-y;
-}
-.carousel-slide{
-  flex:0 0 100%;width:100%;height:100%;
-}
-.carousel-slide img{
-  display:block;
-  width:100%;height:100%;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-.carousel-arrow{
-  position:absolute;top:50%;translate:0 -50%;
-  width:36px;height:36px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--glass);border:1px solid var(--rule2);
-  backdrop-filter:blur(8px);color:#fff;
-  font-size:1.3rem;line-height:1;
-  opacity:0;transition:opacity .25s,background .2s,border-color .2s;
-  z-index:2;cursor:pointer;
-}
-.gallery-carousel:hover .carousel-arrow{ opacity:1 }
-.carousel-arrow:hover{ background:var(--red-dim);border-color:var(--red) }
-.carousel-prev{ left:.7rem }
-.carousel-next{ right:.7rem }
-.carousel-dots{
-  position:absolute;top:1rem;right:1rem;z-index:2;
-  display:flex;gap:.4rem;
-}
-.carousel-dot{
-  width:7px;height:7px;border-radius:50%;
-  background:rgba(255,255,255,.4);
-  border:none;cursor:pointer;
-  transition:background .2s,transform .2s;
-}
-.carousel-dot.active{ background:#fff;transform:scale(1.3) }
-
-.soft-skills-section{ position:relative;margin-top:4.5rem }
-
-/* ━━━━ SCROLL REVEAL ━━━━ */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.08s}
-.rv.d2{transition-delay:.18s}
-.rv.d3{transition-delay:.28s}
-.rv.d4{transition-delay:.36s}
-.rv.d5{transition-delay:.44s}
-
-/* ━━━━ HERO ENTRANCE ━━━━ */
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideRight{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.hero-eyebrow{ animation:slideRight .7s var(--ease) .1s both }
-.hero-name{ animation:fadeUp .8s var(--ease) .22s both }
-.hero-role{ animation:fadeUp .7s var(--ease) .38s both }
-.hero-bio{ animation:fadeUp .7s var(--ease) .5s both }
-.hero-actions{ animation:fadeUp .7s var(--ease) .64s both }
-.hero-photo-panel{ animation:fadeIn .9s var(--ease) .15s both }
-
-/* ━━━━ SCROLL PROGRESS BAR ━━━━ */
-#scroll-bar{
-  position:fixed;top:0;left:0;z-index:9999;
-  height:2px;width:0%;
-  background:var(--grad);
-  transition:width .08s linear;
-  box-shadow:0 0 10px rgba(111,195,234,.6);
-  pointer-events:none;
-}
-
-/* ━━━━ RESPONSIVE ━━━━ */
-@media(max-width:960px){
-  .hero-content{
-    grid-template-columns:1fr;
-    padding:7rem 1.5rem 3rem;
-    text-align:center;
-    gap:2.2rem;
-  }
-  .hero-photo-panel{ justify-content:center }
-  .hero-eyebrow{ justify-content:center }
-  .hero-role{ justify-content:center }
-  .hero-bio{ max-width:100%;margin-left:auto;margin-right:auto }
-  .hero-actions{ justify-content:center; justify-items:center; margin:0 auto }
-  .about-grid{grid-template-columns:1fr;gap:3rem}
-  .contact-layout{grid-template-columns:1fr;gap:3rem}
-  .nav-links{display:none}
-  .nav-ham{display:flex}
-  .sec-aside{display:none}
-  .proj-grid{grid-template-columns:1fr}
-  .certs-list{grid-template-columns:1fr}
-  .badge-card{flex-basis:100%}
-  .badges-panel{padding:1.6rem 1.4rem 1.8rem}
-  .section-header{
-    grid-template-columns:auto 1fr;
-    gap:.8rem;
-  }
-}
-@media(max-width:700px){
-  .gallery-grid{ grid-template-columns:1fr }
-}
-@media(max-width:600px){
-  body{font-size:16px}
-  section:not(#home){padding:4rem 1.1rem 1rem}
-  nav{ width:calc(100% - 1.2rem); top:8px; padding:0 1.1rem; height:54px }
-  .hero-content{padding:6.5rem 1.1rem 2.5rem}
-  .hero-name{font-size:clamp(2.8rem,12vw,4rem)}
-  .hero-name span{font-size:clamp(2rem,9vw,3rem)}
-  .hero-role{font-size:.78rem;flex-wrap:wrap;justify-content:center;text-align:center}
-  .hero-role .role-suffix{margin-left:0!important}
-  .hero-bio{font-size:1rem}
-  .hero-eyebrow{font-size:.74rem}
-  .sec-title{font-size:clamp(1.7rem,7.5vw,2.4rem)}
-  .sec-index{font-size:.72rem}
-  .section-header{gap:.6rem;padding-bottom:1rem;margin-bottom:2rem}
-  .cert-row{padding:1.2rem 1.3rem}
-  .cert-name{font-size:1rem;word-break:break-word}
-  .cert-desc{font-size:.93rem}
-  .cert-issuer{font-size:.72rem}
-  .about-text p{font-size:1rem}
-  .sk-pill,.sk-pill-soft{font-size:.8rem;padding:.6rem 1.05rem;word-break:break-word}
-  .skills-layout,.soft-skills-layout{gap:.6rem}
-  .proj-title{font-size:1.25rem}
-  .proj-desc{font-size:.95rem}
-  .proj-card{padding:1.4rem}
-  .ch-platform{font-size:.96rem;word-break:break-word}
-  .ch-handle{font-size:.72rem}
-  .contact-note{font-size:1rem}
-  .form-grid{grid-template-columns:1fr}
-  .contact-form-card{padding:1.4rem}
-  .btn-red,.btn-outline,.btn-cv{font-size:.76rem;padding:.8rem 1.2rem}
-  .hero-actions{grid-template-columns:1fr;width:100%;max-width:280px}
-  .kpi-value{font-size:1.7rem}
-  .kpi-label{font-size:.74rem}
-  .contact-headline{font-size:clamp(1.8rem,7vw,2.6rem)}
-  .photo-frame{width:168px;height:200px;border-radius:20px}
-  .hero-photo-panel::before{width:200px;height:236px;border-radius:26px}
-  .nav-brand{font-size:1.05rem}
-  .drawer-links a{font-size:1.7rem;gap:.4rem}
-  .drawer-links{gap:1.3rem}
-  footer{padding:1.2rem 1.1rem;flex-direction:column;align-items:flex-start;gap:.6rem}
-  .gallery-caption{padding:1rem 1.1rem}
-  .gallery-badge{font-size:.68rem;padding:.28rem .6rem;margin-bottom:.4rem}
-  .gallery-badge svg{width:9px;height:9px}
-  .gallery-title{font-size:1.2rem}
-  .gallery-sub{font-size:.68rem;margin-top:.25rem}
-}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+<script>
+/* Aplica el tema guardado antes de pintar para evitar parpadeos. */
+(function(){
+  var t; try{ t=localStorage.getItem('theme'); }catch(e){}
+  if(!t) t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;
+})();
+</script>
 </head>
 <body>
 
-<canvas id="rain-bg"></canvas>
-
-<!-- ━━━━ NAV ━━━━ -->
-<nav>
-  <div class="nav-brand">C<em>.</em>LLANES</div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about"        data-k="nav.about"></a></li>
-    <li><a href="#skills"       data-k="nav.skills"></a></li>
-    <li><a href="#certificados" data-k="nav.certs"></a></li>
-    <li><a href="#portfolio"    data-k="nav.projects"></a></li>
-    <li><a href="#gallery"      data-k="nav.gallery"></a></li>
-    <li><a href="#contact"      data-k="nav.contact"></a></li>
-  </ul>
-  <div class="nav-controls">
-    <div class="lang-toggle">
-      <button id="btnES" class="active" onclick="setLang('es')">ES</button>
-      <button id="btnEN"               onclick="setLang('en')">EN</button>
-    </div>
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">
-      <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      <svg id="iconSun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
-    <button class="nav-ham" id="hamBtn"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-
-<!-- ━━━━ DRAWER ━━━━ -->
-<div class="drawer" id="drawer">
-  <button class="drawer-close" id="drawerClose">✕</button>
-  <nav class="drawer-links">
-    <a href="#about"        data-k="nav.about"    class="dlink"></a>
-    <a href="#skills"       data-k="nav.skills"   class="dlink"></a>
-    <a href="#certificados" data-k="nav.certs"    class="dlink"></a>
-    <a href="#portfolio"    data-k="nav.projects" class="dlink"></a>
-    <a href="#gallery"      data-k="nav.gallery"  class="dlink"></a>
-    <a href="#contact"      data-k="nav.contact"  class="dlink"></a>
+<header class="bar" id="top">
+  <a class="brand" href="#home">Carlos Llanes</a>
+  <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#portfolio" data-k="nav.projects">Proyectos</a>
+      <a href="#about" data-k="nav.about">Sobre mí</a>
+      <a href="#gallery" data-k="nav.gallery">Galería</a>
+      <a href="#skills" data-k="nav.skills">Habilidades</a>
+      <a href="#certificados" data-k="nav.certs">Certificados</a>
+      <a href="#contact" data-k="nav.contact">Contacto</a>
   </nav>
-</div>
+  <div class="tools">
+    <a class="tool" href="https://www.linkedin.com/in/carlos-alfonso-llanes-rodriguez-1672753a5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Carlos Llanes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <button class="tool" id="themeBtn" type="button" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tool burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+  </div>
+</header>
 
-<!-- ━━━━ HERO ━━━━ -->
-<section id="home">
-  <div class="hero-content">
-    <div class="hero-photo-panel">
-    <div class="photo-frame">
-      <img src="carlos.jpg"
-           style="display:none"
-           onload="this.style.display='block'"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
-           alt="Carlos Llanes"/>
-      <img src="assets/carlos-profile.jpeg" alt="Carlos Llanes"/>
+<main>
+
+<!-- PORTADA -->
+<section class="hero" id="home" aria-label="Presentación" data-aria="hero.label">
+  <div class="hero-text">
+    <h1>Carlos <span>Llanes</span></h1>
+    <ul class="roles">
+      <li data-k="role.1">Estudiante en Desarrollo de Software</li>
+      <li data-k="role.2">Miembro IEEE</li>
+      <li data-k="role.3">Entusiasta de Java</li>
+    </ul>
+    <p class="bio" data-k="hero.bio">Apasionado por construir software de calidad y aprender de cada proyecto.</p>
+    <div class="actions">
+      <a class="btn" data-k="hero.cta1" href="#portfolio">Ver proyectos</a>
+      <a class="btn ghost" data-k="hero.cta2" href="#contact">Contacto</a>
+      <a class="btn ghost" data-k="hero.cv" id="cvLink" href="assets/CV_Carlos_Llanes_ES.pdf" download>↓ Descargar CV</a>
     </div>
+  </div>
+  <img class="portrait" src="assets/carlos-profile.jpeg" alt="Carlos Llanes" width="1200" height="1600" fetchpriority="high"/>
+</section>
+
+<dl class="facts">
+  <div><dt data-k="kpi.lang">Lenguaje principal</dt><dd>Java</dd></div>
+  <div><dt data-k="kpi.ieee">Miembro activo</dt><dd>IEEE</dd></div>
+  <div><dt data-k="kpi.open.l">A colaborar</dt><dd data-k="kpi.open.v">Abierto</dd></div>
+</dl>
+
+<!-- PROYECTOS -->
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <header class="head">
+      <h2 data-k="proj.title">Proyectos</h2>
+      <p data-k="proj.aside">Trabajo académico y personal</p>
+    </header>
+    <div class="features">
+      <article class="feature deep">
+        <ul class="tags"><li>n8n</li><li>IA</li><li>WhatsApp Business API</li></ul>
+        <h3 data-k="p8.name">AI Agent Netica</h3>
+        <p data-k="p8.desc">Agente de IA para atención por WhatsApp, desarrollado en colaboración con el Dr. Eduardo Espadas, director del Tecnológico de Software en Mérida. Entiende texto, audio e imágenes, mantiene el contexto de la conversación y escala a un asesor humano cuando es necesario. Construido en n8n, en fase final antes de producción.</p>
+        <a class="btn" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/AI-AGENT-NETICA" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </article>
+      <article class="feature blue">
+        <ul class="tags"><li>C#</li><li>AWS</li><li>HTML</li><li>JS</li></ul>
+        <h3 data-k="p4.name">DojoFlow</h3>
+        <p data-k="p4.desc">Sistema de administración centralizada del flujo de negocio de una academia de artes marciales en Mérida, Yucatán. Desarrollado en C# y HTML/JS, con despliegue en AWS.</p>
+        <a class="btn" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/DojoFlow.Oficial.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </article>
     </div>
-    <div class="hero-text">
-      <div class="hero-eyebrow" data-k="hero.label"></div>
-      <h1 class="hero-name">CARLOS<span>LLANES</span></h1>
-      <div class="hero-role"><span id="roleTyped"></span><span class="typed-cursor"></span></div>
-      <p class="hero-bio" data-k="hero.bio"></p>
-      <div class="hero-actions">
-        <a href="#portfolio" class="btn-red"     data-k="hero.cta1"></a>
-        <a href="#contact"   class="btn-outline" data-k="hero.cta2"></a>
-        <button class="btn-cv" id="btnCV" onclick="downloadCV()">
-          <span data-k="hero.cv"></span>
-        </button>
-      </div>
+    <ul class="projects">
+      <li class="project">
+        <h3 data-k="p3.name">Sistema de Casino</h3>
+        <div>
+          <p data-k="p3.desc">Sistema desarrollado en POO con Java que administra jugadores, empleados y juegos de casino. Proyecto académico aplicando principios de diseño orientado a objetos.</p>
+          <ul class="tags"><li>Java</li><li>OOP</li><li>GitHub</li></ul>
+        </div>
+        <a class="link" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/Proyecto-de-Casino-en-POO-con-Java.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </li>
+      <li class="project">
+        <h3 data-k="p5.name">market-backend</h3>
+        <div>
+          <p data-k="p5.desc">Proyecto escolar de gestión de un supermercado: compras, clientes y productos. Backend en Java con Spring Boot y base de datos PostgreSQL.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+        </div>
+        <a class="link" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/market-backend.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </li>
+      <li class="project">
+        <h3 data-k="p6.name">hotel-backend</h3>
+        <div>
+          <p data-k="p6.desc">Proyecto escolar que simula la administración del flujo de clientes y trabajo de un hotel. Desarrollado en Java con Spring Boot y base de datos PostgreSQL.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+        </div>
+        <a class="link" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/hotel-backend.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </li>
+      <li class="project">
+        <h3 data-k="p7.name">CatalogoApp</h3>
+        <div>
+          <p data-k="p7.desc">Proyecto escolar: catálogo de videojuegos desarrollado en C# con interfaz en HTML.</p>
+          <ul class="tags"><li>C#</li><li>HTML</li></ul>
+        </div>
+        <a class="link" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/ArqSoft-S03-Carlos.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </li>
+      <li class="project">
+        <h3 data-k="p1.name">Trabajo con Java</h3>
+        <div>
+          <p data-k="p1.desc">Colección de proyectos y ejercicios aplicando POO, estructuras de datos, algoritmos y buenas prácticas de programación en Java.</p>
+          <ul class="tags"><li>Java</li><li>OOP</li><li>GitHub</li></ul>
+        </div>
+        <a class="link" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/Trabajo-con-Java.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </li>
+      <li class="project">
+        <h3 data-k="p2.name">Portafolio de Evidencias</h3>
+        <div>
+          <p data-k="p2.desc">Evidencias de proyectos frontend desarrollados con HTML, CSS y JavaScript como parte de mi formación académica.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li><li>Frontend</li></ul>
+        </div>
+        <a class="link" data-k="proj.cta" href="https://github.com/carlosalfonso070717-blip/Portafolio-de-Evidencias.git" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="band sun" id="about">
+  <div class="wrap split">
+    <header class="head">
+      <h2 data-k="about.title">Sobre mí</h2>
+      <p data-k="about.aside">Perfil del candidato</p>
+    </header>
+    <div class="prose">
+      <p data-k="about.p1">Soy <strong>Carlos Alfonso Llanes Rodríguez</strong>, estudiante en Desarrollo de Software y Negocios Digitales con interés genuino en construir código limpio, aprender buenas prácticas y contribuir a equipos técnicos.</p>
+      <p data-k="about.p2">Me motiva <strong>entender cómo funcionan los sistemas</strong> desde adentro: la lógica detrás de los algoritmos, la estructura que hace el código mantenible, y los procesos que aseguran la calidad del producto.</p>
+      <p data-k="about.p3">Miembro activo del IEEE y ganador del 1er lugar en el Buildathon Happ3n. Fui también uno de los 6 talentos seleccionados por el Tecnológico de Software para un reconocimiento especial durante una visita a Accenture Mérida.</p>
     </div>
   </div>
 </section>
 
-<!-- ━━━━ ABOUT ━━━━ -->
-<section id="about" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">01</span>
-      <h2 class="sec-title" data-k="about.title"></h2>
-      <span class="sec-aside" data-k="about.aside"></span>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p class="rv d1" data-k="about.p1"></p>
-        <p class="rv d2" data-k="about.p2"></p>
-        <p class="rv d3" data-k="about.p3"></p>
-      </div>
-      <div class="about-sidebar rv d2">
-        <div class="kpi-block">
-          <div class="kpi-value">Java<em>.</em></div>
-          <div class="kpi-label" data-k="kpi.lang"></div>
-        </div>
-        <div class="kpi-block">
-          <div class="kpi-value">IEEE<em>.</em></div>
-          <div class="kpi-label" data-k="kpi.ieee"></div>
-        </div>
-        <div class="kpi-block">
-          <div class="kpi-value" id="kpiOpenV">Abierto<em>.</em></div>
-          <div class="kpi-label" data-k="kpi.open.l"></div>
-        </div>
-      </div>
+<!-- GALERÍA -->
+<section class="band deep" id="gallery">
+  <div class="wrap">
+    <header class="head">
+      <h2 data-k="gallery.title">Galería</h2>
+      <p data-k="gallery.aside">Logros & eventos</p>
+    </header>
+    <div class="gallery">
+      <figure class="g-main">
+        <img src="assets/gallery-ieee.jpg" alt="1er lugar Buildathon" width="1043" height="636" loading="lazy"/>
+        <figcaption>
+          <span class="award" data-k="gallery.badge">1er Lugar</span>
+          <h3 data-k="gallery.item1.title">Buildathon</h3>
+          <p data-k="gallery.item1.sub">Tecnológico de Software · Happ3n</p>
+        </figcaption>
+      </figure>
+      <figure class="g-pair">
+        <img src="assets/carlos-accenture1.jpeg" alt="Visita a Accenture Mérida" width="1600" height="1200" loading="lazy"/>
+        <img src="assets/carlos-accenture2.jpeg" alt="Visita a Accenture Mérida" width="1024" height="768" loading="lazy"/>
+        <figcaption>
+          <span class="award" data-k="gallery.badge2">Talento Destacado</span>
+          <h3 data-k="gallery.item2.title">Visita a Accenture Mérida</h3>
+          <p data-k="gallery.item2.sub">1 de 6 talentos seleccionados por el Tecnológico de Software</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ━━━━ SKILLS ━━━━ -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">02</span>
-      <h2 class="sec-title" data-k="skills.title"></h2>
-      <span class="sec-aside" data-k="skills.aside"></span>
-    </div>
-    <div class="skills-layout">
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=java" alt="Java" loading="lazy"></span>Java</div>
-      <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 3v18M4 7.5l8 4.5 8-4.5"/></svg></span>POO</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"></span>Python · <span data-k="sk.python.level"></span></div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub" loading="lazy"></span>GitHub</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=linux" alt="Linux" loading="lazy"></span>Bash · Linux</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=postgres" alt="SQL" loading="lazy"></span>SQL</div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy"></span>HTML · <span data-k="sk.html.level"></span></div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=cs" alt="C#" loading="lazy"></span>C# · <span data-k="sk.csharp.level"></span></div>
-      <div class="sk-pill"><span class="sk-ico"><img src="https://skillicons.dev/icons?i=dotnet" alt=".NET" loading="lazy"></span>.NET</div>
-    </div>
-
-    <!-- Soft Skills -->
-    <div class="soft-skills-section rv">
-      <div class="section-header rv">
-        <span class="sec-index">02b</span>
-        <h2 class="sec-title" data-k="soft.label"></h2>
-        <span class="sec-aside" data-k="soft.aside"></span>
-      </div>
-      <div class="soft-skills-layout">
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span data-k="soft.s1"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-k="soft.s2"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span data-k="soft.s3"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span data-k="soft.s4"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span data-k="soft.s5"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-k="soft.s6"></span></div>
-        <div class="sk-pill"><span class="sk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span><span data-k="soft.s7"></span></div>
-      </div>
-    </div>
+<!-- HABILIDADES -->
+<section class="skills" id="skills">
+  <div class="tech blue">
+    <header class="head">
+      <h2 data-k="skills.title">Habilidades técnicas</h2>
+      <p data-k="skills.aside">Stack en formación constante</p>
+    </header>
+    <ul>
+        <li><span class="ico"><img src="assets/icons/java.svg" alt="" width="28" height="28"/></span><b>Java</b></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0c2229" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M4 7.5l8 4.5 8-4.5"/></svg></span><b>POO</b></li>
+        <li><span class="ico"><img src="assets/icons/python.svg" alt="" width="28" height="28"/></span><b>Python</b> <small data-k="sk.python.level">Básico</small></li>
+        <li><span class="ico"><img src="assets/icons/github.svg" alt="" width="28" height="28"/></span><b>GitHub</b></li>
+        <li><span class="ico"><img src="assets/icons/linux.svg" alt="" width="28" height="28"/></span><b>Bash · Linux</b></li>
+        <li><span class="ico"><img src="assets/icons/postgresql.svg" alt="" width="28" height="28"/></span><b>SQL</b></li>
+        <li><span class="ico"><img src="assets/icons/html5.svg" alt="" width="28" height="28"/></span><b>HTML</b> <small data-k="sk.html.level">Básico</small></li>
+        <li><span class="ico"><img src="assets/icons/csharp.svg" alt="" width="28" height="28"/></span><b>C#</b> <small data-k="sk.csharp.level">Básico</small></li>
+        <li><span class="ico"><img src="assets/icons/dotnetcore.svg" alt="" width="28" height="28"/></span><b>.NET</b></li>
+    </ul>
+  </div>
+  <div class="soft">
+    <header class="head">
+      <h2 data-k="soft.label">Habilidades blandas</h2>
+      <p data-k="soft.aside">Competencias interpersonales</p>
+    </header>
+    <ul>
+      <li data-k="soft.s1">Resolución de problemas</li>
+      <li data-k="soft.s2">Pensamiento analítico</li>
+      <li data-k="soft.s3">Adaptabilidad</li>
+      <li data-k="soft.s4">Comunicación efectiva</li>
+      <li data-k="soft.s5">Empatía</li>
+      <li data-k="soft.s6">Trabajo en equipo</li>
+      <li data-k="soft.s7">Liderazgo</li>
+    </ul>
   </div>
 </section>
 
-
-
-<!-- ━━━━ CERTIFICATES ━━━━ -->
-<section id="certificados" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">03</span>
-      <h2 class="sec-title" data-k="certs.title"></h2>
-      <span class="sec-aside" data-k="certs.aside"></span>
+<!-- CERTIFICADOS -->
+<section class="band" id="certificados">
+  <div class="wrap">
+    <header class="head">
+      <h2 data-k="certs.title">Certificados</h2>
+      <p data-k="certs.aside">Formación complementaria</p>
+    </header>
+    <div class="sub">
+      <h3 data-k="certs.verified.title">Insignias verificadas</h3>
+      <p data-k="certs.verified.sub">Credenciales reales de AWS Academy y Cisco — verificables con un clic.</p>
     </div>
-
-    <div class="badges-panel rv">
-      <div class="badges-panel-head">
-        <h3 data-k="certs.verified.title"></h3>
-        <p data-k="certs.verified.sub"></p>
-      </div>
-      <div class="badges-grid">
-        <a class="badge-card" href="https://www.credly.com/badges/b2e906b7-c7de-4767-9734-63a9713fc35b/public_url" target="_blank">
-          <img src="assets/aws-academy-graduate-cloud-foundations-training-bad.png" alt="AWS Academy Cloud Foundations badge">
-          <div class="badge-card-title" data-k="cert7.name"></div>
-          <div class="badge-card-issuer">AWS Academy</div>
-          <p class="badge-card-desc" data-k="cert7.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/7b24a0c8-7fce-42ce-954b-8aeec0fa0e07/public_url" target="_blank">
-          <img src="assets/aws-academy-graduate-cloud-operations-training-badg.png" alt="AWS Academy Cloud Operations badge">
-          <div class="badge-card-title" data-k="cert11.name"></div>
-          <div class="badge-card-issuer">AWS Academy</div>
-          <p class="badge-card-desc" data-k="cert11.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/a221a632-0f66-4feb-a754-b09ac987fe00/public_url" target="_blank">
-          <img src="assets/aws-academy-graduate-generative-ai-foundations-trai.png" alt="AWS Academy Generative AI Foundations badge">
-          <div class="badge-card-title" data-k="cert12.name"></div>
-          <div class="badge-card-issuer">AWS Academy</div>
-          <p class="badge-card-desc" data-k="cert12.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/75f1d0c1-72d6-44a8-8b63-cee5e04e438c/public_url" target="_blank">
-          <img src="assets/google_ai.png" alt="Google AI Professional Certificate badge">
-          <div class="badge-card-title" data-k="cert13.name"></div>
-          <div class="badge-card-issuer">Google</div>
-          <p class="badge-card-desc" data-k="cert13.desc"></p>
-        </a>
-        <a class="badge-card" href="https://www.credly.com/badges/e91a3112-a314-4750-8520-2d6c3e29ba84/linked_in_profile" target="_blank">
-          <img src="assets/network-technician-career-path.png" alt="Cisco Network Technician Career Path badge">
-          <div class="badge-card-title" data-k="cert9.name"></div>
-          <div class="badge-card-issuer">Cisco Networking Academy</div>
-          <p class="badge-card-desc" data-k="cert9.desc"></p>
-        </a>
-      </div>
-    </div>
-
-    <div class="certs-list">
-      <div class="cert-row rv d1">
-        <div class="cert-num">C·01</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert1.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/platzi" alt="Platzi"><span class="cert-issuer">Platzi</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert1.desc"></p>
+    <ul class="badges">
+      <li><a href="https://www.credly.com/badges/b2e906b7-c7de-4767-9734-63a9713fc35b/public_url" target="_blank" rel="noopener noreferrer">
+        <img src="assets/aws-academy-graduate-cloud-foundations-training-bad.png" alt="AWS Academy Cloud Foundations badge" width="180" height="180" loading="lazy"/>
+        <div>
+          <h4 data-k="cert7.name">Cloud Foundations</h4>
+          <span class="issuer">AWS Academy</span>
+          <p data-k="cert7.desc">Fundamentos de cómputo en la nube: modelos de servicio, seguridad y arquitectura básica en AWS. Emitido por AWS.</p>
         </div>
-        <a class="cert-link" href="https://platzi.com/p/carlosalfonso070717/curso/12199-course/diploma/detalle/" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d2">
-        <div class="cert-num">C·02</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert4.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/platzi" alt="Platzi"><span class="cert-issuer">Platzi</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert4.desc"></p>
+      </a></li>
+      <li><a href="https://www.credly.com/badges/7b24a0c8-7fce-42ce-954b-8aeec0fa0e07/public_url" target="_blank" rel="noopener noreferrer">
+        <img src="assets/aws-academy-graduate-cloud-operations-training-badg.png" alt="AWS Academy Cloud Operations badge" width="180" height="180" loading="lazy"/>
+        <div>
+          <h4 data-k="cert11.name">Cloud Operations</h4>
+          <span class="issuer">AWS Academy</span>
+          <p data-k="cert11.desc">Operación de servicios en la nube: monitoreo, mantenimiento y soporte de infraestructura en AWS. Emitido por AWS.</p>
         </div>
-        <a class="cert-link" href="https://platzi.com/p/carlosalfonso070717/curso/4656-backend/diploma/detalle/" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d3">
-        <div class="cert-num">C·03</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert.python.title"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/hackerrank" alt="HackerRank"><span class="cert-issuer" data-k="cert.python.issuer"></span></span>
-            <span class="cert-status" data-k="cert.python.status"></span>
-          </div>
-          <p class="cert-desc" data-k="cert.python.desc"></p>
+      </a></li>
+      <li><a href="https://www.credly.com/badges/a221a632-0f66-4feb-a754-b09ac987fe00/public_url" target="_blank" rel="noopener noreferrer">
+        <img src="assets/aws-academy-graduate-generative-ai-foundations-trai.png" alt="AWS Academy Generative AI Foundations badge" width="180" height="180" loading="lazy"/>
+        <div>
+          <h4 data-k="cert12.name">Generative AI Foundations</h4>
+          <span class="issuer">AWS Academy</span>
+          <p data-k="cert12.desc">Fundamentos de inteligencia artificial generativa: modelos base, casos de uso e ingeniería de prompts. Emitido por AWS.</p>
         </div>
-        <a href="https://www.hackerrank.com/certificates/iframe/615dd8f1105f" target="_blank" class="cert-link" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d4">
-        <div class="cert-num">C·04</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert3.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/datacamp" alt="DataCamp"><span class="cert-issuer">DataCamp</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert3.desc"></p>
+      </a></li>
+      <li><a href="https://www.credly.com/badges/75f1d0c1-72d6-44a8-8b63-cee5e04e438c/public_url" target="_blank" rel="noopener noreferrer">
+        <img src="assets/google_ai.png" alt="Google AI Professional Certificate badge" width="180" height="180" loading="lazy"/>
+        <div>
+          <h4 data-k="cert13.name">Certificado Profesional de IA</h4>
+          <span class="issuer">Google</span>
+          <p data-k="cert13.desc">Certificación profesional en IA aplicada: fundamentos de IA, uso para investigación, redacción y análisis de datos, creación de contenido, y construcción y despliegue de aplicaciones con IA. Emitido por Google.</p>
         </div>
-        <a class="cert-link" href="assets/cert-datacamp-python-dsa.pdf" download="Certificado_DataCamp_Carlos_Llanes.pdf" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d5">
-        <div class="cert-num">C·05</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert6.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/datacamp" alt="DataCamp"><span class="cert-issuer">DataCamp</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert6.desc"></p>
+      </a></li>
+      <li><a href="https://www.credly.com/badges/e91a3112-a314-4750-8520-2d6c3e29ba84/linked_in_profile" target="_blank" rel="noopener noreferrer">
+        <img src="assets/network-technician-career-path.png" alt="Cisco Network Technician Career Path badge" width="180" height="180" loading="lazy"/>
+        <div>
+          <h4 data-k="cert9.name">Network Technician Career Path</h4>
+          <span class="issuer">Cisco Networking Academy</span>
+          <p data-k="cert9.desc">Ruta de formación en redes: fundamentos de networking, configuración de dispositivos Cisco y resolución de problemas. Emitido por Cisco.</p>
         </div>
-        <a class="cert-link" href="https://www.datacamp.com/completed/statement-of-accomplishment/track/731b39396b21f42de5daff041e207d00887efacc" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d1">
-        <div class="cert-num">C·06</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert8.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/platzi" alt="Platzi"><span class="cert-issuer">Platzi</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert8.desc"></p>
+      </a></li>
+    </ul>
+    <ul class="certs">
+      <li>
+        <img src="assets/icons/platzi.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert1.name">Java (Básico)</h4>
+          <span class="issuer">Platzi · <span data-k="cert.verified">Verificado</span></span>
+          <p data-k="cert1.desc">Fundamentos de programación orientada a objetos, estructuras de control, colecciones y buenas prácticas en Java.</p>
+          <a class="link" data-k="cert.see" href="https://platzi.com/p/carlosalfonso070717/curso/12199-course/diploma/detalle/" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
         </div>
-        <a class="cert-link" href="https://platzi.com/p/carlosalfonso070717/curso/12689-fundamentos-dotnet/diploma/detalle/" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d2">
-        <div class="cert-num">C·07</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert10.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/sololearn" alt="Sololearn"><span class="cert-issuer">Sololearn</span></span>
-            <span class="cert-status" data-k="cert.verified"></span>
-          </div>
-          <p class="cert-desc" data-k="cert10.desc"></p>
+      </li>
+      <li>
+        <img src="assets/icons/platzi.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert4.name">Introducción al Desarrollo Backend</h4>
+          <span class="issuer">Platzi · <span data-k="cert.verified">Verificado</span></span>
+          <p data-k="cert4.desc">Fundamentos del desarrollo backend: protocolos, servidores, bases de datos y arquitectura de aplicaciones web. Emitido por Platzi.</p>
+          <a class="link" data-k="cert.see" href="https://platzi.com/p/carlosalfonso070717/curso/4656-backend/diploma/detalle/" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
         </div>
-        <a class="cert-link" href="https://www.sololearn.com/certificates/CC-IH05GJSJ" target="_blank" data-k="cert.see"></a>
-      </div>
-      <div class="cert-row rv d3">
-        <div class="cert-num">C·08</div>
-        <div class="cert-body">
-          <div class="cert-name" data-k="cert2.name"></div>
-          <div class="cert-meta">
-            <span class="cert-issuer-wrap"><img class="cert-issuer-logo" src="https://cdn.simpleicons.org/ieee" alt="IEEE"><span class="cert-issuer">Institute of Electrical and Electronics Engineers</span></span>
-            <span class="cert-status" data-k="cert.active"></span>
-          </div>
-          <p class="cert-desc" data-k="cert2.desc"></p>
+      </li>
+      <li>
+        <img src="assets/icons/hackerrank.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert.python.title">Python (Básico)</h4>
+          <span class="issuer">HackerRank · <span data-k="cert.python.status">Verificado</span></span>
+          <p data-k="cert.python.desc">Certificación de habilidades en Python: tipos de datos, control de flujo, funciones y manejo de excepciones. Emitido por HackerRank.</p>
+          <a class="link" data-k="cert.see" href="https://www.hackerrank.com/certificates/iframe/615dd8f1105f" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
         </div>
-        <span class="cert-link" style="color:var(--fg3)" data-k="cert.member"></span>
-      </div>
-    </div>
+      </li>
+      <li>
+        <img src="assets/icons/datacamp.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert3.name">Data Structures and Algorithms in Python</h4>
+          <span class="issuer">DataCamp · <span data-k="cert.verified">Verificado</span></span>
+          <p data-k="cert3.desc">Estructuras de datos y algoritmos en Python: listas, pilas, colas, árboles y técnicas de ordenamiento. Completado en Feb 22, 2026.</p>
+          <a class="link" data-k="cert.see" href="assets/cert-datacamp-python-dsa.pdf" download="Certificado_DataCamp_Carlos_Llanes.pdf" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
+        </div>
+      </li>
+      <li>
+        <img src="assets/icons/datacamp.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert6.name">Fundamentos de SQL</h4>
+          <span class="issuer">DataCamp · <span data-k="cert.verified">Verificado</span></span>
+          <p data-k="cert6.desc">Bases de SQL: consultas, filtrado, agregaciones y joins para explorar y analizar datos. Emitido por DataCamp.</p>
+          <a class="link" data-k="cert.see" href="https://www.datacamp.com/completed/statement-of-accomplishment/track/731b39396b21f42de5daff041e207d00887efacc" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
+        </div>
+      </li>
+      <li>
+        <img src="assets/icons/platzi.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert8.name">Fundamentos de .NET</h4>
+          <span class="issuer">Platzi · <span data-k="cert.verified">Verificado</span></span>
+          <p data-k="cert8.desc">Bases del desarrollo con .NET: sintaxis de C#, estructuras de datos y el ecosistema del framework. Emitido por Platzi.</p>
+          <a class="link" data-k="cert.see" href="https://platzi.com/p/carlosalfonso070717/curso/12689-fundamentos-dotnet/diploma/detalle/" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
+        </div>
+      </li>
+      <li>
+        <img src="assets/icons/sololearn.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert10.name">Java Intermedio</h4>
+          <span class="issuer">Sololearn · <span data-k="cert.verified">Verificado</span></span>
+          <p data-k="cert10.desc">Conceptos intermedios de Java: colecciones avanzadas, manejo de excepciones y programación funcional básica. Emitido por Sololearn.</p>
+          <a class="link" data-k="cert.see" href="https://www.sololearn.com/certificates/CC-IH05GJSJ" target="_blank" rel="noopener noreferrer">Ver certificado →</a>
+        </div>
+      </li>
+      <li>
+        <img src="assets/icons/ieee.svg" alt="" width="28" height="28" loading="lazy"/>
+        <div>
+          <h4 data-k="cert2.name">Miembro IEEE</h4>
+          <span class="issuer">Institute of Electrical and Electronics Engineers · <span data-k="cert.active">Activo</span></span>
+          <p data-k="cert2.desc">Miembro activo del IEEE, organización líder en el avance de la tecnología y la ingeniería a nivel global.</p>
+          <span class="member" data-k="cert.member">✓ Miembro activo</span>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<!-- ━━━━ PROJECTS ━━━━ -->
-<section id="portfolio">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">04</span>
-      <h2 class="sec-title" data-k="proj.title"></h2>
-      <span class="sec-aside" data-k="proj.aside"></span>
+<!-- CONTACTO -->
+<section class="band blue" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="kicker" data-k="contact.title">Contacto</h2>
+      <p class="headline" data-k="contact.headline">¿Tiene una oportunidad o un proyecto?</p>
+      <p class="note" data-k="contact.note">Estoy disponible para prácticas profesionales, proyectos de colaboración y cualquier oportunidad de aprendizaje en desarrollo de software. Quedo a su disposición.</p>
+      <ul class="channels">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/carlos-alfonso-llanes-rodriguez-1672753a5/" target="_blank" rel="noopener noreferrer">Carlos Alfonso Llanes Rodríguez</a></div></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><div><span>GitHub</span><a href="https://github.com/carlosalfonso070717-blip" target="_blank" rel="noopener noreferrer">carlosalfonso070717-blip</a></div></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003a9.994 9.994 0 0 0-8.53 15.216L2 22l4.897-1.442A9.994 9.994 0 1 0 12.001 2.003zm0 18.15a8.14 8.14 0 0 1-4.152-1.14l-.298-.177-3.089.91.923-3.052-.194-.31a8.15 8.15 0 1 1 6.81 3.769z"/></svg><div><span>WhatsApp</span><a href="https://wa.me/529987692628" target="_blank" rel="noopener noreferrer">+52 998 769 2628</a></div></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><div><span>Email</span><a href="mailto:carlosalfonso070717@gmail.com">Personal: carlosalfonso070717@gmail.com</a><a href="mailto:carlos.llanes@tecdesoftware.edu.mx">Institucional: carlos.llanes@tecdesoftware.edu.mx</a></div></li>
+      </ul>
     </div>
-    <div class="proj-grid">
-      <div class="proj-card rv d1">
-        <div class="proj-header">
-          <span class="proj-num">P·01</span>
-          <span class="proj-tech">Java</span>
-        </div>
-        <div class="proj-title" data-k="p1.name"></div>
-        <p class="proj-desc"  data-k="p1.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/Trabajo-con-Java.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">OOP</span><span class="p-tag">·</span><span class="p-tag">GitHub</span></div>
-        </div>
+    <form id="contactForm" action="https://formspree.io/f/xwvgreqr" method="POST">
+      <div class="pair">
+        <label for="f-name"><span data-k="contact.form.name">Tu nombre</span>
+          <input id="f-name" type="text" name="name" required autocomplete="name"/>
+        </label>
+        <label for="f-email"><span data-k="contact.form.email">Tu email</span>
+          <input id="f-email" type="email" name="email" required autocomplete="email"/>
+        </label>
       </div>
-      <div class="proj-card rv d2">
-        <div class="proj-header">
-          <span class="proj-num">P·02</span>
-          <span class="proj-tech">HTML · CSS · JS</span>
-        </div>
-        <div class="proj-title" data-k="p2.name"></div>
-        <p class="proj-desc"  data-k="p2.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/Portafolio-de-Evidencias.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">Frontend</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d3" style="grid-column:1/-1">
-        <div class="proj-header">
-          <span class="proj-num">P·03</span>
-          <span class="proj-tech">Java · OOP</span>
-        </div>
-        <div class="proj-title" data-k="p3.name"></div>
-        <p class="proj-desc"  data-k="p3.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/Proyecto-de-Casino-en-POO-con-Java.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">OOP</span><span class="p-tag">·</span><span class="p-tag">Java</span><span class="p-tag">·</span><span class="p-tag">GitHub</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d4">
-        <div class="proj-header">
-          <span class="proj-num">P·04</span>
-          <span class="proj-tech">C# · AWS</span>
-        </div>
-        <div class="proj-title" data-k="p4.name"></div>
-        <p class="proj-desc"  data-k="p4.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/DojoFlow.Oficial.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">C#</span><span class="p-tag">·</span><span class="p-tag">HTML</span><span class="p-tag">·</span><span class="p-tag">JS</span><span class="p-tag">·</span><span class="p-tag">AWS</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d5">
-        <div class="proj-header">
-          <span class="proj-num">P·05</span>
-          <span class="proj-tech">Java · Spring Boot</span>
-        </div>
-        <div class="proj-title" data-k="p5.name"></div>
-        <p class="proj-desc"  data-k="p5.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/market-backend.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">Spring Boot</span><span class="p-tag">·</span><span class="p-tag">PostgreSQL</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d1">
-        <div class="proj-header">
-          <span class="proj-num">P·06</span>
-          <span class="proj-tech">Java · Spring Boot</span>
-        </div>
-        <div class="proj-title" data-k="p6.name"></div>
-        <p class="proj-desc"  data-k="p6.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/hotel-backend.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">Spring Boot</span><span class="p-tag">·</span><span class="p-tag">PostgreSQL</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d2">
-        <div class="proj-header">
-          <span class="proj-num">P·07</span>
-          <span class="proj-tech">C# · HTML</span>
-        </div>
-        <div class="proj-title" data-k="p7.name"></div>
-        <p class="proj-desc"  data-k="p7.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/ArqSoft-S03-Carlos.git" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">C#</span><span class="p-tag">·</span><span class="p-tag">HTML</span></div>
-        </div>
-      </div>
-      <div class="proj-card rv d3" style="grid-column:1/-1">
-        <div class="proj-header">
-          <span class="proj-num">P·08</span>
-          <span class="proj-tech">n8n · IA</span>
-        </div>
-        <div class="proj-title" data-k="p8.name"></div>
-        <p class="proj-desc"  data-k="p8.desc"></p>
-        <div class="proj-foot">
-          <a class="proj-cta" href="https://github.com/carlosalfonso070717-blip/AI-AGENT-NETICA" target="_blank" data-k="proj.cta"></a>
-          <div class="proj-tags"><span class="p-tag">n8n</span><span class="p-tag">·</span><span class="p-tag">IA</span><span class="p-tag">·</span><span class="p-tag">WhatsApp Business API</span></div>
-        </div>
-      </div>
-    </div>
+        <label for="f-subject"><span data-k="contact.form.subject">Asunto</span>
+          <input id="f-subject" type="text" name="subject"/>
+        </label>
+        <label for="f-message"><span data-k="contact.form.message">Mensaje</span>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+        </label>
+      <button class="btn" data-k="contact.form.send" type="submit" id="formSubmitBtn">Enviar mensaje</button>
+      <p id="formStatus" class="status" role="status"></p>
+    </form>
   </div>
 </section>
 
-<!-- ━━━━ GALLERY ━━━━ -->
-<section id="gallery" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">05</span>
-      <h2 class="sec-title" data-k="gallery.title"></h2>
-      <span class="sec-aside" data-k="gallery.aside"></span>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item rv">
-        <img src="assets/gallery-ieee.jpg" alt="1er lugar Buildathon"/>
-        <div class="gallery-caption">
-          <div class="gallery-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-k="gallery.badge"></span>
-          </div>
-          <div class="gallery-title" data-k="gallery.item1.title"></div>
-          <div class="gallery-sub" data-k="gallery.item1.sub"></div>
-        </div>
-      </div>
-      <div class="gallery-item gallery-carousel rv">
-        <div class="carousel-track">
-          <div class="carousel-slide"><img src="assets/carlos-accenture1.jpeg" alt="Visita a Accenture Mérida"/></div>
-          <div class="carousel-slide"><img src="assets/carlos-accenture2.jpeg" alt="Visita a Accenture Mérida"/></div>
-        </div>
-        <button class="carousel-arrow carousel-prev" aria-label="Anterior">‹</button>
-        <button class="carousel-arrow carousel-next" aria-label="Siguiente">›</button>
-        <div class="carousel-dots">
-          <button class="carousel-dot active" aria-label="1"></button>
-          <button class="carousel-dot" aria-label="2"></button>
-        </div>
-        <div class="gallery-caption">
-          <div class="gallery-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-k="gallery.badge2"></span>
-          </div>
-          <div class="gallery-title" data-k="gallery.item2.title"></div>
-          <div class="gallery-sub" data-k="gallery.item2.sub"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
-<!-- ━━━━ CONTACT ━━━━ -->
-<section id="contact" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">06</span>
-      <h2 class="sec-title" data-k="contact.title"></h2>
-    </div>
-    <div class="contact-layout">
-      <div class="rv d1">
-        <p class="contact-headline" data-k="contact.headline"></p>
-        <p class="contact-note"     data-k="contact.note"></p>
-        <div class="contact-channels">
-          <a class="ch-row" href="https://www.linkedin.com/in/carlos-alfonso-llanes-rodriguez-1672753a5/" target="_blank">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">LinkedIn</div>
-              <div class="ch-handle">Carlos Alfonso Llanes Rodríguez</div>
-            </div>
-            <span class="ch-arr">→</span>
-          </a>
-          <a class="ch-row" href="https://github.com/carlosalfonso070717-blip" target="_blank">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">GitHub</div>
-              <div class="ch-handle">carlosalfonso070717-blip</div>
-            </div>
-            <span class="ch-arr">→</span>
-          </a>
-          <a class="ch-row" href="https://wa.me/529987692628" target="_blank">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003a9.994 9.994 0 0 0-8.53 15.216L2 22l4.897-1.442A9.994 9.994 0 1 0 12.001 2.003zm0 18.15a8.14 8.14 0 0 1-4.152-1.14l-.298-.177-3.089.91.923-3.052-.194-.31a8.15 8.15 0 1 1 6.81 3.769z"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">WhatsApp</div>
-              <div class="ch-handle">+52 998 769 2628</div>
-            </div>
-            <span class="ch-arr">→</span>
-          </a>
-          <div class="ch-row ch-row-email" id="emailRow" onclick="toggleContactDrop('emailRow','emailDrop')" style="cursor:pointer">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">Email</div>
-              <div class="ch-handle">carlosalfonso070717@gmail.com</div>
-            </div>
-            <span class="ch-arr-email" id="emailArr">→</span>
-          </div>
-        </div>
-      </div>
-      <div class="contact-form-card rv d2">
-        <form id="contactForm" onsubmit="return sendContactForm(event)">
-          <div class="form-grid">
-            <div class="form-row">
-              <label data-k="contact.form.name"></label>
-              <input type="text" name="name" required>
-            </div>
-            <div class="form-row">
-              <label data-k="contact.form.email"></label>
-              <input type="email" name="email" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <label data-k="contact.form.subject"></label>
-            <input type="text" name="subject">
-          </div>
-          <div class="form-row">
-            <label data-k="contact.form.message"></label>
-            <textarea name="message" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="form-submit" id="formSubmitBtn">
-            <span data-k="contact.form.send"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-          <div id="formStatus" class="form-status" role="status"></div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ━━━━ CONTACT DROPDOWNS (fuera del flujo para evitar overflow clipping) ━━━━ -->
-<div id="emailDrop" class="contact-drop" style="display:none">
-  <a href="mailto:carlosalfonso070717@gmail.com">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-    <span>Personal: carlosalfonso070717@gmail.com</span>
-  </a>
-  <a href="mailto:carlos.llanes@tecdesoftware.edu.mx">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-    <span>Institucional: carlos.llanes@tecdesoftware.edu.mx</span>
-  </a>
-</div>
-
-<footer>
-  <div class="f-left">© 2025 — <b>Carlos Alfonso Llanes Rodríguez</b></div>
-  <div class="f-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-k="footer.top"></div>
+<footer class="foot">
+  <span>© 2025 — <b>Carlos Alfonso Llanes Rodríguez</b></span>
+  <a data-k="footer.top" href="#home">↑ Volver arriba</a>
 </footer>
 
-
-<script>
-// ━━━━ CODE RAIN BACKGROUND ━━━━
-(function(){
-  const canvas = document.getElementById('rain-bg');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const glyphs = '01{}<>/;=+-*[]().'.split('');
-  const fontSize = 15;
-  const trailLen = 10;
-  let columns, drops, dpr, W, H;
-
-  function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    columns = Math.max(1, Math.floor(W / fontSize));
-    drops = new Array(columns).fill(0).map(()=> Math.random() * -40);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const colors = ['111,195,234','164,217,156'];
-
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    ctx.font = fontSize + 'px monospace';
-    for(let i=0;i<columns;i++){
-      const color = colors[i % 2];
-      const x = i * fontSize;
-      for(let t=0;t<trailLen;t++){
-        const y = (drops[i] - t) * fontSize;
-        if(y < -fontSize || y > H + fontSize) continue;
-        const alpha = (1 - t/trailLen) * 0.45;
-        if(alpha <= 0) continue;
-        ctx.fillStyle = `rgba(${color},${alpha.toFixed(2)})`;
-        const glyph = glyphs[Math.floor(Math.random()*glyphs.length)];
-        ctx.fillText(glyph, x, y);
-      }
-      drops[i] += 0.35;
-      if((drops[i]*fontSize) > H + trailLen*fontSize && Math.random() > 0.985){
-        drops[i] = Math.random() * -20;
-      }
-    }
-  }
-  let last = 0;
-  function loop(ts){
-    if(ts - last > 55){ draw(); last = ts; }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
-// ━━━━ ROLE SUFFIX (emoji + blinking bar) ━━━━
-// Defined first so setLang() can call it
-function injectRoleSuffix() {
-  const el = document.querySelector('.hero-role');
-  if (!el) return;
-  el.querySelectorAll('.role-suffix').forEach(n => n.remove());
-  const wrap = document.createElement('span');
-  wrap.className = 'role-suffix';
-  wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:6px;';
-  el.appendChild(wrap);
-}
-
-const T = {
-  es: {
-    'nav.about':'Sobre mí','nav.skills':'Habilidades','nav.certs':'Certificados','nav.projects':'Proyectos','nav.contact':'Contacto',
-    'hero.label':'Presentación','hero.role':'Estudiante en Desarrollo de Software',
-    'hero.bio':'Apasionado por construir software de calidad y aprender de cada proyecto.',
-    'hero.available':'Disponible para colaborar','hero.cta1':'Ver proyectos','hero.cta2':'Contacto','hero.cv':'↓ Descargar CV',
-    'about.title':'Sobre mí','about.aside':'Perfil del candidato',
-    'about.p1':'Soy <strong>Carlos Alfonso Llanes Rodríguez</strong>, estudiante en Desarrollo de Software y Negocios Digitales con interés genuino en construir código limpio, aprender buenas prácticas y contribuir a equipos técnicos.',
-    'about.p2':'Me motiva <strong>entender cómo funcionan los sistemas</strong> desde adentro: la lógica detrás de los algoritmos, la estructura que hace el código mantenible, y los procesos que aseguran la calidad del producto.',
-    'about.p3':'Miembro activo del IEEE y ganador del 1er lugar en el Buildathon Happ3n. Fui también uno de los 6 talentos seleccionados por el Tecnológico de Software para un reconocimiento especial durante una visita a Accenture Mérida.',
-    'kpi.lang':'Lenguaje principal','kpi.ieee':'Miembro activo','kpi.qa':'Testing & calidad','kpi.open.v':'Abierto','kpi.open.l':'A colaborar',
-    'skills.title':'Habilidades técnicas','skills.aside':'Stack en formación constante',
-    'sk.ps.n':'Resolución de problemas',
-    'sk.python.level':'Básico',
-    'sk.csharp.level':'Básico',
-    'sk.html.level':'Básico',
-    'soft.label':'Habilidades blandas','soft.aside':'Competencias interpersonales',
-    'soft.s1':'Resolución de problemas','soft.s2':'Pensamiento analítico',
-    'soft.s3':'Adaptabilidad','soft.s4':'Comunicación efectiva',
-    'soft.s5':'Empatía','soft.s6':'Trabajo en equipo','soft.s7':'Liderazgo',
-    'certs.title':'Certificados','certs.aside':'Formación complementaria',
-    'certs.verified.title':'Insignias verificadas','certs.verified.sub':'Credenciales reales de AWS Academy y Cisco — verificables con un clic.',
-    'cert1.name':'Java (Básico)','cert1.desc':'Fundamentos de programación orientada a objetos, estructuras de control, colecciones y buenas prácticas en Java.',
-    'cert2.name':'Miembro IEEE','cert2.desc':'Miembro activo del IEEE, organización líder en el avance de la tecnología y la ingeniería a nivel global.',
-    'cert3.name':'Data Structures and Algorithms in Python','cert3.desc':'Estructuras de datos y algoritmos en Python: listas, pilas, colas, árboles y técnicas de ordenamiento. Completado en Feb 22, 2026.',
-    'cert4.name':'Introducción al Desarrollo Backend','cert4.desc':'Fundamentos del desarrollo backend: protocolos, servidores, bases de datos y arquitectura de aplicaciones web. Emitido por Platzi.',
-    'cert.python.title':'Python (Básico)','cert.python.issuer':'HackerRank','cert.python.status':'Verificado','cert.python.desc':'Certificación de habilidades en Python: tipos de datos, control de flujo, funciones y manejo de excepciones. Emitido por HackerRank.',
-    'cert6.name':'Fundamentos de SQL','cert6.desc':'Bases de SQL: consultas, filtrado, agregaciones y joins para explorar y analizar datos. Emitido por DataCamp.',
-    'cert7.name':'Cloud Foundations','cert7.desc':'Fundamentos de cómputo en la nube: modelos de servicio, seguridad y arquitectura básica en AWS. Emitido por AWS.',
-    'cert8.name':'Fundamentos de .NET','cert8.desc':'Bases del desarrollo con .NET: sintaxis de C#, estructuras de datos y el ecosistema del framework. Emitido por Platzi.',
-    'cert9.name':'Network Technician Career Path','cert9.desc':'Ruta de formación en redes: fundamentos de networking, configuración de dispositivos Cisco y resolución de problemas. Emitido por Cisco.',
-    'cert10.name':'Java Intermedio','cert10.desc':'Conceptos intermedios de Java: colecciones avanzadas, manejo de excepciones y programación funcional básica. Emitido por Sololearn.',
-    'cert11.name':'Cloud Operations','cert11.desc':'Operación de servicios en la nube: monitoreo, mantenimiento y soporte de infraestructura en AWS. Emitido por AWS.',
-    'cert12.name':'Generative AI Foundations','cert12.desc':'Fundamentos de inteligencia artificial generativa: modelos base, casos de uso e ingeniería de prompts. Emitido por AWS.',
-    'cert13.name':'Certificado Profesional de IA','cert13.desc':'Certificación profesional en IA aplicada: fundamentos de IA, uso para investigación, redacción y análisis de datos, creación de contenido, y construcción y despliegue de aplicaciones con IA. Emitido por Google.',
-    'cert.verified':'Verificado','cert.active':'Activo','cert.see':'Ver certificado →','cert.member':'✓ Miembro activo',
-    'proj.title':'Proyectos','proj.aside':'Trabajo académico y personal','proj.cta':'Ver en GitHub →','proj.soon':'Próximamente',
-    'p1.name':'Trabajo con Java','p1.desc':'Colección de proyectos y ejercicios aplicando POO, estructuras de datos, algoritmos y buenas prácticas de programación en Java.',
-    'p2.name':'Portafolio de Evidencias','p2.desc':'Evidencias de proyectos frontend desarrollados con HTML, CSS y JavaScript como parte de mi formación académica.',
-    'p3.name':'Sistema de Casino','p3.desc':'Sistema desarrollado en POO con Java que administra jugadores, empleados y juegos de casino. Proyecto académico aplicando principios de diseño orientado a objetos.',
-    'p4.name':'DojoFlow','p4.desc':'Sistema de administración centralizada del flujo de negocio de una academia de artes marciales en Mérida, Yucatán. Desarrollado en C# y HTML/JS, con despliegue en AWS.',
-    'p5.name':'market-backend','p5.desc':'Proyecto escolar de gestión de un supermercado: compras, clientes y productos. Backend en Java con Spring Boot y base de datos PostgreSQL.',
-    'p6.name':'hotel-backend','p6.desc':'Proyecto escolar que simula la administración del flujo de clientes y trabajo de un hotel. Desarrollado en Java con Spring Boot y base de datos PostgreSQL.',
-    'p7.name':'CatalogoApp','p7.desc':'Proyecto escolar: catálogo de videojuegos desarrollado en C# con interfaz en HTML.',
-    'p8.name':'AI Agent Netica','p8.desc':'Agente de IA para atención por WhatsApp, desarrollado en colaboración con el Dr. Eduardo Espadas, director del Tecnológico de Software en Mérida. Entiende texto, audio e imágenes, mantiene el contexto de la conversación y escala a un asesor humano cuando es necesario. Construido en n8n, en fase final antes de producción.',
-    'contact.title':'Contacto','contact.headline':'¿Tiene una oportunidad o un proyecto?',
-    'contact.note':'Estoy disponible para prácticas profesionales, proyectos de colaboración y cualquier oportunidad de aprendizaje en desarrollo de software. Quedo a su disposición.',
-    'contact.form.name':'Tu nombre','contact.form.email':'Tu email','contact.form.subject':'Asunto','contact.form.message':'Mensaje','contact.form.send':'Enviar mensaje',
-    'contact.form.sending':'Enviando...','contact.form.success':'¡Mensaje enviado! Te responderé pronto.','contact.form.error':'Hubo un error al enviar. Intenta de nuevo o escríbeme directo a mi correo.',
-    'footer.top':'↑ Volver arriba',
-    'nav.gallery':'Galería',
-    'gallery.title':'Galería','gallery.aside':'Logros & eventos',
-    'gallery.badge':'1er Lugar','gallery.item1.title':'Buildathon','gallery.item1.sub':'Tecnológico de Software · Happ3n',
-    'gallery.badge2':'Talento Destacado',
-    'gallery.item2.title':'Visita a Accenture Mérida','gallery.item2.sub':'1 de 6 talentos seleccionados por el Tecnológico de Software',
-  },
-  en: {
-    'nav.about':'About','nav.skills':'Skills','nav.certs':'Certificates','nav.projects':'Projects','nav.contact':'Contact',
-    'hero.label':'Introduction','hero.role':'Student in Software Development',
-    'hero.bio':'Passionate about building quality software and learning from every project.',
-    'hero.available':'Available to collaborate','hero.cta1':'View projects','hero.cta2':'Contact','hero.cv':'↓ Download CV',
-    'about.title':'About Me','about.aside':'Candidate profile',
-    'about.p1':'I\'m <strong>Carlos Alfonso Llanes Rodríguez</strong>, a Software Development student with a genuine interest in writing clean code, learning best practices, and contributing to technical teams.',
-    'about.p2':'I\'m motivated by <strong>understanding how systems work</strong> from the inside: the logic behind algorithms, the structure that makes code maintainable, and the processes that ensure product quality.',
-    'about.p3':'Active IEEE member and 1st place winner of the Happ3n Buildathon. I was also one of 6 talents selected by Tecnológico de Software for a special recognition during a visit to Accenture Mérida.',
-    'kpi.lang':'Primary language','kpi.ieee':'Active member','kpi.qa':'Testing & quality','kpi.open.v':'Open','kpi.open.l':'To collaborate',
-    'skills.title':'Technical Skills','skills.aside':'Stack under constant growth',
-    'sk.ps.n':'Problem Solving',
-    'sk.python.level':'Basic',
-    'sk.csharp.level':'Basic',
-    'sk.html.level':'Basic',
-    'soft.label':'Soft Skills','soft.aside':'Interpersonal competencies',
-    'soft.s1':'Problem Solving','soft.s2':'Analytical Thinking',
-    'soft.s3':'Adaptability','soft.s4':'Effective Communication',
-    'soft.s5':'Empathy','soft.s6':'Teamwork','soft.s7':'Leadership',
-    'certs.title':'Certificates','certs.aside':'Complementary training',
-    'certs.verified.title':'Verified badges','certs.verified.sub':'Real credentials from AWS Academy and Cisco — verifiable with one click.',
-    'cert1.name':'Java (Basic)','cert1.desc':'Fundamentals of object-oriented programming, control structures, collections, and best practices in Java.',
-    'cert2.name':'IEEE Member','cert2.desc':'Active member of the IEEE, the world\'s leading organization for advancing technology and engineering.',
-    'cert3.name':'Data Structures and Algorithms in Python','cert3.desc':'Data structures and algorithms in Python: lists, stacks, queues, trees, and sorting techniques. Completed Feb 22, 2026.',
-    'cert4.name':'Introduction to Backend Development','cert4.desc':'Backend development fundamentals: protocols, servers, databases and web application architecture. Issued by Platzi.',
-    'cert.python.title':'Python (Basic)','cert.python.issuer':'HackerRank','cert.python.status':'Verified','cert.python.desc':'Python skills certification: data types, control flow, functions, and exception handling. Issued by HackerRank.',
-    'cert6.name':'SQL Fundamentals','cert6.desc':'SQL basics: queries, filtering, aggregations, and joins to explore and analyze data. Issued by DataCamp.',
-    'cert7.name':'Cloud Foundations','cert7.desc':'Cloud computing fundamentals: service models, security, and basic architecture on AWS. Issued by AWS.',
-    'cert8.name':'.NET Fundamentals','cert8.desc':'Fundamentals of .NET development: C# syntax, data structures, and the framework ecosystem. Issued by Platzi.',
-    'cert9.name':'Network Technician Career Path','cert9.desc':'Networking career path: networking fundamentals, Cisco device configuration, and troubleshooting. Issued by Cisco.',
-    'cert10.name':'Java Intermediate','cert10.desc':'Intermediate Java concepts: advanced collections, exception handling, and basic functional programming. Issued by Sololearn.',
-    'cert11.name':'Cloud Operations','cert11.desc':'Cloud service operations: monitoring, maintenance, and infrastructure support on AWS. Issued by AWS.',
-    'cert12.name':'Generative AI Foundations','cert12.desc':'Generative AI fundamentals: foundation models, use cases, and prompt engineering. Issued by AWS.',
-    'cert13.name':'AI Professional Certificate','cert13.desc':'Professional certification in applied AI: AI fundamentals, using AI for research, writing, and data analysis, content creation, and building and deploying AI-powered apps. Issued by Google.',
-    'cert.verified':'Verified','cert.active':'Active','cert.see':'View certificate →','cert.member':'✓ Active member',
-    'proj.title':'Projects','proj.aside':'Academic & personal work','proj.cta':'View on GitHub →','proj.soon':'Coming soon',
-    'p1.name':'Java Projects','p1.desc':'Collection of projects and exercises applying OOP, data structures, algorithms, and programming best practices in Java.',
-    'p2.name':'Evidence Portfolio','p2.desc':'Frontend project evidence developed with HTML, CSS, and JavaScript as part of my academic training.',
-    'p3.name':'Casino System','p3.desc':'OOP-based Java system that manages players, employees, and casino games. Academic project applying object-oriented design principles.',
-    'p4.name':'DojoFlow','p4.desc':'Centralized business-flow management system for a martial arts academy in Mérida, Yucatán. Built with C# and HTML/JS, deployed on AWS.',
-    'p5.name':'market-backend','p5.desc':'School project managing a supermarket: purchases, customers, and products. Java backend with Spring Boot and a PostgreSQL database.',
-    'p6.name':'hotel-backend','p6.desc':'School project simulating a hotel\'s guest and staff workflow management. Built in Java with Spring Boot and a PostgreSQL database.',
-    'p7.name':'CatalogoApp','p7.desc':'School project: a video game catalog built in C# with an HTML interface.',
-    'p8.name':'AI Agent Netica','p8.desc':'AI agent for WhatsApp customer support, developed in collaboration with Dr. Eduardo Espadas, director of Tecnológico de Software in Mérida. It understands text, audio, and images, keeps conversation context, and escalates to a human advisor when needed. Built in n8n, in its final stage before production.',
-    'contact.title':'Contact','contact.headline':'Have an opportunity or a project?',
-    'contact.note':'Available for internships, collaborations, and learning opportunities in software development. Feel free to reach out.',
-    'contact.form.name':'Your name','contact.form.email':'Your email','contact.form.subject':'Subject','contact.form.message':'Message','contact.form.send':'Send message',
-    'contact.form.sending':'Sending...','contact.form.success':'Message sent! I\'ll reply soon.','contact.form.error':'Something went wrong. Try again or email me directly.',
-    'footer.top':'↑ Back to top',
-    'nav.gallery':'Gallery',
-    'gallery.title':'Gallery','gallery.aside':'Achievements & events',
-    'gallery.badge':'1st Place','gallery.item1.title':'Buildathon','gallery.item1.sub':'Tecnológico de Software · Happ3n',
-    'gallery.badge2':'Featured Talent',
-    'gallery.item2.title':'Visit to Accenture Mérida','gallery.item2.sub':'1 of 6 talents selected by Tecnológico de Software',
-  }
-};
-
-const DARK_VARS  = {'--bg':'#070d0f','--bg2':'#0e1619','--bg3':'#131f22','--fg':'#eef5f3','--fg2':'#b3c2c0','--fg3':'#75827f','--rule':'rgba(255,255,255,.08)','--rule2':'rgba(255,255,255,.14)'};
-const LIGHT_VARS = {'--bg':'#f4faf6','--bg2':'#ffffff','--bg3':'#e7f3ec','--fg':'#101615','--fg2':'#4c5957','--fg3':'#a9b8b5','--rule':'rgba(10,30,25,.08)','--rule2':'rgba(10,30,25,.15)'};
-function applyBg(isDark){
-  const bg = isDark ? '#070d0f' : '#f4faf6';
-  document.documentElement.style.setProperty('background','',  '');
-  document.documentElement.style.background = bg;
-  document.body.style.background = bg;
-  const tc = document.getElementById('themeColor');
-  if(tc) tc.setAttribute('content', bg);
-}
-let dark=true;
-function toggleTheme(){
-  dark=!dark;
-  const vars = dark ? DARK_VARS : LIGHT_VARS;
-  for(const [k,v] of Object.entries(vars)){
-    document.documentElement.style.setProperty(k, v);
-  }
-  document.documentElement.setAttribute('data-theme', dark?'dark':'light');
-  applyBg(dark);
-  document.getElementById('iconMoon').style.display = dark?'block':'none';
-  document.getElementById('iconSun').style.display  = dark?'none':'block';
-}
-applyBg(true);
-
-let lang='es';
-function setLang(l){
-  lang=l;
-  document.querySelectorAll('[data-k]').forEach(el=>{
-    const v=T[l][el.dataset.k];
-    if(!v)return;
-    const htmlKeys=['about.p1','about.p2'];
-    if(htmlKeys.includes(el.dataset.k)) el.innerHTML=v;
-    else el.textContent=v;
-  });
-  // Update kpiOpenV keeping the red dot
-  const kpiOpenV = document.getElementById('kpiOpenV');
-  if(kpiOpenV) kpiOpenV.innerHTML = (l==='es'?'Abierto':'Open') + '<em>.</em>';
-  ['btnES','btnEN','dBtnES','dBtnEN'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.classList.toggle('active',id.toUpperCase().includes(l.toUpperCase()));
-  });
-  document.documentElement.lang=l;
-  injectRoleSuffix();
-  startRoleTyping();
-}
-
-// ━━━━ HERO ROLE TYPEWRITER ━━━━
-const ROLE_PHRASES = {
-  es: ['Estudiante en Desarrollo de Software', 'Miembro IEEE', 'Entusiasta de Java'],
-  en: ['Student in Software Development', 'IEEE Member', 'Java Enthusiast'],
-};
-let roleTypeTimer = null;
-let roleTypeToken = 0;
-function startRoleTyping(){
-  clearTimeout(roleTypeTimer);
-  const el = document.getElementById('roleTyped');
-  if(!el) return;
-  const myToken = ++roleTypeToken;
-  const phrases = ROLE_PHRASES[lang] || ROLE_PHRASES.es;
-  let phraseIdx = 0, charIdx = 0, deleting = false;
-  function tick(){
-    if(myToken !== roleTypeToken) return;
-    const phrase = phrases[phraseIdx];
-    if(!deleting){
-      charIdx++;
-      el.textContent = phrase.slice(0, charIdx);
-      if(charIdx === phrase.length){
-        deleting = true;
-        roleTypeTimer = setTimeout(tick, 1800);
-        return;
-      }
-      roleTypeTimer = setTimeout(tick, 55);
-    } else {
-      charIdx--;
-      el.textContent = phrase.slice(0, charIdx);
-      if(charIdx === 0){
-        deleting = false;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
-        roleTypeTimer = setTimeout(tick, 400);
-        return;
-      }
-      roleTypeTimer = setTimeout(tick, 30);
-    }
-  }
-  tick();
-}
-
-document.getElementById('hamBtn').addEventListener('click',()=>{
-  const drawer = document.getElementById('drawer');
-  const isOpen = drawer.classList.contains('open');
-  if(isOpen){ closeDrawer(); } else {
-    drawer.classList.add('open');
-    document.body.style.overflow='hidden';
-  }
-});
-
-function closeDrawer(){
-  document.getElementById('drawer').classList.remove('open');
-  document.body.style.overflow='';
-}
-
-document.getElementById('drawerClose').addEventListener('click', closeDrawer);
-
-document.querySelectorAll('.dlink').forEach(a=>
-  a.addEventListener('click', closeDrawer));
-
-// Cerrar drawer al hacer click fuera (en el fondo)
-document.getElementById('drawer').addEventListener('click', function(e){
-  if(e.target === this) closeDrawer();
-});
-
-// Cerrar con tecla Escape
-document.addEventListener('keydown', function(e){
-  if(e.key==='Escape') closeDrawer();
-});
-
-// IntersectionObserver para animaciones
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
-},{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-
-// ━━━━ 3D TILT ON CARDS ━━━━
-if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-  const tiltMax = 7;
-  document.querySelectorAll('.cert-row, .proj-card').forEach(card=>{
-    card.style.transition = card.style.transition || 'transform .15s ease-out';
-    card.addEventListener('mousemove', e=>{
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = ((py - 0.5) * -tiltMax).toFixed(2);
-      const ry = ((px - 0.5) * tiltMax).toFixed(2);
-      card.style.transition = 'transform .08s linear';
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', ()=>{
-      card.style.transition = 'transform .4s var(--ease)';
-      card.style.transform = '';
-    });
-  });
-}
-
-// ━━━━ GALLERY CAROUSEL ━━━━
-document.querySelectorAll('.gallery-carousel').forEach(car=>{
-  const track = car.querySelector('.carousel-track');
-  const slides = car.querySelectorAll('.carousel-slide');
-  const dots = car.querySelectorAll('.carousel-dot');
-  let idx = 0;
-  function go(i){
-    idx = (i + slides.length) % slides.length;
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    dots.forEach((d,j)=>d.classList.toggle('active', j===idx));
-  }
-  car.querySelector('.carousel-prev').addEventListener('click', e=>{ e.stopPropagation(); go(idx-1); });
-  car.querySelector('.carousel-next').addEventListener('click', e=>{ e.stopPropagation(); go(idx+1); });
-  dots.forEach((d,j)=>d.addEventListener('click', e=>{ e.stopPropagation(); go(j); }));
-  let touchX = null;
-  car.addEventListener('touchstart', e=>{ touchX = e.touches[0].clientX; }, {passive:true});
-  car.addEventListener('touchend', e=>{
-    if(touchX===null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if(Math.abs(dx) > 40) go(dx < 0 ? idx+1 : idx-1);
-    touchX = null;
-  }, {passive:true});
-});
-
-setLang('es');
-
-// ━━━━ CV DOWNLOAD ━━━━
-function downloadCV(){
-  const file = lang==='es' ? 'assets/CV_Carlos_Llanes_ES.pdf' : 'assets/CV_Carlos_Llanes_EN.pdf';
-  const name = lang==='es' ? 'CV_Carlos_Llanes_ES.pdf' : 'CV_Carlos_Llanes_EN.pdf';
-  const a = document.createElement('a');
-  a.href = file;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
-// ━━━━ CONTACT FORM (Formspree) ━━━━
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvgreqr';
-
-function sendContactForm(e){
-  e.preventDefault();
-  const f = e.target;
-  const btn = document.getElementById('formSubmitBtn');
-  const status = document.getElementById('formStatus');
-  const endpoint = FORMSPREE_ENDPOINT;
-
-  const subject = f.subject.value.trim() || (lang==='es' ? 'Contacto desde el portafolio' : 'Contact from portfolio');
-  f.subject.value = subject;
-
-  status.className = 'form-status';
-  btn.disabled = true;
-  const btnLabel = btn.querySelector('span');
-  const prevLabel = btnLabel.textContent;
-  btnLabel.textContent = T[lang]['contact.form.sending'];
-
-  fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: new FormData(f)
-  }).then(res => {
-    if(res.ok){
-      status.textContent = T[lang]['contact.form.success'];
-      status.className = 'form-status show success';
-      f.reset();
-    } else {
-      status.textContent = T[lang]['contact.form.error'];
-      status.className = 'form-status show error';
-    }
-  }).catch(() => {
-    status.textContent = T[lang]['contact.form.error'];
-    status.className = 'form-status show error';
-  }).finally(() => {
-    btn.disabled = false;
-    btnLabel.textContent = prevLabel;
-  });
-
-  return false;
-}
-
-// ━━━━ CONTACT DROPDOWNS ━━━━
-let _openDrop = null;
-let _openRow  = null;
-let _openArr  = null;
-
-function toggleContactDrop(rowId, dropId) {
-  const row  = document.getElementById(rowId);
-  const drop = document.getElementById(dropId);
-  const arrClass = rowId === 'emailRow' ? 'ch-arr-email' : 'ch-arr-phone';
-  const arr  = row.querySelector('.' + arrClass);
-
-  const isOpen = drop.style.display !== 'none';
-
-  if (_openDrop && _openDrop !== drop) {
-    _openDrop.style.display = 'none';
-    if (_openArr) _openArr.style.transform = '';
-  }
-
-  if (isOpen) {
-    drop.style.display = 'none';
-    arr.style.transform = '';
-    _openDrop = null; _openRow = null; _openArr = null;
-  } else {
-    const rect = row.getBoundingClientRect();
-    const dropH = drop.children.length * 52;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const goUp = spaceBelow < dropH + 10;
-
-    drop.style.display = 'block';
-    drop.style.left    = rect.left + 'px';
-    drop.style.width   = rect.width + 'px';
-    if (goUp) {
-      drop.style.top    = 'auto';
-      drop.style.bottom = (window.innerHeight - rect.top) + 'px';
-    } else {
-      drop.style.bottom = 'auto';
-      drop.style.top    = rect.bottom + 'px';
-    }
-    arr.style.transform = 'rotate(90deg)';
-    _openDrop = drop; _openRow = row; _openArr = arr;
-  }
-}
-
-document.addEventListener('click', function(e) {
-  if (!_openDrop) return;
-  if (_openRow && _openRow.contains(e.target)) return;
-  if (_openDrop && _openDrop.contains(e.target)) return;
-  _openDrop.style.display = 'none';
-  if (_openArr) _openArr.style.transform = '';
-  _openDrop = null; _openRow = null; _openArr = null;
-});
-</script>
-
-<!-- ━━━━ LINKEDIN FLOATING BUTTON ━━━━ -->
-<a class="linkedin-fab"
-   href="https://www.linkedin.com/in/carlos-alfonso-llanes-rodriguez-1672753a5"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="LinkedIn de Carlos Llanes">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-  </svg>
-</a>
-
-<!-- ━━━━ VISUAL ENHANCEMENTS ━━━━ -->
-<div id="scroll-bar"></div>
-
-<script>
-// Nav scrolled state
-const navEl = document.querySelector('nav');
-window.addEventListener('scroll', () => {
-  navEl.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive:true });
-
-// Hero role: emoji + vertical red cursor bar
-// Must run AFTER setLang populates the text
-
-// Scroll progress bar
-const scrollBar = document.getElementById('scroll-bar');
-window.addEventListener('scroll', () => {
-  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-  scrollBar.style.width = (p * 100) + '%';
-}, { passive: true });
-
-
-
-
-// Skill pills stagger al entrar en viewport
-const skillsObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      const container = e.target;
-      const pills = container.querySelectorAll('.sk-pill, .sk-pill-soft');
-      pills.forEach((p, i) => {
-        p.style.transitionDelay = (i * 0.055) + 's';
-      });
-      container.classList.add('skills-ready');
-      skillsObs.unobserve(container);
-    }
-  });
-}, { threshold: 0.05 });
-document.querySelectorAll('.skills-layout, .soft-skills-layout').forEach(el => {
-  el.classList.add('skills-animate');
-  skillsObs.observe(el);
-});
-
-// Section header animated underline
-const headerObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) e.target.classList.add('in');
-  });
-}, { threshold: 0.3 });
-document.querySelectorAll('.section-header').forEach(el => headerObs.observe(el));
-
-// Scroll-reveal for .rv elements
-const rvObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
-
-</script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
