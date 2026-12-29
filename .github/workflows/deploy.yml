@@ -24,9 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Sin persist-credentials: false; su limpieza falla con el submódulo roto Mi-Portafolio
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
