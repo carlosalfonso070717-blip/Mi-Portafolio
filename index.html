@@ -55,55 +55,25 @@
 <meta name="color-scheme" content="light dark"/>
 <script>/* Antes de pintar, para que no parpadee */document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Antic&family=Fira+Code:wght@500;700&family=Kaushan+Script&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Antic&family=Fira+Code:wght@500;700&family=Kaushan+Script&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
 <style>
-/* ━━━━ DESIGN SYSTEM — CODE RAIN ━━━━
-   Deep blue-teal + sky blue / pistachio accent. Glass surfaces, ambient code rain, dev aesthetic.
-━━━━━━━━━━━━━━━━━━━━━━━━ */
-:root {
-  --bg:      #070d0f;
-  --bg2:     #0e1619;
-  --bg3:     #131f22;
-  --red:     #6fc3ea;
-  --accent2: #a4d99c;
-  --grad:    linear-gradient(135deg, var(--red), var(--accent2));
-  --red-dim: rgba(111,195,234,.12);
-  --red-rule:rgba(111,195,234,.35);
-  --fg:      #eef5f3;
-  --fg2:     #b3c2c0;
-  --fg3:     #75827f;
-  --rule:    rgba(255,255,255,.08);
-  --rule2:   rgba(255,255,255,.14);
-  --glass:   rgba(255,255,255,.04);
-  --radius:  18px;
-  --display: 'Bebas Neue', sans-serif;
-  --sans:    'DM Sans', sans-serif;
-  --mono:    'JetBrains Mono', monospace;
-  --ease:    cubic-bezier(.22,1,.36,1);
+/* ━━━━ BASE ━━━━
+   Negro y verde lima; los colores de cada tema están en CABECERA + HERO. */
+:root{
+  --sans:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-
 [data-theme="dark"]{ color-scheme:dark }
-[data-theme="light"]{
-  color-scheme:light;
-  --bg:      #f4faf6;
-  --bg2:     #ffffff;
-  --bg3:     #e7f3ec;
-  --fg:      #101615;
-  --fg2:     #4c5957;
-  --fg3:     #a9b8b5;
-  --rule:    rgba(10,30,25,.08);
-  --rule2:   rgba(10,30,25,.15);
-  --glass:   rgba(10,30,25,.03);
-}
+[data-theme="light"]{ color-scheme:light }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{
   scroll-behavior:smooth;
-  background:var(--bg);
+  background:var(--h-bg);
 }
 body{
-  background:var(--bg);
-  color:var(--fg);
+  background:var(--h-bg);
+  color:var(--h-fg);
   font-family:var(--sans);
   font-size:17px;
   line-height:1.75;
@@ -118,31 +88,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 ul{list-style:none}
 
 /* ━━━━ CUSTOM CURSOR ━━━━ */
-* { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M4 2 L4 16 L7.5 12.5 L10.5 18 L13 17 L10 11.5 L15 11.5 Z' fill='%236fc3ea' stroke='%23000' stroke-width='0.8'/%3E%3C/svg%3E") 4 2, auto !important; }
+* { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M4 2 L4 16 L7.5 12.5 L10.5 18 L13 17 L10 11.5 L15 11.5 Z' fill='%23c3e41d' stroke='%23000' stroke-width='0.8'/%3E%3C/svg%3E") 4 2, auto !important; }
 
 /* ━━━━ SCROLLBAR ━━━━ */
 ::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(to bottom, var(--red), var(--accent2));border-radius:2px}
-
-/* ━━━━ CODE RAIN BACKGROUND ━━━━ */
-#rain-bg{
-  position:fixed;inset:0;z-index:-2;
-  width:100%;height:100%;
-  pointer-events:none;
-  opacity:.5;
-  transition:opacity .4s;
-}
-[data-theme="light"] #rain-bg{ opacity:.32 }
-body::after{
-  content:'';
-  position:fixed;inset:0;z-index:-1;
-  background:linear-gradient(180deg, var(--bg) 0%, rgba(7,13,15,.55) 55%, var(--bg) 100%);
-  pointer-events:none;
-}
-[data-theme="light"] body::after{
-  background:linear-gradient(180deg, var(--bg) 0%, rgba(244,250,246,.6) 55%, var(--bg) 100%);
-}
+::-webkit-scrollbar-track{background:var(--h-bg)}
+::-webkit-scrollbar-thumb{background:var(--h-lime);border-radius:2px}
 
 /* ━━━━ LINKEDIN FLOAT BTN ━━━━ */
 .linkedin-fab{
@@ -287,56 +238,6 @@ body::after{
   #home{ grid-template-rows:minmax(max-content,1fr) auto minmax(max-content,1.4fr);padding-top:4.5rem }
 }
 @media(prefers-reduced-motion:reduce){ .hero-name i,.hero-bio span,.typed-cursor{ animation:none } }
-
-/* ━━━━ SECTION COMMONS ━━━━ */
-section:not(#home){padding:6rem clamp(1.5rem,5vw,5rem) 1rem}
-.section-inner{max-width:1080px;margin:0 auto}
-
-.section-header{
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  align-items:center;
-  gap:1.2rem;
-  padding-top:0.4rem;
-  padding-bottom:1.2rem;
-  border-bottom:1px solid var(--rule);
-  margin-bottom:2.5rem;
-  position:relative;
-}
-.section-header::after{
-  content:'';
-  position:absolute;bottom:0;left:0;
-  height:1px;width:0;
-  background:var(--grad);
-  transition:width 1s var(--ease);
-}
-.section-header.in::after{ width:100% }
-.sec-index{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--red);letter-spacing:.12em;text-transform:uppercase;
-  background:var(--red-dim);
-  border:1px solid var(--red-rule);
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;justify-content:center;
-  padding:0 .7rem;
-  flex-shrink:0;
-  height:2.1rem;
-  line-height:1;
-}
-.sec-title{
-  font-family:var(--display);
-  font-size:clamp(2.2rem,3.5vw,3rem);
-  letter-spacing:.05em;color:var(--fg);
-  position:relative;
-  display:inline-block;
-}
-.sec-aside{
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--fg3);letter-spacing:.06em;text-transform:uppercase;
-  text-align:right;
-}
-.bg-surface{background:transparent}
 
 /* ━━━━ SOBRE MÍ ━━━━ */
 body section#about{ padding:7rem 1.5rem 5rem;background:var(--h-bg);color:var(--h-fg);transition:background .3s,color .3s }
@@ -517,166 +418,43 @@ section#portfolio.folders{ padding:9.5rem 1.5rem 5rem;background:var(--h-bg);col
 }
 @media(prefers-reduced-motion:reduce){ .gf *,.fp{ transition:none!important;animation:none!important }.gf-tilt{ transform:none } }
 
-/* ━━━━ CONTACT ━━━━ */
-#contact{ position:relative;overflow:hidden }
-.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.contact-headline{
-  font-family:var(--display);
-  font-size:clamp(2.2rem,4vw,3.2rem);
-  letter-spacing:.04em;line-height:1.1;
-  color:var(--fg);margin-bottom:1rem;
-}
-.contact-headline em{
-  font-style:italic;font-family:'DM Sans', sans-serif;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.contact-note{font-size:1.05rem;color:var(--fg2);line-height:1.95}
-.contact-channels{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
-
-/* ━━━━ CONTACT FORM CARD ━━━━ */
-.contact-form-card{
-  background:var(--glass);
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  padding:1.9rem;
-  backdrop-filter:blur(8px);
-  box-shadow:0 20px 50px rgba(0,0,0,.2);
-}
-.form-grid{ display:grid;grid-template-columns:1fr 1fr;gap:1.1rem }
-.form-row{ display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem }
-.form-row label{
-  font-family:var(--mono);font-size:.68rem;
-  color:var(--fg3);letter-spacing:.06em;text-transform:uppercase;
-}
-.form-row input,.form-row textarea,.form-row select{
-  background:var(--bg3);
-  border:1px solid var(--rule2);
-  border-radius:12px;
-  padding:.8rem 1rem;
-  color:var(--fg);
-  font-family:var(--sans);font-size:.92rem;
-  transition:border-color .2s,box-shadow .2s;
-  resize:vertical;
-}
-.form-row select{ cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fc3ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-  background-repeat:no-repeat;background-position:right 1rem center;background-size:16px;
-  padding-right:2.6rem;
-}
-.form-row input:focus,.form-row textarea:focus,.form-row select:focus{
-  outline:none;
-  border-color:var(--red);
-  box-shadow:0 0 0 3px var(--red-dim);
-}
-.form-submit{
-  width:100%;
-  margin-top:.3rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
-  padding:1rem;
-  border-radius:12px;
-  background:var(--grad);
-  color:#fff;font-family:var(--sans);font-weight:600;font-size:.95rem;
-  transition:transform .25s var(--ease),box-shadow .25s;
-  box-shadow:0 10px 26px rgba(111,195,234,.35);
-}
-.form-submit:hover{ transform:translateY(-2px); box-shadow:0 14px 34px rgba(111,195,234,.5) }
-.form-submit:active{ transform:scale(.98) }
-.form-submit:disabled{ opacity:.6;cursor:not-allowed;transform:none!important }
-.form-status{
-  margin-top:.9rem;padding:.8rem 1rem;border-radius:10px;
-  font-family:var(--sans);font-size:.86rem;text-align:center;
-  display:none;
-}
+/* ━━━━ CONTACTO + PIE ━━━━ */
+body section#contact{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:var(--h-bg);color:var(--h-fg);transition:background .3s,color .3s }
+.co-in{ max-width:1180px;margin:0 auto }
+.co-in h2{ font-size:1.05rem;font-weight:400;line-height:1.4;color:var(--h-muted) }
+.co-headline{ margin:.6rem 0 1.6rem;font:700 clamp(2.1rem,7.1vw,5.6rem)/.98 'Fira Code',monospace;letter-spacing:-.065em;color:var(--h-lime);text-wrap:balance }
+.co-note{ max-width:62ch;font-size:1.1rem;line-height:1.6;color:var(--h-soft) }
+.co-cols{ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 5rem;margin-top:3.5rem;align-items:start }
+.co-list li{ display:grid;grid-template-columns:26px minmax(0,1fr);gap:1.1rem;padding:1.05rem 0;border-bottom:1px solid var(--h-track) }
+.co-list li:first-child{ border-top:1px solid var(--h-track) }
+.co-list svg{ width:26px;height:26px;margin-top:.15rem }
+.co-list b{ display:block;font-weight:600;line-height:1.4 }
+.co-list a{ display:block;width:fit-content;max-width:100%;padding:.3rem 0;line-height:1.4;color:var(--h-soft);overflow-wrap:anywhere;transition:color .2s }
+.co-list a:hover{ color:var(--h-lime) }
+.co-form{ display:grid;gap:1.2rem }
+.co-pair{ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem }
+.co-form label > span{ display:block;margin-bottom:.35rem;font-size:1rem;line-height:1.4;color:var(--h-soft) }
+.co-form input,.co-form textarea{ display:block;width:100%;min-height:48px;padding:.7rem .85rem;border:1px solid var(--h-muted);border-radius:6px;background:transparent;color:inherit;font:inherit;line-height:1.5 }
+.co-form textarea{ resize:vertical }
+.co-form input:focus,.co-form textarea:focus{ outline:2px solid var(--h-lime);outline-offset:-1px;border-color:transparent }
+.co-form button{ justify-self:start }
+.co-form button:disabled{ opacity:.6 }
+#contact a:focus-visible,#contact button:focus-visible,footer a:focus-visible{ outline:2px solid var(--h-lime);outline-offset:3px }
+.form-status{ display:none;font-weight:600;line-height:1.5 }
 .form-status.show{ display:block }
-.form-status.success{ background:rgba(164,217,156,.14);color:var(--accent2);border:1px solid rgba(164,217,156,.35) }
-.form-status.error{ background:rgba(234,111,111,.14);color:#ea8f6f;border:1px solid rgba(234,111,111,.35) }
-.ch-row{
-  display:flex;align-items:center;gap:1rem;
-  padding:1.1rem 1.3rem;
-  border:1px solid var(--rule2);
-  border-radius:var(--radius);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  transition:transform .25s var(--ease),border-color .25s,background .25s,box-shadow .25s;
-  position:relative;overflow:hidden;
+.form-status.success{ color:var(--h-lime) }
+.form-status.error{ color:#ff8d80 }
+[data-theme="light"] .form-status.error{ color:#b3261e }
+footer{ display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem;max-width:calc(1180px + 3rem);margin:0 auto;padding:1.8rem 1.5rem 2.2rem;font-size:1rem;color:var(--h-muted) }
+footer b{ font-weight:600;color:var(--h-fg) }
+footer a{ margin-right:5rem;transition:color .2s }
+footer a:hover{ color:var(--h-lime) }
+@media(max-width:760px){
+  body section#contact{ padding:3.5rem 1rem;scroll-margin-top:2rem }
+  .co-cols{ grid-template-columns:minmax(0,1fr);margin-top:2.2rem }
+  footer{ padding:1.4rem 1rem 1.8rem }
 }
-.ch-row:hover{
-  transform:translateX(6px) translateY(-2px);
-  border-color:var(--red-rule);
-  background:var(--red-dim);
-  box-shadow:0 12px 32px rgba(0,0,0,.25);
-}
-.ch-icon{
-  width:40px;height:40px;border-radius:12px;
-  border:1px solid var(--rule2);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;transition:border-color .2s,background .2s;
-  background:var(--bg3);
-}
-.ch-row:hover .ch-icon{border-color:var(--red);background:var(--red-dim)}
-.ch-icon svg{width:16px;height:16px;color:var(--fg2)}
-.ch-row:hover .ch-icon svg{ color:var(--red) }
-.ch-info{flex:1;min-width:0}
-.ch-platform{font-size:1.02rem;font-weight:600;color:var(--fg)}
-.ch-handle{font-family:var(--mono);font-size:.78rem;color:var(--fg3);margin-top:.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch-arr,.ch-arr-email,.ch-arr-phone{font-family:var(--mono);font-size:.8rem;color:var(--fg3);transition:color .2s,transform .2s}
-.ch-row:hover .ch-arr{color:var(--red);transform:translateX(4px)}
-.ch-row-email.open .ch-arr-email,
-.ch-row-phone.open .ch-arr-phone{transform:rotate(90deg)}
-
-/* ━━━━ PHONE / EMAIL DROPDOWN ━━━━ */
-.contact-drop{
-  position:fixed;
-  z-index:9999;
-  width:min(360px, 92vw);
-  max-width:80%;
-  padding:8px;
-  box-sizing:border-box;
-  background:var(--bg2);
-  border:1px solid var(--rule2);
-  border-radius:14px;
-  box-shadow:0 16px 44px rgba(0,0,0,.5);
-  backdrop-filter:blur(16px);
-}
-.contact-drop a{
-  display:flex;align-items:center;gap:.8rem;
-  padding:.9rem 1rem;
-  border-radius:10px;
-  font-family:var(--mono);font-size:.78rem;
-  color:var(--fg2);letter-spacing:.02em;
-  transition:background .2s,color .2s;
-  text-decoration:none;
-}
-.contact-drop a:hover{background:var(--red-dim);color:var(--fg)}
-.contact-drop a span{
-  display:inline-block;white-space:normal;word-break:break-word;overflow-wrap:anywhere;
-}
-.contact-drop svg{width:14px;height:14px;flex-shrink:0;color:var(--red)}
-
-/* ━━━━ FOOTER ━━━━ */
-footer{
-  position:relative;
-  border-top:1px solid var(--rule);
-  padding:1.4rem clamp(1.5rem,5vw,5rem);
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:.8rem;background:transparent;
-}
-footer::before{
-  content:'';
-  position:absolute;top:0;left:5%;right:5%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,var(--red-rule),transparent);
-}
-.f-left{font-family:var(--mono);font-size:.8rem;color:var(--fg2);letter-spacing:.04em}
-.f-left b{
-  font-weight:600;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.f-top{
-  font-family:var(--mono);font-size:.8rem;
-  color:var(--fg3);letter-spacing:.06em;cursor:pointer;transition:color .2s;
-}
-.f-top:hover{color:var(--red)}
+@media(max-width:480px){ .co-pair{ grid-template-columns:minmax(0,1fr) } }
 
 /* ━━━━ GALERÍA ━━━━ */
 body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:var(--h-bg);color:var(--h-fg);transition:background .3s,color .3s }
@@ -714,49 +492,19 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
 .rv.d4{transition-delay:.36s}
 .rv.d5{transition-delay:.44s}
 
-/* ━━━━ HERO ENTRANCE ━━━━ */
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideRight{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-
 /* ━━━━ SCROLL PROGRESS BAR ━━━━ */
 #scroll-bar{
   position:fixed;top:0;left:0;z-index:9999;
   height:2px;width:0%;
-  background:var(--grad);
+  background:var(--h-lime);
   transition:width .08s linear;
-  box-shadow:0 0 10px rgba(111,195,234,.6);
   pointer-events:none;
 }
 
-/* ━━━━ RESPONSIVE ━━━━ */
-@media(max-width:960px){
-  .contact-layout{grid-template-columns:1fr;gap:3rem}
-  .sec-aside{display:none}
-  .section-header{
-    grid-template-columns:auto 1fr;
-    gap:.8rem;
-  }
-}
-@media(max-width:600px){
-  body{font-size:16px}
-  section:not(#home){padding:4rem 1.1rem 1rem}
-  .sec-title{font-size:clamp(1.7rem,7.5vw,2.4rem)}
-  .sec-index{font-size:.72rem}
-  .section-header{gap:.6rem;padding-bottom:1rem;margin-bottom:2rem}
-  .ch-platform{font-size:.96rem;word-break:break-word}
-  .ch-handle{font-size:.72rem}
-  .contact-note{font-size:1rem}
-  .form-grid{grid-template-columns:1fr}
-  .contact-form-card{padding:1.4rem}
-  .contact-headline{font-size:clamp(1.8rem,7vw,2.6rem)}
-  footer{padding:1.2rem 1.1rem;flex-direction:column;align-items:flex-start;gap:.6rem}
-}
+@media(max-width:600px){ body{ font-size:16px } }
 </style>
 </head>
 <body>
-
-<canvas id="rain-bg"></canvas>
 
 <!-- ━━━━ CABECERA ━━━━ -->
 <header class="top" id="top">
@@ -1157,155 +905,40 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
   </div>
 </section>
 
-<!-- ━━━━ CONTACT ━━━━ -->
-<section id="contact" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">01</span>
-      <h2 class="sec-title" data-k="contact.title"></h2>
-    </div>
-    <div class="contact-layout">
-      <div class="rv d1">
-        <p class="contact-headline" data-k="contact.headline"></p>
-        <p class="contact-note"     data-k="contact.note"></p>
-        <div class="contact-channels">
-          <a class="ch-row" href="https://www.linkedin.com/in/carlos-alfonso-llanes-rodriguez-1672753a5/" target="_blank">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">LinkedIn</div>
-              <div class="ch-handle">Carlos Alfonso Llanes Rodríguez</div>
-            </div>
-            <span class="ch-arr">→</span>
-          </a>
-          <a class="ch-row" href="https://github.com/carlosalfonso070717-blip" target="_blank">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">GitHub</div>
-              <div class="ch-handle">carlosalfonso070717-blip</div>
-            </div>
-            <span class="ch-arr">→</span>
-          </a>
-          <a class="ch-row" href="https://wa.me/529987692628" target="_blank">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003a9.994 9.994 0 0 0-8.53 15.216L2 22l4.897-1.442A9.994 9.994 0 1 0 12.001 2.003zm0 18.15a8.14 8.14 0 0 1-4.152-1.14l-.298-.177-3.089.91.923-3.052-.194-.31a8.15 8.15 0 1 1 6.81 3.769z"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">WhatsApp</div>
-              <div class="ch-handle">+52 998 769 2628</div>
-            </div>
-            <span class="ch-arr">→</span>
-          </a>
-          <div class="ch-row ch-row-email" id="emailRow" onclick="toggleContactDrop('emailRow','emailDrop')" style="cursor:pointer">
-            <div class="ch-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
-            <div class="ch-info">
-              <div class="ch-platform">Email</div>
-              <div class="ch-handle">carlosalfonso070717@gmail.com</div>
-            </div>
-            <span class="ch-arr-email" id="emailArr">→</span>
-          </div>
+<!-- ━━━━ CONTACTO ━━━━ -->
+<section id="contact">
+  <div class="co-in">
+    <h2 data-k="contact.title"></h2>
+    <p class="co-headline rv" data-k="contact.headline"></p>
+    <p class="co-note rv d1" data-k="contact.note"></p>
+    <div class="co-cols">
+      <ul class="co-list rv d1">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><div><b>LinkedIn</b><a href="https://www.linkedin.com/in/carlos-alfonso-llanes-rodriguez-1672753a5/" target="_blank" rel="noopener noreferrer">Carlos Alfonso Llanes Rodríguez</a></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><div><b>GitHub</b><a href="https://github.com/carlosalfonso070717-blip" target="_blank" rel="noopener noreferrer">carlosalfonso070717-blip</a></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003a9.994 9.994 0 0 0-8.53 15.216L2 22l4.897-1.442A9.994 9.994 0 1 0 12.001 2.003zm0 18.15a8.14 8.14 0 0 1-4.152-1.14l-.298-.177-3.089.91.923-3.052-.194-.31a8.15 8.15 0 1 1 6.81 3.769z"/></svg><div><b>WhatsApp</b><a href="https://wa.me/529987692628" target="_blank" rel="noopener noreferrer">+52 998 769 2628</a></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><div><b>Email</b><a href="mailto:carlosalfonso070717@gmail.com">Personal: carlosalfonso070717@gmail.com</a><a href="mailto:carlos.llanes@tecdesoftware.edu.mx">Institucional: carlos.llanes@tecdesoftware.edu.mx</a></div></li>
+      </ul>
+      <form class="co-form rv d2" id="contactForm" onsubmit="return sendContactForm(event)">
+        <div class="co-pair">
+            <label for="f-name"><span data-k="contact.form.name"></span><input id="f-name" type="text" name="name" autocomplete="name" required></label>
+            <label for="f-email"><span data-k="contact.form.email"></span><input id="f-email" type="email" name="email" autocomplete="email" required></label>
         </div>
-      </div>
-      <div class="contact-form-card rv d2">
-        <form id="contactForm" onsubmit="return sendContactForm(event)">
-          <div class="form-grid">
-            <div class="form-row">
-              <label data-k="contact.form.name"></label>
-              <input type="text" name="name" required>
-            </div>
-            <div class="form-row">
-              <label data-k="contact.form.email"></label>
-              <input type="email" name="email" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <label data-k="contact.form.subject"></label>
-            <input type="text" name="subject">
-          </div>
-          <div class="form-row">
-            <label data-k="contact.form.message"></label>
-            <textarea name="message" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="form-submit" id="formSubmitBtn">
-            <span data-k="contact.form.send"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-          <div id="formStatus" class="form-status" role="status"></div>
-        </form>
-      </div>
+            <label for="f-subject"><span data-k="contact.form.subject"></span><input id="f-subject" type="text" name="subject"></label>
+            <label for="f-message"><span data-k="contact.form.message"></span><textarea id="f-message" name="message" rows="5" required></textarea></label>
+        <button type="submit" class="btn-red" id="formSubmitBtn"><span data-k="contact.form.send"></span></button>
+        <div id="formStatus" class="form-status" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
 
-<!-- ━━━━ CONTACT DROPDOWNS (fuera del flujo para evitar overflow clipping) ━━━━ -->
-<div id="emailDrop" class="contact-drop" style="display:none">
-  <a href="mailto:carlosalfonso070717@gmail.com">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-    <span>Personal: carlosalfonso070717@gmail.com</span>
-  </a>
-  <a href="mailto:carlos.llanes@tecdesoftware.edu.mx">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-    <span>Institucional: carlos.llanes@tecdesoftware.edu.mx</span>
-  </a>
-</div>
-
 <footer>
-  <div class="f-left">© 2025 — <b>Carlos Alfonso Llanes Rodríguez</b></div>
-  <div class="f-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-k="footer.top"></div>
+  <div>© 2025 — <b>Carlos Alfonso Llanes Rodríguez</b></div>
+  <a href="#home" data-k="footer.top"></a>
 </footer>
 
 
 <script>
-// ━━━━ CODE RAIN BACKGROUND ━━━━
-(function(){
-  const canvas = document.getElementById('rain-bg');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const glyphs = '01{}<>/;=+-*[]().'.split('');
-  const fontSize = 15;
-  const trailLen = 10;
-  let columns, drops, dpr, W, H;
-
-  function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    columns = Math.max(1, Math.floor(W / fontSize));
-    drops = new Array(columns).fill(0).map(()=> Math.random() * -40);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const colors = ['111,195,234','164,217,156'];
-
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    ctx.font = fontSize + 'px monospace';
-    for(let i=0;i<columns;i++){
-      const color = colors[i % 2];
-      const x = i * fontSize;
-      for(let t=0;t<trailLen;t++){
-        const y = (drops[i] - t) * fontSize;
-        if(y < -fontSize || y > H + fontSize) continue;
-        const alpha = (1 - t/trailLen) * 0.45;
-        if(alpha <= 0) continue;
-        ctx.fillStyle = `rgba(${color},${alpha.toFixed(2)})`;
-        const glyph = glyphs[Math.floor(Math.random()*glyphs.length)];
-        ctx.fillText(glyph, x, y);
-      }
-      drops[i] += 0.35;
-      if((drops[i]*fontSize) > H + trailLen*fontSize && Math.random() > 0.985){
-        drops[i] = Math.random() * -20;
-      }
-    }
-  }
-  let last = 0;
-  function loop(ts){
-    if(ts - last > 55){ draw(); last = ts; }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
 const T = {
   es: {
     'nav.about':'Sobre mí','nav.skills':'Habilidades','nav.certs':'Certificados','nav.projects':'Proyectos','nav.contact':'Contacto',
@@ -1441,7 +1074,7 @@ function setLang(l){
     if(htmlKeys.includes(el.dataset.k)) el.innerHTML=v;
     else el.textContent=v;
   });
-  ['btnES','btnEN','dBtnES','dBtnEN'].forEach(id=>{
+  ['btnES','btnEN'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.classList.toggle('active',id.toUpperCase().includes(l.toUpperCase()));
   });
@@ -1513,12 +1146,6 @@ document.addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && !menu.hidden){ setMenu(false); menuBtn.focus(); }
 });
-
-// IntersectionObserver para animaciones
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
-},{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 
 // ━━━━ CARPETAS ━━━━
 const gfRow = document.getElementById('gfRow');
@@ -1624,58 +1251,6 @@ function sendContactForm(e){
 
   return false;
 }
-
-// ━━━━ CONTACT DROPDOWNS ━━━━
-let _openDrop = null;
-let _openRow  = null;
-let _openArr  = null;
-
-function toggleContactDrop(rowId, dropId) {
-  const row  = document.getElementById(rowId);
-  const drop = document.getElementById(dropId);
-  const arrClass = rowId === 'emailRow' ? 'ch-arr-email' : 'ch-arr-phone';
-  const arr  = row.querySelector('.' + arrClass);
-
-  const isOpen = drop.style.display !== 'none';
-
-  if (_openDrop && _openDrop !== drop) {
-    _openDrop.style.display = 'none';
-    if (_openArr) _openArr.style.transform = '';
-  }
-
-  if (isOpen) {
-    drop.style.display = 'none';
-    arr.style.transform = '';
-    _openDrop = null; _openRow = null; _openArr = null;
-  } else {
-    const rect = row.getBoundingClientRect();
-    const dropH = drop.children.length * 52;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const goUp = spaceBelow < dropH + 10;
-
-    drop.style.display = 'block';
-    drop.style.left    = rect.left + 'px';
-    drop.style.width   = rect.width + 'px';
-    if (goUp) {
-      drop.style.top    = 'auto';
-      drop.style.bottom = (window.innerHeight - rect.top) + 'px';
-    } else {
-      drop.style.bottom = 'auto';
-      drop.style.top    = rect.bottom + 'px';
-    }
-    arr.style.transform = 'rotate(90deg)';
-    _openDrop = drop; _openRow = row; _openArr = arr;
-  }
-}
-
-document.addEventListener('click', function(e) {
-  if (!_openDrop) return;
-  if (_openRow && _openRow.contains(e.target)) return;
-  if (_openDrop && _openDrop.contains(e.target)) return;
-  _openDrop.style.display = 'none';
-  if (_openArr) _openArr.style.transform = '';
-  _openDrop = null; _openRow = null; _openArr = null;
-});
 </script>
 
 <!-- ━━━━ LINKEDIN FLOATING BUTTON ━━━━ -->
@@ -1699,9 +1274,6 @@ window.addEventListener('scroll', () => {
   navEl.classList.toggle('scrolled', window.scrollY > 40);
 }, { passive:true });
 
-// Hero role: emoji + vertical red cursor bar
-// Must run AFTER setLang populates the text
-
 // Scroll progress bar
 const scrollBar = document.getElementById('scroll-bar');
 window.addEventListener('scroll', () => {
@@ -1717,14 +1289,6 @@ document.getElementById('skPause').addEventListener('click', e=>{
   const on = document.getElementById('skBelt').classList.toggle('paused');
   e.currentTarget.setAttribute('aria-pressed', on);
 });
-
-// Section header animated underline
-const headerObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) e.target.classList.add('in');
-  });
-}, { threshold: 0.3 });
-document.querySelectorAll('.section-header').forEach(el => headerObs.observe(el));
 
 // Scroll-reveal for .rv elements
 const rvObs = new IntersectionObserver(entries => {
