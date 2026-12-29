@@ -254,12 +254,13 @@ ul{list-style:none}
 .hero-name span{ display:block;white-space:nowrap;padding-block:.06em }
 .hero-name i,.hero-bio span{
   display:inline-block;font-style:normal;
-  animation:blurIn .5s ease-out calc(var(--i)*var(--step)) both;
+  animation:dropIn .5s ease-out calc(var(--i)*var(--step)) both;
 }
 .hero-name i{ --step:100ms }
 .hero-name i:nth-child(3){ margin-right:.46em } /* hueco para la foto */
 .hero-bio span{ --step:90ms }
-@keyframes blurIn{ from{ filter:blur(10px);opacity:0;transform:translateY(-20px) } }
+/* Sin filter:blur: Safari en iPhone deja letras borrosas al terminar */
+@keyframes dropIn{ from{ opacity:0;transform:translateY(-20px) } }
 .hero-photo{
   position:absolute;top:50%;left:50%;translate:-50% -50%;
   width:calc(var(--name)*.86);height:calc(var(--name)*1.5);
@@ -1169,7 +1170,7 @@ function setLang(l){
   const tb = document.getElementById('themeBtn');
   tb.title = l === 'es' ? 'Modo oscuro / claro' : 'Dark / light mode';
   tb.setAttribute('aria-label', l === 'es' ? 'Modo oscuro' : 'Dark mode');
-  // Entrada con desenfoque, palabra por palabra
+  // Entrada palabra por palabra
   const bio = document.getElementById('heroBio');
   bio.replaceChildren(...T[l]['hero.bio'].split(' ').flatMap((w,i)=>{
     const sp = document.createElement('span');
