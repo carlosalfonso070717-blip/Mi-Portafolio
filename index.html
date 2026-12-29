@@ -338,36 +338,26 @@ section:not(#home){padding:6rem clamp(1.5rem,5vw,5rem) 1rem}
 }
 .bg-surface{background:transparent}
 
-/* ━━━━ ABOUT ━━━━ */
-#about{ position:relative;overflow:hidden }
-.about-grid{
-  display:grid;grid-template-columns:3fr 2fr;
-  gap:5rem;align-items:start;
-}
-.about-text p{
-  font-size:1.06rem;color:var(--fg2);line-height:2;margin-bottom:1.1rem;
-}
-.about-text p strong{color:var(--fg);font-weight:600}
-.kpi-block{
-  border-top:1px solid var(--rule);
-  padding:1.1rem 0;
-  display:flex;flex-direction:column;gap:.25rem;
-  transition:transform .2s var(--ease);
-}
-.kpi-block:hover{ transform:translateX(6px) }
-.kpi-block:first-child{border-top:none;padding-top:0}
-.kpi-value{
-  font-family:var(--display);font-size:2.2rem;letter-spacing:.06em;color:var(--fg);
-  transition:color .3s;
-}
-.kpi-block:hover .kpi-value{ color:var(--red) }
-.kpi-value em{
-  font-style:normal;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.kpi-label{
-  font-family:var(--mono);font-size:.8rem;
-  color:var(--fg3);letter-spacing:.08em;text-transform:uppercase;
+/* ━━━━ SOBRE MÍ ━━━━ */
+body section#about{ padding:7rem 1.5rem 5rem;background:var(--h-bg);color:var(--h-fg);transition:background .3s,color .3s }
+.about-in{ max-width:1180px;margin:0 auto }
+.about-head{ display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem;margin-bottom:2rem }
+.about-head h2{ font:700 clamp(1.9rem,3.6vw,2.9rem)/1.1 'Fira Code',monospace;letter-spacing:-.05em;color:var(--h-lime) }
+.about-head p{ color:var(--h-muted) }
+.about-lead{ font-size:clamp(1.5rem,3.3vw,2.75rem);line-height:1.28;letter-spacing:-.02em;color:var(--h-muted);text-wrap:pretty }
+.about-lead strong{ font-weight:600;color:var(--h-fg) }
+.about-more{ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 3.5rem;margin-top:3rem }
+.about-more p{ font-size:1.1rem;line-height:1.65;color:var(--h-soft) }
+.about-more strong{ font-weight:600;color:var(--h-fg) }
+.about-facts{ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 3.5rem;margin-top:4rem;padding-top:1.8rem;border-top:1px solid var(--h-track) }
+.about-facts div{ display:flex;flex-direction:column-reverse;justify-content:flex-end }
+.about-facts dd{ font:700 clamp(1.25rem,5.2vw,4rem)/1.1 'Fira Code',monospace;letter-spacing:-.05em;color:var(--h-lime) }
+.about-facts dt{ margin-top:.4rem;color:var(--h-muted) }
+@media(max-width:760px){
+  body section#about{ padding:5.5rem 1rem 3rem }
+  .about-more{ grid-template-columns:minmax(0,1fr);margin-top:2rem }
+  .about-facts{ gap:1rem;margin-top:2.5rem }
+  .about-facts dt{ font-size:.86rem;line-height:1.35 }
 }
 
 /* ━━━━ SKILL PILLS — GLASS + ICON ━━━━ */
@@ -824,7 +814,6 @@ footer::before{
 
 /* ━━━━ RESPONSIVE ━━━━ */
 @media(max-width:960px){
-  .about-grid{grid-template-columns:1fr;gap:3rem}
   .contact-layout{grid-template-columns:1fr;gap:3rem}
   .sec-aside{display:none}
   .section-header{
@@ -841,7 +830,6 @@ footer::before{
   .sec-title{font-size:clamp(1.7rem,7.5vw,2.4rem)}
   .sec-index{font-size:.72rem}
   .section-header{gap:.6rem;padding-bottom:1rem;margin-bottom:2rem}
-  .about-text p{font-size:1rem}
   .sk-pill,.sk-pill-soft{font-size:.8rem;padding:.6rem 1.05rem;word-break:break-word}
   .skills-layout,.soft-skills-layout{gap:.6rem}
   .ch-platform{font-size:.96rem;word-break:break-word}
@@ -849,8 +837,6 @@ footer::before{
   .contact-note{font-size:1rem}
   .form-grid{grid-template-columns:1fr}
   .contact-form-card{padding:1.4rem}
-  .kpi-value{font-size:1.7rem}
-  .kpi-label{font-size:.74rem}
   .contact-headline{font-size:clamp(1.8rem,7vw,2.6rem)}
   footer{padding:1.2rem 1.1rem;flex-direction:column;align-items:flex-start;gap:.6rem}
   .gallery-caption{padding:1rem 1.1rem}
@@ -915,35 +901,23 @@ footer::before{
   <a class="scroll-down" href="#about" aria-label="Bajar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
 </section>
 
-<!-- ━━━━ ABOUT ━━━━ -->
-<section id="about" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">01</span>
-      <h2 class="sec-title" data-k="about.title"></h2>
-      <span class="sec-aside" data-k="about.aside"></span>
+<!-- ━━━━ SOBRE MÍ ━━━━ -->
+<section id="about">
+  <div class="about-in">
+    <header class="about-head rv">
+      <h2 data-k="about.title"></h2>
+      <p data-k="about.aside"></p>
+    </header>
+    <p class="about-lead rv d1" data-k="about.p1"></p>
+    <div class="about-more rv d2">
+      <p data-k="about.p2"></p>
+      <p data-k="about.p3"></p>
     </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p class="rv d1" data-k="about.p1"></p>
-        <p class="rv d2" data-k="about.p2"></p>
-        <p class="rv d3" data-k="about.p3"></p>
-      </div>
-      <div class="about-sidebar rv d2">
-        <div class="kpi-block">
-          <div class="kpi-value">Java<em>.</em></div>
-          <div class="kpi-label" data-k="kpi.lang"></div>
-        </div>
-        <div class="kpi-block">
-          <div class="kpi-value">IEEE<em>.</em></div>
-          <div class="kpi-label" data-k="kpi.ieee"></div>
-        </div>
-        <div class="kpi-block">
-          <div class="kpi-value" id="kpiOpenV">Abierto<em>.</em></div>
-          <div class="kpi-label" data-k="kpi.open.l"></div>
-        </div>
-      </div>
-    </div>
+    <dl class="about-facts rv d2">
+      <div><dt data-k="kpi.lang"></dt><dd>Java</dd></div>
+      <div><dt data-k="kpi.ieee"></dt><dd>IEEE</dd></div>
+      <div><dt data-k="kpi.open.l"></dt><dd data-k="kpi.open.v"></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -951,7 +925,7 @@ footer::before{
 <section id="skills">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">02</span>
+      <span class="sec-index">01</span>
       <h2 class="sec-title" data-k="skills.title"></h2>
       <span class="sec-aside" data-k="skills.aside"></span>
     </div>
@@ -970,7 +944,7 @@ footer::before{
     <!-- Soft Skills -->
     <div class="soft-skills-section rv">
       <div class="section-header rv">
-        <span class="sec-index">02b</span>
+        <span class="sec-index">01b</span>
         <h2 class="sec-title" data-k="soft.label"></h2>
         <span class="sec-aside" data-k="soft.aside"></span>
       </div>
@@ -1063,6 +1037,12 @@ footer::before{
       <header><h3 data-k="proj.title"></h3><p data-k="proj.aside"></p></header>
       <ul class="fp-projects">
         <li>
+          <h4><span data-k="p4.name"></span> <span class="fp-state" data-k="proj.dev"></span></h4>
+          <p class="fp-tech">C# · AWS · HTML · JS</p>
+          <p data-k="p4.desc"></p>
+          <a class="fp-link" href="https://dojoflow.club" target="_blank" rel="noopener noreferrer" data-k="proj.site"></a>
+        </li>
+        <li>
           <h4 data-k="p1.name"></h4>
           <p class="fp-tech">Java · OOP · GitHub</p>
           <p data-k="p1.desc"></p>
@@ -1079,12 +1059,6 @@ footer::before{
           <p class="fp-tech">Java · OOP · GitHub</p>
           <p data-k="p3.desc"></p>
           <a class="fp-link" href="https://github.com/carlosalfonso070717-blip/Proyecto-de-Casino-en-POO-con-Java.git" target="_blank" rel="noopener noreferrer" data-k="proj.cta"></a>
-        </li>
-        <li>
-          <h4><span data-k="p4.name"></span> <span class="fp-state" data-k="proj.dev"></span></h4>
-          <p class="fp-tech">C# · AWS · HTML · JS</p>
-          <p data-k="p4.desc"></p>
-          <a class="fp-link" href="https://dojoflow.club" target="_blank" rel="noopener noreferrer" data-k="proj.site"></a>
         </li>
         <li>
           <h4 data-k="p5.name"></h4>
@@ -1243,7 +1217,7 @@ footer::before{
 <section id="gallery" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">03</span>
+      <span class="sec-index">02</span>
       <h2 class="sec-title" data-k="gallery.title"></h2>
       <span class="sec-aside" data-k="gallery.aside"></span>
     </div>
@@ -1287,7 +1261,7 @@ footer::before{
 <section id="contact" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">04</span>
+      <span class="sec-index">03</span>
       <h2 class="sec-title" data-k="contact.title"></h2>
     </div>
     <div class="contact-layout">
@@ -1567,9 +1541,6 @@ function setLang(l){
     if(htmlKeys.includes(el.dataset.k)) el.innerHTML=v;
     else el.textContent=v;
   });
-  // Update kpiOpenV keeping the red dot
-  const kpiOpenV = document.getElementById('kpiOpenV');
-  if(kpiOpenV) kpiOpenV.innerHTML = (l==='es'?'Abierto':'Open') + '<em>.</em>';
   ['btnES','btnEN','dBtnES','dBtnEN'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.classList.toggle('active',id.toUpperCase().includes(l.toUpperCase()));
