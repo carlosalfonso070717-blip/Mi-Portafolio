@@ -2,6 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
+<script>
+// La página abre siempre al principio: sin la sección de la dirección ni la posición de la visita anterior
+history.scrollRestoration = 'manual';
+if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+addEventListener('load', ()=>{
+  scrollTo({top:0, behavior:'instant'});
+  // Durante la visita, "atrás" sí vuelve a la sección anterior
+  setTimeout(()=>{ history.scrollRestoration = 'auto'; }, 0);
+});
+addEventListener('pagehide', ()=>{ history.scrollRestoration = 'manual'; });
+addEventListener('pageshow', e=>{ if(e.persisted) history.scrollRestoration = 'auto'; });
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <meta name="google-site-verification" content="s-RX5ypwyvQWu7ki6P9AaUgzXQvpi-skVyGprbqwY90" />
 
@@ -1313,10 +1325,6 @@ document.addEventListener('click', e=>{
   history.pushState(null, '', a.getAttribute('href'));
   document.getElementById('portfolio').scrollIntoView();
 });
-if(FOLDER_LINKS[location.hash]){
-  openFolder(FOLDER_LINKS[location.hash]);
-  document.getElementById('portfolio').scrollIntoView();
-}
 
 setLang('es');
 
