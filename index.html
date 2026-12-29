@@ -678,110 +678,32 @@ footer::before{
 }
 .f-top:hover{color:var(--red)}
 
-/* ━━━━ GALLERY ━━━━ */
-.gallery-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1.5rem;
+/* ━━━━ GALERÍA ━━━━ */
+body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:var(--h-bg);color:var(--h-fg);transition:background .3s,color .3s }
+.ga-in{ max-width:1180px;margin:0 auto }
+.ga-head{ display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem;margin-bottom:2.2rem }
+.ga-head h2{ font:700 clamp(1.9rem,3.6vw,2.9rem)/1.1 'Fira Code',monospace;letter-spacing:-.05em;color:var(--h-lime) }
+.ga-head p{ color:var(--h-muted) }
+.ga-event{ display:grid;gap:1.6rem 3rem }
+.ga-event + .ga-event{ margin-top:5rem }
+.ga-one{ grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end }
+.ga-two{ grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem }
+.ga-two figcaption{ grid-column:1/-1 }
+.ga-pic{ border-radius:clamp(28px,5vw,72px);overflow:hidden }
+.ga-pic img{ width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease) }
+.ga-pic:hover img{ transform:scale(1.03) }
+.ga-one .ga-pic{ aspect-ratio:1043/626 }
+.ga-one .ga-pic img{ object-position:top }
+.ga-two .ga-pic{ aspect-ratio:4/3 }
+.ga-award{ display:block;font:700 clamp(1.7rem,3.4vw,2.8rem)/1.1 'Fira Code',monospace;letter-spacing:-.05em;color:var(--h-lime) }
+.ga-event h3{ margin-top:.7rem;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:600;line-height:1.25 }
+.ga-event figcaption p{ margin-top:.25rem;line-height:1.5;color:var(--h-soft) }
+@media(max-width:760px){
+  body section#gallery{ padding:3.5rem 1rem;scroll-margin-top:2rem }
+  .ga-one,.ga-two{ grid-template-columns:minmax(0,1fr) }
+  .ga-event{ row-gap:1rem }
+  .ga-event + .ga-event{ margin-top:3.2rem }
 }
-.gallery-item{
-  position:relative;
-  overflow:hidden;
-  background:var(--bg3);
-  aspect-ratio:16/10;
-  cursor:pointer;
-  border-radius:var(--radius);
-  border:1px solid var(--rule2);
-  transition:border-color .3s,transform .3s var(--ease),box-shadow .3s;
-}
-.gallery-item:hover{
-  border-color:var(--red-rule);
-  transform:translateY(-4px);
-  box-shadow:0 18px 48px rgba(0,0,0,.35);
-}
-.gallery-item img{
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:center top;
-  filter:grayscale(15%) contrast(1.05);
-  transition:transform .5s var(--ease),filter .4s;
-  display:block;
-}
-.gallery-item:hover img{
-  transform:scale(1.05);
-  filter:grayscale(0%) contrast(1.02);
-}
-.gallery-caption{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:1.4rem 1.6rem;
-  background:linear-gradient(to top, rgba(6,6,14,.92) 0%, transparent 100%);
-  transition:opacity .3s;
-}
-.gallery-badge{
-  display:inline-flex;align-items:center;gap:.5rem;
-  background:var(--grad);
-  color:#fff;
-  font-family:var(--mono);
-  font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
-  padding:.32rem .75rem;
-  margin-bottom:.5rem;
-  border-radius:999px;
-}
-.gallery-badge svg{width:11px;height:11px;fill:#fff;flex-shrink:0}
-.gallery-title{
-  font-family:var(--display);
-  font-size:1.5rem;letter-spacing:.05em;
-  color:#fff;line-height:1.1;
-}
-.gallery-sub{
-  font-family:var(--mono);
-  font-size:.76rem;letter-spacing:.06em;
-  color:rgba(255,255,255,.6);
-  margin-top:.3rem;text-transform:uppercase;
-}
-
-/* ━━━━ GALLERY CAROUSEL ━━━━ */
-.gallery-carousel{ cursor:default;aspect-ratio:4/3 }
-.carousel-track{
-  display:flex;width:100%;height:100%;
-  transition:transform .45s var(--ease);
-  touch-action:pan-y;
-}
-.carousel-slide{
-  flex:0 0 100%;width:100%;height:100%;
-}
-.carousel-slide img{
-  display:block;
-  width:100%;height:100%;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-.carousel-arrow{
-  position:absolute;top:50%;translate:0 -50%;
-  width:36px;height:36px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--glass);border:1px solid var(--rule2);
-  backdrop-filter:blur(8px);color:#fff;
-  font-size:1.3rem;line-height:1;
-  opacity:0;transition:opacity .25s,background .2s,border-color .2s;
-  z-index:2;cursor:pointer;
-}
-.gallery-carousel:hover .carousel-arrow{ opacity:1 }
-.carousel-arrow:hover{ background:var(--red-dim);border-color:var(--red) }
-.carousel-prev{ left:.7rem }
-.carousel-next{ right:.7rem }
-.carousel-dots{
-  position:absolute;top:1rem;right:1rem;z-index:2;
-  display:flex;gap:.4rem;
-}
-.carousel-dot{
-  width:7px;height:7px;border-radius:50%;
-  background:rgba(255,255,255,.4);
-  border:none;cursor:pointer;
-  transition:background .2s,transform .2s;
-}
-.carousel-dot.active{ background:#fff;transform:scale(1.3) }
-
 
 /* ━━━━ SCROLL REVEAL ━━━━ */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
@@ -816,9 +738,6 @@ footer::before{
     gap:.8rem;
   }
 }
-@media(max-width:700px){
-  .gallery-grid{ grid-template-columns:1fr }
-}
 @media(max-width:600px){
   body{font-size:16px}
   section:not(#home){padding:4rem 1.1rem 1rem}
@@ -832,11 +751,6 @@ footer::before{
   .contact-form-card{padding:1.4rem}
   .contact-headline{font-size:clamp(1.8rem,7vw,2.6rem)}
   footer{padding:1.2rem 1.1rem;flex-direction:column;align-items:flex-start;gap:.6rem}
-  .gallery-caption{padding:1rem 1.1rem}
-  .gallery-badge{font-size:.68rem;padding:.28rem .6rem;margin-bottom:.4rem}
-  .gallery-badge svg{width:9px;height:9px}
-  .gallery-title{font-size:1.2rem}
-  .gallery-sub{font-size:.68rem;margin-top:.25rem}
 }
 </style>
 </head>
@@ -1216,47 +1130,30 @@ footer::before{
   </div>
 </section>
 
-<!-- ━━━━ GALLERY ━━━━ -->
-<section id="gallery" class="bg-surface">
-  <div class="section-inner">
-    <div class="section-header rv">
-      <span class="sec-index">01</span>
-      <h2 class="sec-title" data-k="gallery.title"></h2>
-      <span class="sec-aside" data-k="gallery.aside"></span>
-    </div>
-    <div class="gallery-grid">
-      <div class="gallery-item rv">
-        <img src="assets/gallery-ieee.jpg" alt="1er lugar Buildathon"/>
-        <div class="gallery-caption">
-          <div class="gallery-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-k="gallery.badge"></span>
-          </div>
-          <div class="gallery-title" data-k="gallery.item1.title"></div>
-          <div class="gallery-sub" data-k="gallery.item1.sub"></div>
-        </div>
-      </div>
-      <div class="gallery-item gallery-carousel rv">
-        <div class="carousel-track">
-          <div class="carousel-slide"><img src="assets/carlos-accenture1.jpeg" alt="Visita a Accenture Mérida"/></div>
-          <div class="carousel-slide"><img src="assets/carlos-accenture2.jpeg" alt="Visita a Accenture Mérida"/></div>
-        </div>
-        <button class="carousel-arrow carousel-prev" aria-label="Anterior">‹</button>
-        <button class="carousel-arrow carousel-next" aria-label="Siguiente">›</button>
-        <div class="carousel-dots">
-          <button class="carousel-dot active" aria-label="1"></button>
-          <button class="carousel-dot" aria-label="2"></button>
-        </div>
-        <div class="gallery-caption">
-          <div class="gallery-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-k="gallery.badge2"></span>
-          </div>
-          <div class="gallery-title" data-k="gallery.item2.title"></div>
-          <div class="gallery-sub" data-k="gallery.item2.sub"></div>
-        </div>
-      </div>
-    </div>
+<!-- ━━━━ GALERÍA ━━━━ -->
+<section id="gallery">
+  <div class="ga-in">
+    <header class="ga-head">
+      <h2 data-k="gallery.title"></h2>
+      <p data-k="gallery.aside"></p>
+    </header>
+    <figure class="ga-event ga-one">
+      <div class="ga-pic rv"><img src="assets/gallery-ieee.jpg" alt="1er lugar Buildathon" width="1043" height="636" loading="lazy"/></div>
+      <figcaption class="rv">
+        <span class="ga-award" data-k="gallery.badge"></span>
+        <h3 data-k="gallery.item1.title"></h3>
+        <p data-k="gallery.item1.sub"></p>
+      </figcaption>
+    </figure>
+    <figure class="ga-event ga-two">
+      <div class="ga-pic rv"><img src="assets/carlos-accenture1.jpeg" alt="Visita a Accenture Mérida" width="1600" height="1200" loading="lazy"/></div>
+      <div class="ga-pic rv"><img src="assets/carlos-accenture2.jpeg" alt="Visita a Accenture Mérida" width="1024" height="768" loading="lazy"/></div>
+      <figcaption class="rv">
+        <span class="ga-award" data-k="gallery.badge2"></span>
+        <h3 data-k="gallery.item2.title"></h3>
+        <p data-k="gallery.item2.sub"></p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -1264,7 +1161,7 @@ footer::before{
 <section id="contact" class="bg-surface">
   <div class="section-inner">
     <div class="section-header rv">
-      <span class="sec-index">02</span>
+      <span class="sec-index">01</span>
       <h2 class="sec-title" data-k="contact.title"></h2>
     </div>
     <div class="contact-layout">
@@ -1670,30 +1567,6 @@ if(FOLDER_LINKS[location.hash]){
   openFolder(FOLDER_LINKS[location.hash]);
   document.getElementById('portfolio').scrollIntoView();
 }
-
-// ━━━━ GALLERY CAROUSEL ━━━━
-document.querySelectorAll('.gallery-carousel').forEach(car=>{
-  const track = car.querySelector('.carousel-track');
-  const slides = car.querySelectorAll('.carousel-slide');
-  const dots = car.querySelectorAll('.carousel-dot');
-  let idx = 0;
-  function go(i){
-    idx = (i + slides.length) % slides.length;
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    dots.forEach((d,j)=>d.classList.toggle('active', j===idx));
-  }
-  car.querySelector('.carousel-prev').addEventListener('click', e=>{ e.stopPropagation(); go(idx-1); });
-  car.querySelector('.carousel-next').addEventListener('click', e=>{ e.stopPropagation(); go(idx+1); });
-  dots.forEach((d,j)=>d.addEventListener('click', e=>{ e.stopPropagation(); go(j); }));
-  let touchX = null;
-  car.addEventListener('touchstart', e=>{ touchX = e.touches[0].clientX; }, {passive:true});
-  car.addEventListener('touchend', e=>{
-    if(touchX===null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if(Math.abs(dx) > 40) go(dx < 0 ? idx+1 : idx-1);
-    touchX = null;
-  }, {passive:true});
-});
 
 setLang('es');
 
