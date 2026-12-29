@@ -279,7 +279,6 @@ body section#skills{ padding:5rem 0;scroll-margin-top:1.5rem;background:var(--h-
 .sk-groups li{ display:flex;align-items:center;gap:1rem;padding:.75rem 0;font:700 clamp(1.25rem,1.9vw,1.6rem)/1.2 'Fira Code',monospace;letter-spacing:-.04em }
 .sk-groups img,.sk-groups li > svg{ width:38px;height:38px;flex:none }
 [data-theme="dark"] .sk-groups .mono{ filter:invert(1) }
-.sk-groups small{ font:500 .95rem/1 var(--sans);letter-spacing:0;color:var(--h-muted) }
 .sk-soft{ display:flex;flex-wrap:wrap;gap:.7rem 2.8rem;margin-top:1.6rem }
 .sk-soft li{ font-size:clamp(1.3rem,2.5vw,2.05rem);font-weight:500;line-height:1.3;letter-spacing:-.02em }
 @media(max-width:760px){
@@ -289,7 +288,6 @@ body section#skills{ padding:5rem 0;scroll-margin-top:1.5rem;background:var(--h-
   .sk-groups ul{ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8rem }
   .sk-groups li{ gap:.7rem;font-size:1.08rem }
   .sk-groups img,.sk-groups li > svg{ width:30px;height:30px }
-  .sk-groups small{ font-size:.86rem }
   .sk-soft{ gap:.4rem 1.6rem }
 }
 
@@ -591,9 +589,9 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
         <h3 data-k="sk.g1"></h3>
         <ul>
           <li><img src="assets/icons/java.svg" alt="" width="38" height="38"/><span>Java</span></li>
-          <li><img src="assets/icons/csharp.svg" alt="" width="38" height="38"/><span>C# <small data-k="sk.csharp.level"></small></span></li>
-          <li><img src="assets/icons/python.svg" alt="" width="38" height="38"/><span>Python <small data-k="sk.python.level"></small></span></li>
-          <li><img src="assets/icons/html5.svg" alt="" width="38" height="38"/><span>HTML <small data-k="sk.html.level"></small></span></li>
+          <li><img src="assets/icons/csharp.svg" alt="" width="38" height="38"/><span>C#</span></li>
+          <li><img src="assets/icons/python.svg" alt="" width="38" height="38"/><span>Python</span></li>
+          <li><img src="assets/icons/html5.svg" alt="" width="38" height="38"/><span>HTML</span></li>
         </ul>
       </div>
       <div>
@@ -960,9 +958,6 @@ const T = {
     'sk.g1':'Programación','sk.g2':'Backend y datos','sk.g3':'Herramientas',
     'skills.title':'Habilidades técnicas','skills.aside':'Stack en formación constante',
     'sk.ps.n':'Resolución de problemas',
-    'sk.python.level':'Básico',
-    'sk.csharp.level':'Básico',
-    'sk.html.level':'Básico',
     'soft.label':'Habilidades blandas','soft.aside':'Competencias interpersonales',
     'soft.s1':'Resolución de problemas','soft.s2':'Pensamiento analítico',
     'soft.s3':'Adaptabilidad','soft.s4':'Comunicación efectiva',
@@ -1016,9 +1011,6 @@ const T = {
     'sk.g1':'Programming','sk.g2':'Backend & data','sk.g3':'Tools',
     'skills.title':'Technical Skills','skills.aside':'Stack under constant growth',
     'sk.ps.n':'Problem Solving',
-    'sk.python.level':'Basic',
-    'sk.csharp.level':'Basic',
-    'sk.html.level':'Basic',
     'soft.label':'Soft Skills','soft.aside':'Interpersonal competencies',
     'soft.s1':'Problem Solving','soft.s2':'Analytical Thinking',
     'soft.s3':'Adaptability','soft.s4':'Effective Communication',
