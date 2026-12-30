@@ -1,0 +1,3 @@
+jspdf.umd.min.js — jsPDF 4.2.1, licencia MIT. https://github.com/parallax/jsPDF
+cv-*.ttf — derivadas de Latin Modern (B. Jackowski y J. M. Nowacki, TeX Users Groups), GUST Font License.
+  Recortadas a los caracteres necesarios, convertidas a TrueType y renombradas. https://www.gust.org.pl/projects/e-foundry/latin-modern

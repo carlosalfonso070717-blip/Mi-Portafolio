@@ -717,7 +717,7 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
           <li><img src="assets/icons/postgresql.svg" alt="" width="38" height="38"/><span>PostgreSQL</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/></svg><span>SQL</span></li>
           <li><img src="assets/icons/dotnetcore.svg" alt="" width="38" height="38"/><span>.NET</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M4 7.5l8 4.5 8-4.5"/></svg><span>POO</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12v9M4 7.5l8 4.5 8-4.5"/></svg><span data-k="sk.oop"></span></li>
         </ul>
       </div>
       <div>
@@ -1072,6 +1072,7 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
 </footer>
 
 
+<script src="assets/cv/cv.js" defer></script>
 <script>
 const T = {
   es: {
@@ -1121,6 +1122,13 @@ const T = {
     'contact.form.name':'Tu nombre','contact.form.email':'Tu email','contact.form.subject':'Asunto','contact.form.message':'Mensaje','contact.form.send':'Enviar mensaje',
     'contact.form.sending':'Enviando...','contact.form.success':'¡Mensaje enviado! Te responderé pronto.','contact.form.error':'Hubo un error al enviar. Intenta de nuevo o escríbeme directo a mi correo.',
     'footer.top':'↑ Volver arriba','footer.title':'Hablemos.','footer.text':'Estoy disponible para prácticas profesionales. Escríbame por WhatsApp o llévese mi CV.','footer.wa':'Escribir por WhatsApp','footer.cv':'↓ Descargar CV',
+    // Textos que solo aparecen en el CV descargable; el resto lo toma de la página
+    'cv.h.profile':'Perfil Profesional','cv.h.edu':'Formación Académica','cv.h.lead':'Liderazgo y Habilidades Blandas','cv.h.proj':'Proyectos','cv.h.cert':'Certificaciones',
+    'cv.at':' en ','cv.courses':'Materias Relevantes: Java, POO, Bases de Datos, Spring Boot.','cv.school':'Bachillerato (último año) en **Preparatoria Modelo**',
+    'cv.ieee':'Miembro activo de la Rama Estudiantil IEEE - Tecnológico de Software. Participación en eventos académicos y desarrollo de habilidades de **trabajo en equipo**, **comunicación efectiva** y **liderazgo**.',
+    'cv.soft':'Competencias','cv.build.time':'(Evento de 4 horas)','cv.build':'Desarrollo ágil de una solución tecnológica en equipo bajo restricción de tiempo, junto al Tecnológico de Software. 1er lugar entre los equipos participantes.',
+    'cv.web':'Mi Portafolio Web','cv.demo':'Ver Demo','cv.source':'Código Fuente','cv.lang':'Idiomas','cv.langs':'Español (Nativo), Inglés (A2)','cv.made':'Generado desde carlosllanes.vercel.app el ','cv.error':'No se pudo generar el CV. Revisa tu conexión e inténtalo de nuevo.',
+    'sk.oop':'POO',
     'footer.msg':'Hola, Carlos. Vi su portafolio y me gustaría hablar sobre una oportunidad.',
     'folder.items':'elementos','nav.gallery':'Galería',
     'gallery.title':'Galería','gallery.aside':'Logros & eventos',
@@ -1175,6 +1183,12 @@ const T = {
     'contact.form.name':'Your name','contact.form.email':'Your email','contact.form.subject':'Subject','contact.form.message':'Message','contact.form.send':'Send message',
     'contact.form.sending':'Sending...','contact.form.success':'Message sent! I\'ll reply soon.','contact.form.error':'Something went wrong. Try again or email me directly.',
     'footer.top':'↑ Back to top','footer.title':"Let's talk.",'footer.text':'I am available for internships. Message me on WhatsApp or take my CV with you.','footer.wa':'Message on WhatsApp','footer.cv':'↓ Download CV',
+    'cv.h.profile':'Professional Profile','cv.h.edu':'Education','cv.h.lead':'Leadership and Soft Skills','cv.h.proj':'Projects','cv.h.cert':'Certifications',
+    'cv.at':' at ','cv.courses':'Relevant Coursework: Java, OOP, Databases, Spring Boot.','cv.school':'High School Diploma (senior year) at **Preparatoria Modelo**',
+    'cv.ieee':'Active member of the IEEE Student Branch - Tecnológico de Software. Participation in academic events and development of **teamwork**, **effective communication**, and **leadership** skills.',
+    'cv.soft':'Competencies','cv.build.time':'(4-hour Event)','cv.build':'Agile development of a technological solution in a team under time constraints, hosted by Tecnológico de Software. 1st place among participating teams.',
+    'cv.web':'My Web Portfolio','cv.demo':'View Demo','cv.source':'Source Code','cv.lang':'Languages','cv.langs':'Spanish (Native), English (A2)','cv.made':'Generated from carlosllanes.vercel.app on ','cv.error':'The CV could not be generated. Check your connection and try again.',
+    'sk.oop':'OOP',
     'footer.msg':'Hi Carlos, I saw your portfolio and would like to talk about an opportunity.',
     'folder.items':'items','nav.gallery':'Gallery',
     'gallery.title':'Gallery','gallery.aside':'Achievements & events',
@@ -1368,16 +1382,28 @@ setLang('es');
 document.getElementById('year').textContent = Math.max(2027, new Date().getFullYear());
 
 // ━━━━ CV DOWNLOAD ━━━━
-function downloadCV(){
-  const file = lang==='es' ? 'assets/CV_Carlos_Llanes_ES.pdf' : 'assets/CV_Carlos_Llanes_EN.pdf';
-  const name = lang==='es' ? 'CV_Carlos_Llanes_ES.pdf' : 'CV_Carlos_Llanes_EN.pdf';
-  const a = document.createElement('a');
-  a.href = file;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+// El PDF se genera al pulsar, con el contenido actual de la página (ver assets/cv/cv.js)
+let cvBusy = false;
+async function downloadCV(){
+  if(cvBusy) return;
+  cvBusy = true;
+  const file = 'CV_Carlos_Llanes_' + lang.toUpperCase() + '.pdf';
+  const btns = document.querySelectorAll('[onclick="downloadCV()"]');
+  btns.forEach(b=>b.setAttribute('aria-busy', 'true'));
+  try{
+    (await makeCV()).save(file);
+  }catch(e){
+    console.error(e);
+    alert(T[lang]['cv.error']);
+  }finally{
+    cvBusy = false;
+    btns.forEach(b=>b.removeAttribute('aria-busy'));
+  }
 }
+// Se adelanta la carga al acercarse al botón
+document.querySelectorAll('[onclick="downloadCV()"]').forEach(b=>{
+  ['pointerenter','touchstart','focus'].forEach(ev=>b.addEventListener(ev, ()=>window.makeCV && makeCV.load().catch(()=>{}), {once:true, passive:true}));
+});
 
 // ━━━━ CONTACT FORM (Formspree) ━━━━
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvgreqr';
