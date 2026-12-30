@@ -508,20 +508,39 @@ body section#contact{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
 .co-form input:focus,.co-form textarea:focus{ outline:2px solid var(--h-lime);outline-offset:-1px;border-color:transparent }
 .co-form button{ justify-self:start }
 .co-form button:disabled{ opacity:.6 }
-#contact a:focus-visible,#contact button:focus-visible,footer a:focus-visible{ outline:2px solid var(--h-lime);outline-offset:3px }
+#contact a:focus-visible,#contact button:focus-visible{ outline:2px solid var(--h-lime);outline-offset:3px }
+footer :focus-visible{ outline:3px solid #000;outline-offset:3px }
 .form-status{ display:none;font-weight:600;line-height:1.5 }
 .form-status.show{ display:block }
 .form-status.success{ color:var(--h-lime) }
 .form-status.error{ color:#ff8d80 }
 [data-theme="light"] .form-status.error{ color:#b3261e }
-footer{ display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 2rem;max-width:calc(1180px + 3rem);margin:0 auto;padding:1.8rem 1.5rem 2.2rem;font-size:1rem;color:var(--h-muted) }
-footer b{ font-weight:600;color:var(--h-fg) }
-footer a{ margin-right:5rem;transition:color .2s }
-footer a:hover{ color:var(--h-lime) }
+/* Cierre: verde lima en ambos temas, una acción principal (WhatsApp) y una secundaria (CV) */
+footer{ background:#c3e41d;color:#000;border-radius:36px 36px 0 0 }
+.ft-in{ max-width:calc(1180px + 3rem);margin:0 auto;padding:4.5rem 1.5rem 1.6rem }
+.ft-cta{ display:grid;grid-template-columns:auto minmax(0,1fr);gap:2rem 5rem;align-items:end }
+.ft-cta h2{ font:700 clamp(3.1rem,10vw,8.6rem)/.86 'Fira Code',monospace;letter-spacing:-.075em;margin-left:-.05em }
+.ft-cta p{ max-width:34ch;font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:500;line-height:1.45;text-wrap:pretty }
+.ft-btns{ display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem }
+.ft-btns > *{ display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;padding:.6rem 1.5rem;border:2px solid #000;border-radius:8px;font:600 1.05rem/1.2 var(--sans);color:#000;transition:background .2s,color .2s,transform .2s }
+.ft-btns .ft-wa{ background:#000;color:#fff }
+.ft-btns .ft-wa svg{ width:22px;height:22px;flex:none;fill:currentColor }
+.ft-btns .ft-wa:hover{ background:#1f2600 }
+.ft-btns button:hover{ background:#000;color:#fff }
+.ft-btns > :active{ transform:scale(.98) }
+.ft-end{ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 2rem;margin-top:4rem;padding:1.1rem 5rem 0 0;border-top:1px solid rgba(0,0,0,.28);line-height:1.5 }
+.ft-end b{ font-weight:600 }
+.ft-end a{ padding:.5rem 0 }
+.ft-end a:hover{ text-decoration:underline;text-underline-offset:4px }
 @media(max-width:760px){
   body section#contact{ padding:3.5rem 1rem;scroll-margin-top:2rem }
   .co-cols{ grid-template-columns:minmax(0,1fr);margin-top:2.2rem }
-  footer{ padding:1.4rem 1rem 1.8rem }
+  footer{ border-radius:26px 26px 0 0 }
+  .ft-in{ padding:3.2rem 1rem 1.4rem }
+  .ft-cta{ grid-template-columns:minmax(0,1fr);gap:1.5rem }
+  .ft-cta h2{ font-size:min(18.5vw,8rem) }
+  .ft-btns > *{ flex:1 1 220px }
+  .ft-end{ margin-top:2.6rem }
 }
 @media(max-width:480px){ .co-pair{ grid-template-columns:minmax(0,1fr) } }
 
@@ -1034,8 +1053,22 @@ body section#gallery{ padding:5rem 1.5rem;scroll-margin-top:1.5rem;background:va
 </section>
 
 <footer>
-  <div>© 2025 — <b>Carlos Alfonso Llanes Rodríguez</b></div>
-  <a href="#home" data-k="footer.top"></a>
+  <div class="ft-in">
+    <div class="ft-cta">
+      <h2 data-k="footer.title"></h2>
+      <div>
+        <p data-k="footer.text"></p>
+        <div class="ft-btns">
+          <a class="ft-wa" id="ftWa" href="https://wa.me/529987692628" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003a9.994 9.994 0 0 0-8.53 15.216L2 22l4.897-1.442A9.994 9.994 0 1 0 12.001 2.003zm0 18.15a8.14 8.14 0 0 1-4.152-1.14l-.298-.177-3.089.91.923-3.052-.194-.31a8.15 8.15 0 1 1 6.81 3.769z"/></svg><span data-k="footer.wa"></span></a>
+          <button type="button" onclick="downloadCV()" data-k="footer.cv"></button>
+        </div>
+      </div>
+    </div>
+    <div class="ft-end">
+      <div>© <span id="year">2027</span> — <b>Carlos Alfonso Llanes Rodríguez</b></div>
+      <a href="#home" data-k="footer.top"></a>
+    </div>
+  </div>
 </footer>
 
 
@@ -1087,7 +1120,8 @@ const T = {
     'contact.note':'Estoy disponible para prácticas profesionales, proyectos de colaboración y cualquier oportunidad de aprendizaje en desarrollo de software. Quedo a su disposición.',
     'contact.form.name':'Tu nombre','contact.form.email':'Tu email','contact.form.subject':'Asunto','contact.form.message':'Mensaje','contact.form.send':'Enviar mensaje',
     'contact.form.sending':'Enviando...','contact.form.success':'¡Mensaje enviado! Te responderé pronto.','contact.form.error':'Hubo un error al enviar. Intenta de nuevo o escríbeme directo a mi correo.',
-    'footer.top':'↑ Volver arriba',
+    'footer.top':'↑ Volver arriba','footer.title':'Hablemos.','footer.text':'Estoy disponible para prácticas profesionales. Escríbame por WhatsApp o llévese mi CV.','footer.wa':'Escribir por WhatsApp','footer.cv':'↓ Descargar CV',
+    'footer.msg':'Hola, Carlos. Vi su portafolio y me gustaría hablar sobre una oportunidad.',
     'folder.items':'elementos','nav.gallery':'Galería',
     'gallery.title':'Galería','gallery.aside':'Logros & eventos',
     'gallery.badge':'1er Lugar','gallery.item1.title':'Buildathon','gallery.item1.sub':'Tecnológico de Software · Happ3n',
@@ -1140,7 +1174,8 @@ const T = {
     'contact.note':'Available for internships, collaborations, and learning opportunities in software development. Feel free to reach out.',
     'contact.form.name':'Your name','contact.form.email':'Your email','contact.form.subject':'Subject','contact.form.message':'Message','contact.form.send':'Send message',
     'contact.form.sending':'Sending...','contact.form.success':'Message sent! I\'ll reply soon.','contact.form.error':'Something went wrong. Try again or email me directly.',
-    'footer.top':'↑ Back to top',
+    'footer.top':'↑ Back to top','footer.title':"Let's talk.",'footer.text':'I am available for internships. Message me on WhatsApp or take my CV with you.','footer.wa':'Message on WhatsApp','footer.cv':'↓ Download CV',
+    'footer.msg':'Hi Carlos, I saw your portfolio and would like to talk about an opportunity.',
     'folder.items':'items','nav.gallery':'Gallery',
     'gallery.title':'Gallery','gallery.aside':'Achievements & events',
     'gallery.badge':'1st Place','gallery.item1.title':'Buildathon','gallery.item1.sub':'Tecnológico de Software · Happ3n',
@@ -1179,6 +1214,7 @@ function setLang(l){
     if(el) el.classList.toggle('active',id.toUpperCase().includes(l.toUpperCase()));
   });
   document.documentElement.lang=l;
+  document.getElementById('ftWa').href = 'https://wa.me/529987692628?text=' + encodeURIComponent(T[l]['footer.msg']);
   const tb = document.getElementById('themeBtn');
   tb.title = l === 'es' ? 'Modo oscuro / claro' : 'Dark / light mode';
   tb.setAttribute('aria-label', l === 'es' ? 'Modo oscuro' : 'Dark mode');
@@ -1327,6 +1363,9 @@ document.addEventListener('click', e=>{
 });
 
 setLang('es');
+
+// Año del pie: 2027 y, después, el año en curso
+document.getElementById('year').textContent = Math.max(2027, new Date().getFullYear());
 
 // ━━━━ CV DOWNLOAD ━━━━
 function downloadCV(){
