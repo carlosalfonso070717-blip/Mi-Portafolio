@@ -1,5 +1,6 @@
 // Genera el CV en PDF, en el momento de la descarga, con lo que muestra la página en ese idioma.
-// Lee los textos de T (index.html) y las listas de Habilidades, Proyectos, Insignias, Certificados y Contacto.
+// Lee los textos de T (index.html) y las listas de Habilidades, Proyectos, Insignias y Contacto.
+// Solo entra lo más importante: los proyectos marcados con data-cv en index.html y las insignias verificadas.
 // Para cambiar el CV basta con cambiar el portafolio. Lo que solo existe en el CV está en las claves 'cv.*' de T.
 // Fuentes: Latin Modern (GUST Font License), recortadas y renombradas.
 (function(){
@@ -47,24 +48,23 @@ function readPage(){
       name: t['gallery.item1.title'] + ' "' + place[1] + '" — ' + t['gallery.badge'],
       side: t['cv.build.time'], desc: t['cv.build'],
     },
-    projects: all('.fp-projects > li').map(li => {
+    projects: all('.fp-projects > li[data-cv]').map(li => {
       const a = li.querySelector('.fp-link');
       const state = txt(li.querySelector('.fp-state'));
       return {
         name: txt(li.querySelector('h4 > span') || li.querySelector('h4')), state,
-        tech: txt(li.querySelector('.fp-tech')), desc: txt(li.querySelector('.fp-tech + p')),
+        desc: txt(li.querySelector('.fp-tech + p')),
         links: [link(a.href.includes('github.com') ? t['cv.source'] : txt(a).replace(/\s*→$/, ''), a.href)],
       };
     }).concat({
-      name: t['cv.web'], state: '', tech: 'HTML · CSS · JS', desc: '',
+      name: t['cv.web'], state: '', desc: t['cv.web.desc'],
       links: [link(t['cv.demo'], SITE), link(t['cv.source'], 'https://github.com/carlosalfonso070717-blip/Mi-Portafolio')],
     }),
     skills: all('.sk-groups > div').map(g => [txt(g.querySelector('h3')), all('li', g).map(txt).join(', ')]).concat([[t['cv.lang'], t['cv.langs']]]),
-    credentials: [
-      [t['certs.verified.title'], all('.fp-badges a').map(a => [txt(a.querySelector('h4')), a, txt(a.querySelector('.fp-tech'))])],
-      [t['certs.title'], all('.fp-certs > li').filter(li => li.querySelector('.fp-link')).map(li =>
-        [txt(li.querySelector('b')), li.querySelector('.fp-link'), li.querySelector('small').firstChild.data.replace(/\s*·\s*$/, '')])],
-    ].map(([label, list]) => [label, list.flatMap(([n, a, by], i) => [link(n, a.getAttribute('href')), {t: ' (' + by + ')' + (i < list.length - 1 ? ', ' : '.'), f: 'regular'}])]),
+    credentials: all('.fp-badges a').flatMap((a, i, list) => [
+      link(txt(a.querySelector('h4')), a.getAttribute('href')),
+      {t: ' (' + txt(a.querySelector('.fp-tech')) + ')' + (i < list.length - 1 ? ', ' : '.'), f: 'regular'},
+    ]),
     t,
   };
 }
@@ -172,21 +172,20 @@ function layout(doc, d, k, draw){
   right([{t: d.buildathon.side, f: 'italic'}]);
   para(rich(d.buildathon.desc), X, W, {justify: true});
   y += 3.5 * k;
-  // El primer proyecto del portafolio va con descripción; los demás, en una línea
-  d.projects.forEach((p, i) => {
-    room(LEAD);
+  d.projects.forEach(p => {
+    room(LEAD * 3);
     y += LEAD;
     put(p.name, X, {f: 'bold'}, SIZE);
-    put((i ? ' — ' + p.tech : '') + (p.state ? ' (' + p.state.toLowerCase() + ')' : ''), X + wide(p.name, 'bold', SIZE), {f: 'regular'}, SIZE);
+    if(p.state) put(' (' + p.state.toLowerCase() + ')', X + wide(p.name, 'bold', SIZE), {f: 'regular'}, SIZE);
     right(join(p.links, ' · '));
-    if(!i){ para([{t: p.desc, f: 'regular'}], X, W, {justify: true}); y += 3.5 * k; }
-    else y += 1 * k;
+    para([{t: p.desc, f: 'regular'}], X, W, {justify: true});
+    y += 3.5 * k;
   });
 
   section(t['skills.title']);
   d.skills.forEach(([a, b]) => row(a, rich(b)));
   section(t['cv.h.cert']);
-  d.credentials.forEach(([a, runs]) => row(a, runs));
+  row(t['certs.verified.title'], d.credentials);
 
   y += 18 * k;
   room(0);
